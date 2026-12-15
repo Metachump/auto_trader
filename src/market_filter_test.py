@@ -89,7 +89,7 @@ def main():
         wr = csv.writer(fh)
         now = datetime.now().isoformat(timespec="seconds")
         for r in log_rows:
-            wr.writerow([now, "P6", *r])
+            wr.writerow([now, "P5b", *r])
     (RES / "market_filter.json").write_text(json.dumps(out, indent=2, default=str))
     assert (ROOT / "config" / "system.yaml").read_text() == yaml_before
     print(json.dumps({k: out[k] for k in ("passed",)}, indent=1), log_rows)

@@ -1,0 +1,498 @@
+{
+  "decisions": [
+    "2024-03-28",
+    "2024-06-28",
+    "2024-09-30",
+    "2024-12-31",
+    "2025-03-31",
+    "2025-06-30",
+    "2025-09-30",
+    "2025-12-31",
+    "2026-03-31",
+    "2026-06-30",
+    "2026-09-30"
+  ],
+  "rosters": [
+    [
+      "USO dip-buy",
+      "XLI dip-buy"
+    ],
+    [
+      "XLK breakout",
+      "USO dip-buy"
+    ],
+    [
+      "XLC dip-buy"
+    ],
+    [
+      "SHY breakout",
+      "XLC dip-buy",
+      "USO dip-buy"
+    ],
+    [
+      "QQQ dip-buy",
+      "XLC breakout",
+      "XLY breakout"
+    ],
+    [
+      "SHY breakout",
+      "XLC breakout",
+      "XLY breakout"
+    ],
+    [
+      "SPY dip-buy",
+      "QQQ breakout",
+      "XLY breakout"
+    ],
+    [
+      "GLD dip-buy",
+      "SHY breakout",
+      "XLI dip-buy"
+    ],
+    [
+      "XLY dip-buy",
+      "SHY breakout",
+      "XLI dip-buy"
+    ],
+    [
+      "XLY dip-buy",
+      "XLI dip-buy",
+      "SPY dip-buy"
+    ],
+    [
+      "XLI dip-buy",
+      "XLY dip-buy",
+      "SPY dip-buy"
+    ]
+  ],
+  "roster_files": [
+    "results/repick/2024-03-28.json",
+    "results/repick/2024-06-28.json",
+    "results/repick/2024-09-30.json",
+    "results/repick/2024-12-31.json",
+    "results/repick/2025-03-31.json",
+    "results/repick/2025-06-30.json",
+    "results/repick/2025-09-30.json",
+    "results/repick/2025-12-31.json",
+    "results/repick/2026-03-31.json",
+    "results/repick/2026-06-30.json",
+    "results/repick/2026-09-30.json"
+  ],
+  "roster_changes": 9,
+  "sleeves_added": 15,
+  "sleeves_dropped": 14,
+  "average_roster": 2.6363636363636362,
+  "average_sleeves_in_a_trade": 0.6269349845201239,
+  "ever_picked": [
+    "USO dip-buy",
+    "XLI dip-buy",
+    "XLK breakout",
+    "XLC dip-buy",
+    "SHY breakout",
+    "QQQ dip-buy",
+    "XLC breakout",
+    "XLY breakout",
+    "SPY dip-buy",
+    "QQQ breakout",
+    "GLD dip-buy",
+    "XLY dip-buy"
+  ],
+  "per_quarter": [
+    {
+      "decision": "2024-03-28",
+      "takes_over": "2024-04-01",
+      "roster": [
+        "USO dip-buy",
+        "XLI dip-buy"
+      ],
+      "trades": {
+        "USO dip-buy": {
+          "trades": 3,
+          "pnl": 218.9454651140477
+        },
+        "XLI dip-buy": {
+          "trades": 2,
+          "pnl": -472.60285475512137
+        }
+      }
+    },
+    {
+      "decision": "2024-06-28",
+      "takes_over": "2024-07-01",
+      "roster": [
+        "XLK breakout",
+        "USO dip-buy"
+      ],
+      "trades": {
+        "XLK breakout": {
+          "trades": 1,
+          "pnl": -259.7904380909931
+        },
+        "USO dip-buy": {
+          "trades": 3,
+          "pnl": 598.1982562675148
+        }
+      }
+    },
+    {
+      "decision": "2024-09-30",
+      "takes_over": "2024-10-01",
+      "roster": [
+        "XLC dip-buy"
+      ],
+      "trades": {
+        "XLC dip-buy": {
+          "trades": 3,
+          "pnl": 492.9308600702461
+        }
+      }
+    },
+    {
+      "decision": "2024-12-31",
+      "takes_over": "2025-01-02",
+      "roster": [
+        "SHY breakout",
+        "XLC dip-buy",
+        "USO dip-buy"
+      ],
+      "trades": {
+        "SHY breakout": {
+          "trades": 1,
+          "pnl": 334.18614848642756
+        },
+        "XLC dip-buy": {
+          "trades": 4,
+          "pnl": 106.38087825768162
+        },
+        "USO dip-buy": {
+          "trades": 1,
+          "pnl": -1185.5999942354829
+        }
+      }
+    },
+    {
+      "decision": "2025-03-31",
+      "takes_over": "2025-04-01",
+      "roster": [
+        "QQQ dip-buy",
+        "XLC breakout",
+        "XLY breakout"
+      ],
+      "trades": {
+        "QQQ dip-buy": {
+          "trades": 1,
+          "pnl": 367.5857680964582
+        },
+        "XLC breakout": {
+          "trades": 1,
+          "pnl": 3931.745378311931
+        },
+        "XLY breakout": {
+          "trades": 1,
+          "pnl": 464.00128774890254
+        }
+      }
+    },
+    {
+      "decision": "2025-06-30",
+      "takes_over": "2025-07-01",
+      "roster": [
+        "SHY breakout",
+        "XLC breakout",
+        "XLY breakout"
+      ],
+      "trades": {
+        "SHY breakout": {
+          "trades": 0,
+          "pnl": 0.0
+        },
+        "XLC breakout": {
+          "trades": 0,
+          "pnl": 0.0
+        },
+        "XLY breakout": {
+          "trades": 1,
+          "pnl": 948.69545189774
+        }
+      }
+    },
+    {
+      "decision": "2025-09-30",
+      "takes_over": "2025-10-01",
+      "roster": [
+        "SPY dip-buy",
+        "QQQ breakout",
+        "XLY breakout"
+      ],
+      "trades": {
+        "SPY dip-buy": {
+          "trades": 3,
+          "pnl": 810.5711055168758
+        },
+        "QQQ breakout": {
+          "trades": 0,
+          "pnl": 0.0
+        },
+        "XLY breakout": {
+          "trades": 2,
+          "pnl": -1608.8859557998258
+        }
+      }
+    },
+    {
+      "decision": "2025-12-31",
+      "takes_over": "2026-01-02",
+      "roster": [
+        "GLD dip-buy",
+        "SHY breakout",
+        "XLI dip-buy"
+      ],
+      "trades": {
+        "GLD dip-buy": {
+          "trades": 3,
+          "pnl": -3285.1434397033045
+        },
+        "SHY breakout": {
+          "trades": 0,
+          "pnl": 0.0
+        },
+        "XLI dip-buy": {
+          "trades": 4,
+          "pnl": 1190.5408123075686
+        }
+      }
+    },
+    {
+      "decision": "2026-03-31",
+      "takes_over": "2026-04-01",
+      "roster": [
+        "XLY dip-buy",
+        "SHY breakout",
+        "XLI dip-buy"
+      ],
+      "trades": {
+        "XLY dip-buy": {
+          "trades": 1,
+          "pnl": 86.22918077567738
+        },
+        "SHY breakout": {
+          "trades": 1,
+          "pnl": -65.50778013026866
+        },
+        "XLI dip-buy": {
+          "trades": 2,
+          "pnl": 1154.125832947415
+        }
+      }
+    },
+    {
+      "decision": "2026-06-30",
+      "takes_over": "2026-07-01",
+      "roster": [
+        "XLY dip-buy",
+        "XLI dip-buy",
+        "SPY dip-buy"
+      ],
+      "trades": {
+        "XLY dip-buy": {
+          "trades": 1,
+          "pnl": 72.68190898031753
+        },
+        "XLI dip-buy": {
+          "trades": 4,
+          "pnl": 606.377952808889
+        },
+        "SPY dip-buy": {
+          "trades": 4,
+          "pnl": 437.3358444004516
+        }
+      }
+    },
+    {
+      "decision": "2026-09-30",
+      "takes_over": "2026-10-01",
+      "roster": [
+        "XLI dip-buy",
+        "XLY dip-buy",
+        "SPY dip-buy"
+      ],
+      "trades": {
+        "XLI dip-buy": {
+          "trades": 0,
+          "pnl": 0.0
+        },
+        "XLY dip-buy": {
+          "trades": 0,
+          "pnl": 0.0
+        },
+        "SPY dip-buy": {
+          "trades": 1,
+          "pnl": 196.2812641416167
+        }
+      }
+    }
+  ],
+  "backtest": {
+    "start": "2024-04-01",
+    "end": "2026-10-23",
+    "funding": "on_top",
+    "size_rule": false
+  },
+  "whole": {
+    "routine": {
+      "start": "2024-03-28",
+      "end": "2026-10-23",
+      "funding": "on_top",
+      "size_rule": false,
+      "start_equity": 100000.0,
+      "end_equity": 175365.92919859075,
+      "total_return": 0.7536592919859075,
+      "return_per_year": 0.24419724461278536,
+      "max_drawdown": -0.1331239763836335,
+      "return_per_drawdown": 1.834359604081113,
+      "sharpe": 1.179528587591168,
+      "sleeve_trades": 48,
+      "core_switches": 6,
+      "trades_per_year": 21.00479233226837,
+      "most_borrowed": 0.6101181008988917,
+      "avg_borrowed": 0.1198174567448914,
+      "max_gross": 1.6101181008988918,
+      "interest_paid": 2616.479547132887,
+      "costs_paid": 2110.4498129043936
+    },
+    "core": {
+      "start": "2024-03-28",
+      "end": "2026-10-23",
+      "funding": "on_top",
+      "size_rule": false,
+      "start_equity": 100000.0,
+      "end_equity": 173095.1637456573,
+      "total_return": 0.730951637456573,
+      "return_per_year": 0.23790555054046925,
+      "max_drawdown": -0.13557727085557836,
+      "return_per_drawdown": 1.754759843144317,
+      "sharpe": 1.2066787849949832,
+      "sleeve_trades": 0,
+      "core_switches": 6,
+      "trades_per_year": 2.3338658146964857,
+      "most_borrowed": -0.0,
+      "avg_borrowed": 0.0,
+      "max_gross": 1.0,
+      "interest_paid": 0.0,
+      "costs_paid": 790.520667944943
+    },
+    "fixed": {
+      "start": "2024-03-28",
+      "end": "2026-10-23",
+      "funding": "on_top",
+      "size_rule": false,
+      "start_equity": 100000.0,
+      "end_equity": 179097.60982458582,
+      "total_return": 0.7909760982458582,
+      "return_per_year": 0.2544295274793049,
+      "max_drawdown": -0.1458139371902052,
+      "return_per_drawdown": 1.7448916913025774,
+      "sharpe": 1.205645559468781,
+      "sleeve_trades": 23,
+      "core_switches": 6,
+      "trades_per_year": 11.28035143769968,
+      "most_borrowed": 0.405264706039052,
+      "avg_borrowed": 0.11006042917155302,
+      "max_gross": 1.405264706039052,
+      "interest_paid": 2499.9579721603773,
+      "costs_paid": 1428.054735987688
+    }
+  },
+  "locked_test": {
+    "routine": {
+      "start": "2024-12-31",
+      "end": "2026-10-23",
+      "start_equity": 115409.12680445018,
+      "end_equity": 175365.92919859075,
+      "total_return": 0.5195152589251602,
+      "return_per_year": 0.2601002746486514,
+      "max_drawdown": -0.11083318132263797,
+      "return_per_drawdown": 2.3467726139836538
+    },
+    "core": {
+      "start": "2024-12-31",
+      "end": "2026-10-23",
+      "start_equity": 115394.93682718753,
+      "end_equity": 173095.1637456573,
+      "total_return": 0.5000239049039052,
+      "return_per_year": 0.25114285214800103,
+      "max_drawdown": -0.11217806970811339,
+      "return_per_drawdown": 2.2387874278945348
+    },
+    "fixed": {
+      "start": "2024-12-31",
+      "end": "2026-10-23",
+      "start_equity": 116851.06617032002,
+      "end_equity": 179097.60982458582,
+      "total_return": 0.5326998348781546,
+      "return_per_year": 0.2661302376673831,
+      "max_drawdown": -0.12784069533660913,
+      "return_per_drawdown": 2.081733339815249
+    }
+  },
+  "made_money": true,
+  "latest": {
+    "as_of": "2026-09-30",
+    "roster": [
+      {
+        "name": "XLI dip-buy",
+        "ticker": "XLI",
+        "family": "DIP-BUY",
+        "enabled": true,
+        "rsi_below": 10,
+        "exit_above_avg_days": 5,
+        "max_days": 10,
+        "stop": 0.08
+      },
+      {
+        "name": "XLY dip-buy",
+        "ticker": "XLY",
+        "family": "DIP-BUY",
+        "enabled": true,
+        "rsi_below": 10,
+        "exit_above_avg_days": 5,
+        "max_days": 10,
+        "stop": 0.08
+      },
+      {
+        "name": "SPY dip-buy",
+        "ticker": "SPY",
+        "family": "DIP-BUY",
+        "enabled": true,
+        "rsi_below": 10,
+        "exit_above_avg_days": 5,
+        "max_days": 10,
+        "stop": 0.08
+      }
+    ],
+    "config": [
+      {
+        "name": "USO dip-buy",
+        "ticker": "USO",
+        "family": "DIP-BUY",
+        "enabled": true,
+        "rsi_below": 10,
+        "exit_above_avg_days": 5,
+        "max_days": 10,
+        "stop": 0.08
+      },
+      {
+        "name": "QQQ breakout",
+        "ticker": "QQQ",
+        "family": "BREAKOUT",
+        "enabled": true,
+        "high_days": 50,
+        "low_days": 20,
+        "stop": 0.1
+      }
+    ]
+  },
+  "routine_trades": 48,
+  "dropped_exits": 6,
+  "fingerprint": "FINGERPRINT P6: decisions=11, average sleeves held=2.64, roster changes=9, routine return/yr=24.42%, routine max DD=-13.31%, core return/yr=23.79%, latest roster=XLI dip-buy, XLY dip-buy, SPY dip-buy"
+}

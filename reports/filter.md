@@ -105,4 +105,4 @@ Each window's money starts at the close before its first day and is valued at it
 
 Confirmed with Brennan on 2026-12-15: the drawdown check compares against the account without the filter on the same locked test. The locked test has been used for this filter; a changed version is a new idea and goes through the full test process.
 
-Logged in results/ideas_log.csv (P6 rows) and results/locked_test_log.json. Daily equity, VIX, median, breadth, on and gold flags: results/market_filter_daily.csv.
+Logged in results/ideas_log.csv (P5b rows) and results/locked_test_log.json. Daily equity, VIX, median, breadth, on and gold flags: results/market_filter_daily.csv.

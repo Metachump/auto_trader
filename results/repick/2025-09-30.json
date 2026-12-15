@@ -1,0 +1,673 @@
+{
+  "as_of": "2025-09-30",
+  "last_bar": "2025-09-30",
+  "windows": {
+    "pick_start": "2022-10-01",
+    "pick_end": "2024-09-30",
+    "recent_start": "2024-10-01",
+    "recent_end": "2025-09-30"
+  },
+  "funding": "on_top",
+  "empty_slots": 0,
+  "empty_slot_rule": "on_top: no sleeve in the slot, so nothing is borrowed for it",
+  "settings": {
+    "keeps_min_events": 4,
+    "snap_min_events": 8,
+    "min_trades": {
+      "dip_buy": 10,
+      "breakout": 4
+    },
+    "max_sleeves": 3,
+    "max_corr": 0.6,
+    "cost_rate": 0.0005
+  },
+  "labels": {
+    "SPY": {
+      "keeps_going": false,
+      "keeps_events": 14,
+      "keeps_edge": -0.014558378362999023,
+      "snaps_back": true,
+      "snaps_events": 19,
+      "snaps_edge": 0.004253441174006222
+    },
+    "QQQ": {
+      "keeps_going": true,
+      "keeps_events": 12,
+      "keeps_edge": 0.004813801794133113,
+      "snaps_back": true,
+      "snaps_events": 18,
+      "snaps_edge": 0.0030271587003218485
+    },
+    "IWM": {
+      "keeps_going": true,
+      "keeps_events": 7,
+      "keeps_edge": 0.0018682886837245258,
+      "snaps_back": false,
+      "snaps_events": 13,
+      "snaps_edge": -0.0010483403318544897
+    },
+    "DIA": {
+      "keeps_going": false,
+      "keeps_events": 12,
+      "keeps_edge": -0.008898601678060895,
+      "snaps_back": true,
+      "snaps_events": 24,
+      "snaps_edge": 0.0023627534269220424
+    },
+    "XLK": {
+      "keeps_going": true,
+      "keeps_events": 11,
+      "keeps_edge": 0.0019356790940541976,
+      "snaps_back": false,
+      "snaps_events": 16,
+      "snaps_edge": -0.003242064660599884
+    },
+    "XLF": {
+      "keeps_going": false,
+      "keeps_events": 12,
+      "keeps_edge": -0.0037798477332337405,
+      "snaps_back": false,
+      "snaps_events": 14,
+      "snaps_edge": -0.004738485298568217
+    },
+    "XLE": {
+      "keeps_going": true,
+      "keeps_events": 7,
+      "keeps_edge": 0.010796326839604143,
+      "snaps_back": false,
+      "snaps_events": 18,
+      "snaps_edge": -0.0022234740889364372
+    },
+    "XLV": {
+      "keeps_going": false,
+      "keeps_events": 11,
+      "keeps_edge": -0.0022969157218434167,
+      "snaps_back": true,
+      "snaps_events": 18,
+      "snaps_edge": 0.0021103211002470564
+    },
+    "XLI": {
+      "keeps_going": false,
+      "keeps_events": 12,
+      "keeps_edge": -0.004556983899010474,
+      "snaps_back": false,
+      "snaps_events": 19,
+      "snaps_edge": -0.00030427317401293154
+    },
+    "XLY": {
+      "keeps_going": true,
+      "keeps_events": 7,
+      "keeps_edge": 0.01941187452056268,
+      "snaps_back": true,
+      "snaps_events": 16,
+      "snaps_edge": 0.0025007491542525214
+    },
+    "XLP": {
+      "keeps_going": false,
+      "keeps_events": 10,
+      "keeps_edge": -0.006141532759201522,
+      "snaps_back": true,
+      "snaps_events": 15,
+      "snaps_edge": 0.0015340736659700048
+    },
+    "XLU": {
+      "keeps_going": true,
+      "keeps_events": 8,
+      "keeps_edge": 0.007399084386266111,
+      "snaps_back": false,
+      "snaps_events": 6,
+      "snaps_edge": -0.002906271823023481
+    },
+    "XLB": {
+      "keeps_going": false,
+      "keeps_events": 10,
+      "keeps_edge": -0.00881715885968126,
+      "snaps_back": false,
+      "snaps_events": 20,
+      "snaps_edge": -0.001031443928775468
+    },
+    "XLC": {
+      "keeps_going": false,
+      "keeps_events": 13,
+      "keeps_edge": -0.0061428058858287275,
+      "snaps_back": true,
+      "snaps_events": 18,
+      "snaps_edge": 0.008394689342872744
+    },
+    "XLRE": {
+      "keeps_going": true,
+      "keeps_events": 6,
+      "keeps_edge": 0.013648670064396101,
+      "snaps_back": false,
+      "snaps_events": 7,
+      "snaps_edge": -0.004061887191874161
+    },
+    "TLT": {
+      "keeps_going": false,
+      "keeps_events": 4,
+      "keeps_edge": -0.0037112258306580877,
+      "snaps_back": false,
+      "snaps_events": 6,
+      "snaps_edge": 0.0012519056094068043
+    },
+    "IEF": {
+      "keeps_going": false,
+      "keeps_events": 8,
+      "keeps_edge": -0.006523161601393364,
+      "snaps_back": true,
+      "snaps_events": 10,
+      "snaps_edge": 0.002040930700572809
+    },
+    "SHY": {
+      "keeps_going": false,
+      "keeps_events": 12,
+      "keeps_edge": -0.0001085827813027216,
+      "snaps_back": true,
+      "snaps_events": 12,
+      "snaps_edge": 0.0007394191773251677
+    },
+    "GLD": {
+      "keeps_going": false,
+      "keeps_events": 13,
+      "keeps_edge": -0.012829958174412659,
+      "snaps_back": false,
+      "snaps_events": 19,
+      "snaps_edge": -0.0010770168802636424
+    },
+    "SLV": {
+      "keeps_going": false,
+      "keeps_events": 9,
+      "keeps_edge": -0.020214442446738916,
+      "snaps_back": false,
+      "snaps_events": 17,
+      "snaps_edge": -0.009476789128768086
+    },
+    "USO": {
+      "keeps_going": false,
+      "keeps_events": 8,
+      "keeps_edge": -0.002279156752709734,
+      "snaps_back": false,
+      "snaps_events": 10,
+      "snaps_edge": -0.010997593306091133
+    },
+    "DBC": {
+      "keeps_going": true,
+      "keeps_events": 5,
+      "keeps_edge": 0.003961069699133965,
+      "snaps_back": false,
+      "snaps_events": 7,
+      "snaps_edge": -0.001769013001596168
+    }
+  },
+  "candidates": [
+    {
+      "ticker": "SPY",
+      "family": "dip_buy",
+      "label": "snaps_back",
+      "pick": {
+        "total_return": 0.03536424278299166,
+        "return_per_year": 0.017516403489219012,
+        "max_drawdown": -0.05357461419249199,
+        "trades": 20,
+        "profit_factor": 1.4356814286769142
+      },
+      "failed_at": null,
+      "neighbors": {
+        "rsi_below=5": 0.016110234803658363,
+        "rsi_below=15": 0.0838494886366401,
+        "exit_sma=3": 0.025796324619998368,
+        "exit_sma=10": 0.05449637976923172
+      },
+      "recent": {
+        "total_return": 0.08114071776503473,
+        "return_per_year": 0.08119849125055523,
+        "max_drawdown": -0.028674102838012083,
+        "trades": 9,
+        "profit_factor": 7.448618853348647,
+        "return_per_drawdown": 2.8317709436025917
+      }
+    },
+    {
+      "ticker": "QQQ",
+      "family": "breakout",
+      "label": "keeps_going",
+      "pick": {
+        "total_return": 0.2780043005792874,
+        "return_per_year": 0.13039368819857233,
+        "max_drawdown": -0.0974540193300909,
+        "trades": 6,
+        "profit_factor": 4.3116089826676225
+      },
+      "failed_at": null,
+      "neighbors": {
+        "high_bars=20": 0.2517104748554915,
+        "high_bars=100": 0.27776158547300445,
+        "low_bars=10": 0.13948199352517077,
+        "low_bars=50": 0.08907435502662175
+      },
+      "recent": {
+        "total_return": 0.12658561535445312,
+        "return_per_year": 0.12667759130462075,
+        "max_drawdown": -0.04940712088979404,
+        "trades": 2,
+        "profit_factor": 3.7643617459098695,
+        "return_per_drawdown": 2.5639541228719596
+      }
+    },
+    {
+      "ticker": "QQQ",
+      "family": "dip_buy",
+      "label": "snaps_back",
+      "pick": {
+        "total_return": 0.1293672407811155,
+        "return_per_year": 0.0626726996460576,
+        "max_drawdown": -0.039568768506611396,
+        "trades": 18,
+        "profit_factor": 3.883010213728409
+      },
+      "failed_at": null,
+      "neighbors": {
+        "rsi_below=5": 0.05323567549055874,
+        "rsi_below=15": 0.18291078001014616,
+        "exit_sma=3": 0.09918353586716733,
+        "exit_sma=10": 0.17000134385880172
+      },
+      "recent": {
+        "total_return": 0.09594656962633197,
+        "return_per_year": 0.09601534501143782,
+        "max_drawdown": -0.07420564081987835,
+        "trades": 10,
+        "profit_factor": 2.28072693994005,
+        "return_per_drawdown": 1.2939089798375145
+      }
+    },
+    {
+      "ticker": "IWM",
+      "family": "breakout",
+      "label": "keeps_going",
+      "pick": {
+        "total_return": 0.018433161356759653,
+        "return_per_year": 0.009168191015705318,
+        "max_drawdown": -0.14444836486317714,
+        "trades": 6,
+        "profit_factor": 1.175903407350876
+      },
+      "failed_at": "neighbors",
+      "neighbors": {
+        "high_bars=20": 0.06506417040068291,
+        "high_bars=100": -0.1293028846192361,
+        "low_bars=10": 0.009350292592340104,
+        "low_bars=50": 0.13558759919887797
+      }
+    },
+    {
+      "ticker": "DIA",
+      "family": "dip_buy",
+      "label": "snaps_back",
+      "pick": {
+        "total_return": 0.10683186514005394,
+        "return_per_year": 0.05202425075736383,
+        "max_drawdown": -0.07024363153091961,
+        "trades": 24,
+        "profit_factor": 2.3053937814163117
+      },
+      "failed_at": "neighbors",
+      "neighbors": {
+        "rsi_below=5": -0.0006758076530952728,
+        "rsi_below=15": 0.07972203927301669,
+        "exit_sma=3": 0.04433189002508042,
+        "exit_sma=10": 0.19496621407745685
+      }
+    },
+    {
+      "ticker": "XLK",
+      "family": "breakout",
+      "label": "keeps_going",
+      "pick": {
+        "total_return": 0.2937428535130897,
+        "return_per_year": 0.1373279973540924,
+        "max_drawdown": -0.07230772205087788,
+        "trades": 7,
+        "profit_factor": 22.93568494624892
+      },
+      "failed_at": null,
+      "neighbors": {
+        "high_bars=20": 0.14442338076030925,
+        "high_bars=100": 0.21959341405533395,
+        "low_bars=10": 0.19534547353178633,
+        "low_bars=50": 0.21976103384135826
+      },
+      "recent": {
+        "total_return": 0.08490547332600862,
+        "return_per_year": 0.08496603121596791,
+        "max_drawdown": -0.14426966536746,
+        "trades": 3,
+        "profit_factor": 1.695318491145874,
+        "return_per_drawdown": 0.5889389914335518
+      }
+    },
+    {
+      "ticker": "XLE",
+      "family": "breakout",
+      "label": "keeps_going",
+      "pick": {
+        "total_return": 0.17129272267412565,
+        "return_per_year": 0.08220425985099666,
+        "max_drawdown": -0.10682657086114211,
+        "trades": 4,
+        "profit_factor": 5.701264421024879
+      },
+      "failed_at": "neighbors",
+      "neighbors": {
+        "high_bars=20": -0.07048904325572924,
+        "high_bars=100": 0.0005347491521050518,
+        "low_bars=10": 0.16750120906289978,
+        "low_bars=50": 0.018732589946532485
+      }
+    },
+    {
+      "ticker": "XLV",
+      "family": "dip_buy",
+      "label": "snaps_back",
+      "pick": {
+        "total_return": 0.057298135001819794,
+        "return_per_year": 0.02823044217067583,
+        "max_drawdown": -0.04697880606428384,
+        "trades": 19,
+        "profit_factor": 2.565082551274236
+      },
+      "failed_at": null,
+      "neighbors": {
+        "rsi_below=5": 0.042076159890869214,
+        "rsi_below=15": 0.04102200502076503,
+        "exit_sma=3": 0.04771026612911511,
+        "exit_sma=10": 0.0735707514625521
+      },
+      "recent": {
+        "total_return": 0.000979489724213689,
+        "return_per_year": 0.0009801609362658503,
+        "max_drawdown": -0.024623556479798192,
+        "trades": 2,
+        "profit_factor": Infinity,
+        "return_per_drawdown": 0.039805823219322516
+      }
+    },
+    {
+      "ticker": "XLY",
+      "family": "breakout",
+      "label": "keeps_going",
+      "pick": {
+        "total_return": 0.11459435710769417,
+        "return_per_year": 0.05570433813150544,
+        "max_drawdown": -0.08130618736299011,
+        "trades": 6,
+        "profit_factor": 4.321464790300871
+      },
+      "failed_at": null,
+      "neighbors": {
+        "high_bars=20": 0.1483566073774012,
+        "high_bars=100": 0.030552782759038388,
+        "low_bars=10": 0.193177096001103,
+        "low_bars=50": 0.032138620314748234
+      },
+      "recent": {
+        "total_return": 0.19962516390218998,
+        "return_per_year": 0.1997747230530027,
+        "max_drawdown": -0.08810227415743788,
+        "trades": 3,
+        "profit_factor": Infinity,
+        "return_per_drawdown": 2.2675319674042385
+      }
+    },
+    {
+      "ticker": "XLY",
+      "family": "dip_buy",
+      "label": "snaps_back",
+      "pick": {
+        "total_return": 0.13527968055890827,
+        "return_per_year": 0.06544880687900001,
+        "max_drawdown": -0.05481964907190495,
+        "trades": 15,
+        "profit_factor": 4.127475327724045
+      },
+      "failed_at": null,
+      "neighbors": {
+        "rsi_below=5": 0.06157988699813122,
+        "rsi_below=15": 0.1028488508837988,
+        "exit_sma=3": 0.1296015453136865,
+        "exit_sma=10": 0.1441868327207365
+      },
+      "recent": {
+        "total_return": 0.10010789056698255,
+        "return_per_year": 0.10017978290002083,
+        "max_drawdown": -0.055583024648575674,
+        "trades": 10,
+        "profit_factor": 3.324087805799944,
+        "return_per_drawdown": 1.8023449341486666
+      }
+    },
+    {
+      "ticker": "XLP",
+      "family": "dip_buy",
+      "label": "snaps_back",
+      "pick": {
+        "total_return": -0.010327251076373334,
+        "return_per_year": -0.005173494457020422,
+        "max_drawdown": -0.05361994829443162,
+        "trades": 14,
+        "profit_factor": 0.8290712202568435
+      },
+      "failed_at": "profitable"
+    },
+    {
+      "ticker": "XLU",
+      "family": "breakout",
+      "label": "keeps_going",
+      "pick": {
+        "total_return": 0.04254214872197659,
+        "return_per_year": 0.021034984799798817,
+        "max_drawdown": -0.1211764607388478,
+        "trades": 6,
+        "profit_factor": 1.3671272631803986
+      },
+      "failed_at": "recent year",
+      "neighbors": {
+        "high_bars=20": 0.06082286868182796,
+        "high_bars=100": 0.14168417090727803,
+        "low_bars=10": 0.09170756322060392,
+        "low_bars=50": 0.14724674332918708
+      },
+      "recent": {
+        "total_return": -0.03298781108605853,
+        "return_per_year": -0.033010028385421775,
+        "max_drawdown": -0.10280391523434596,
+        "trades": 4,
+        "profit_factor": 0.6707959357008945,
+        "return_per_drawdown": -0.32109699625908206
+      }
+    },
+    {
+      "ticker": "XLC",
+      "family": "dip_buy",
+      "label": "snaps_back",
+      "pick": {
+        "total_return": 0.20933156833926403,
+        "return_per_year": 0.09962464460187426,
+        "max_drawdown": -0.04150264442125762,
+        "trades": 18,
+        "profit_factor": 9.779254284089804
+      },
+      "failed_at": null,
+      "neighbors": {
+        "rsi_below=5": 0.10029799057802413,
+        "rsi_below=15": 0.20661889762875063,
+        "exit_sma=3": 0.13800080949041305,
+        "exit_sma=10": 0.2706174126537759
+      },
+      "recent": {
+        "total_return": 0.043227794995762014,
+        "return_per_year": 0.04325803443189269,
+        "max_drawdown": -0.0414954044528969,
+        "trades": 12,
+        "profit_factor": 2.0924022957474535,
+        "return_per_drawdown": 1.0424777153575313
+      }
+    },
+    {
+      "ticker": "XLRE",
+      "family": "breakout",
+      "label": "keeps_going",
+      "pick": {
+        "total_return": 0.162226388995806,
+        "return_per_year": 0.07801061376758556,
+        "max_drawdown": -0.08352460147933616,
+        "trades": 5,
+        "profit_factor": 4.035054910893092
+      },
+      "failed_at": "recent year",
+      "neighbors": {
+        "high_bars=20": 0.20250056671286898,
+        "high_bars=100": 0.05048810384695179,
+        "low_bars=10": 0.2371953373188851,
+        "low_bars=50": 0.1331410502038577
+      },
+      "recent": {
+        "total_return": -0.15775798645167072,
+        "return_per_year": -0.15785702360442644,
+        "max_drawdown": -0.16020377332975677,
+        "trades": 6,
+        "profit_factor": 0.0,
+        "return_per_drawdown": -0.9853514703395914
+      }
+    },
+    {
+      "ticker": "IEF",
+      "family": "dip_buy",
+      "label": "snaps_back",
+      "pick": {
+        "total_return": 0.019562087263593764,
+        "return_per_year": 0.009726981398293422,
+        "max_drawdown": -0.015759344892258276,
+        "trades": 11,
+        "profit_factor": 3.409985039523103
+      },
+      "failed_at": null,
+      "neighbors": {
+        "rsi_below=5": 0.011442902918925801,
+        "rsi_below=15": 0.0018320681717411968,
+        "exit_sma=3": 0.005068344123962065,
+        "exit_sma=10": 0.022003550505756753
+      },
+      "recent": {
+        "total_return": 0.011981542125275357,
+        "return_per_year": 0.011989797662943946,
+        "max_drawdown": -0.025802200176498813,
+        "trades": 9,
+        "profit_factor": 1.5908514051381812,
+        "return_per_drawdown": 0.4646812124907281
+      }
+    },
+    {
+      "ticker": "SHY",
+      "family": "dip_buy",
+      "label": "snaps_back",
+      "pick": {
+        "total_return": -0.004185703110788697,
+        "return_per_year": -0.0020936146656209687,
+        "max_drawdown": -0.0063428809400748465,
+        "trades": 11,
+        "profit_factor": 0.43814753069246
+      },
+      "failed_at": "profitable"
+    },
+    {
+      "ticker": "DBC",
+      "family": "breakout",
+      "label": "keeps_going",
+      "pick": {
+        "total_return": -0.07257756133304849,
+        "return_per_year": -0.036947438689911016,
+        "max_drawdown": -0.08790453156784139,
+        "trades": 5,
+        "profit_factor": 0.0
+      },
+      "failed_at": "profitable"
+    }
+  ],
+  "ranking": [
+    {
+      "candidate": "SPY dip-buy",
+      "result": "picked",
+      "correlations": {}
+    },
+    {
+      "candidate": "QQQ breakout",
+      "result": "picked",
+      "correlations": {
+        "SPY dip-buy": 0.22198751175433035
+      }
+    },
+    {
+      "candidate": "XLY breakout",
+      "result": "picked",
+      "correlations": {
+        "SPY dip-buy": 0.21562680141153534,
+        "QQQ breakout": 0.543547961287422
+      }
+    },
+    {
+      "candidate": "XLY dip-buy",
+      "result": "roster full"
+    },
+    {
+      "candidate": "QQQ dip-buy",
+      "result": "roster full"
+    },
+    {
+      "candidate": "XLC dip-buy",
+      "result": "roster full"
+    },
+    {
+      "candidate": "XLK breakout",
+      "result": "roster full"
+    },
+    {
+      "candidate": "IEF dip-buy",
+      "result": "roster full"
+    },
+    {
+      "candidate": "XLV dip-buy",
+      "result": "roster full"
+    }
+  ],
+  "roster": [
+    {
+      "name": "SPY dip-buy",
+      "ticker": "SPY",
+      "family": "DIP-BUY",
+      "enabled": true,
+      "rsi_below": 10,
+      "exit_above_avg_days": 5,
+      "max_days": 10,
+      "stop": 0.08
+    },
+    {
+      "name": "QQQ breakout",
+      "ticker": "QQQ",
+      "family": "BREAKOUT",
+      "enabled": true,
+      "high_days": 50,
+      "low_days": 20,
+      "stop": 0.1
+    },
+    {
+      "name": "XLY breakout",
+      "ticker": "XLY",
+      "family": "BREAKOUT",
+      "enabled": true,
+      "high_days": 50,
+      "low_days": 20,
+      "stop": 0.1
+    }
+  ]
+}

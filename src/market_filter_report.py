@@ -139,7 +139,7 @@ def main():
           f"({(te['with']['max_drawdown'] - te['without']['max_drawdown'])*100:+.2f} points). Overall **{'pass' if te['pass'] else 'fail'}**.", "",
           "Confirmed with Brennan on 2026-12-15: the drawdown check compares against the account without the filter on the same "
           "locked test. The locked test has been used for this filter; a changed version is a new idea and goes through the full test process.", "",
-          "Logged in results/ideas_log.csv (P6 rows) and results/locked_test_log.json. Daily equity, VIX, median, breadth, on and gold "
+          "Logged in results/ideas_log.csv (P5b rows) and results/locked_test_log.json. Daily equity, VIX, median, breadth, on and gold "
           "flags: results/market_filter_daily.csv."]
     (ROOT / "reports" / "filter.md").write_text("\n".join(R) + "\n", encoding="utf-8")
     H.to_csv(RES / "market_filter_holds.csv", index=False)

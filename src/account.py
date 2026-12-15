@@ -84,8 +84,12 @@ def _bars_for(system, last_day):
 
 
 def run(system: dict, start, end, funding: str | None = None, size_rule: bool | None = None, bars=None,
-        market_filter: dict | None | bool = None, filter_inputs=None) -> AccountResult:
-    """market_filter: None = use system["market_filter"] if it's there and enabled; False = off;
+        market_filter: dict | None | bool = None, filter_inputs=None, active: dict | None = None) -> AccountResult:
+    """active: {sleeve name: bool Series on the trading days} for a roster that changes (the quarterly
+    re-pick). A sleeve may only hold at an open where it's active: on the first open it isn't, a
+    trade it holds is sold at that open (how="dropped"); while it's active it waits for its next
+    entry signal; a sleeve that stays active keeps its trade. None = every sleeve always active.
+market_filter: None = use system["market_filter"] if it's there and enabled; False = off;
     a dict = use those settings. While the filter's `gold` flag is on at a close, the core holds
     the filter's `hold` ticker at the next open instead of what the trend switch says."""
     cfg = S.load()
@@ -124,7 +128,9 @@ def run(system: dict, start, end, funding: str | None = None, size_rule: bool | 
         sg = fn(bars, **p)
         sigs.append({"name": s["name"], "t": s["ticker"], "en": sg["enter"].to_numpy(), "ex": sg["exit"].to_numpy(),
                      "st": sg["stopped"].to_numpy(), "fill": sg["fill"].to_numpy(),
-                     "wild": wild_days(bars[s["ticker"]]["close"]).to_numpy()})
+                     "wild": wild_days(bars[s["ticker"]]["close"]).to_numpy(),
+                     "act": (np.ones(len(idx), bool) if active is None else
+                             active[s["name"]].reindex(idx).fillna(False).astype(bool).to_numpy())})
     O = {t: df["open"].to_numpy(float) for t, df in bars.items()}
     C = {t: df["close"].to_numpy(float) for t, df in bars.items()}
     bil = C[cash_t]
@@ -149,6 +155,13 @@ def run(system: dict, start, end, funding: str | None = None, size_rule: bool | 
             elif cash > 0:                                 # idle money in the cash ticker
                 cash *= bil[d] / bil[d - 1]
             moved = False
+            for k, g in enumerate(sigs):                   # sleeves dropped from the roster sell at the open
+                if not g["act"][d] and sl_sh[k] > 0:
+                    got = sl_sh[k] * O[g["t"]][d] * (1 - c); costs += sl_sh[k] * O[g["t"]][d] * c
+                    cash += got
+                    trades.append({**sl_tr[k], "exit_date": idx[d], "exit_price": O[g["t"]][d], "how": "dropped",
+                                   "pnl": got - sl_tr[k]["spent"]})
+                    sl_sh[k], sl_tr[k], moved = 0.0, None, True
             for k, g in enumerate(sigs):                   # sleeve exits at the open
                 if g["ex"][d] and sl_sh[k] > 0:
                     got = sl_sh[k] * O[g["t"]][d] * (1 - c); costs += sl_sh[k] * O[g["t"]][d] * c
@@ -157,7 +170,7 @@ def run(system: dict, start, end, funding: str | None = None, size_rule: bool | 
                                    "pnl": got - sl_tr[k]["spent"]})
                     sl_sh[k], sl_tr[k], moved = 0.0, None, True
             for k, g in enumerate(sigs):                   # sleeve entries at the open
-                if g["en"][d] and sl_sh[k] == 0 and d - 1 >= lo:
+                if g["en"][d] and g["act"][d] and sl_sh[k] == 0 and d - 1 >= lo:
                     half = size_rule and bool(g["wild"][d - 1])
                     spend = slot * eq_prev * (0.5 if half else 1.0)
                     sl_sh[k] = spend / (1 + c) / O[g["t"]][d]; costs += spend - spend / (1 + c)
