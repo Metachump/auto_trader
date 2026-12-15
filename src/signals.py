@@ -136,3 +136,21 @@ def breakout(bars: dict[str, pd.DataFrame], ticker: str, **params) -> pd.DataFra
 
 dip_buy.guard_deps = [_sleeve_machine]
 breakout.guard_deps = [_sleeve_machine]
+
+
+# ---------------- bench: Claude's ideas that passed every gate (Prompt 4b) ----------------
+# The rules live in src/idea_rules.py, imported here unchanged so the code that was tested (and
+# whose hash is in results/locked_test_log.json) is the code on the bench. Bench only: nothing
+# here goes into the account. Each rule is listed with the tickers it passed on.
+from .idea_rules import (three_down, ten_day_low, tight_breakout, six_month_momentum,  # noqa: E402
+                         average_stack, strong_close_breakout, uptrend_pause)
+
+BENCH = {
+    "three_down": (three_down, ["XLK"]),
+    "ten_day_low": (ten_day_low, ["QQQ", "XLI", "XLC"]),
+    "tight_breakout": (tight_breakout, ["XLF", "XLC", "SHY"]),
+    "six_month_momentum": (six_month_momentum, ["QQQ", "XLK", "XLF", "XLC", "SHY"]),
+    "average_stack": (average_stack, ["QQQ", "XLK", "XLC", "SHY", "USO"]),
+    "strong_close_breakout": (strong_close_breakout, ["QQQ", "XLC"]),
+    "uptrend_pause": (uptrend_pause, ["XLK"]),
+}

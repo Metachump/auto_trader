@@ -4,7 +4,8 @@ re-pick all judge candidates the same way. Windows and minimums are settings.
 Gates, in order (a candidate stops at the first one it fails):
   1 fits         its ticker has the family's label (on the training window, src/labels.py)
   2 profitable   makes money after costs on training
-  3 trades       enough trades on training (dip-buy 15, breakout 6)
+  3 trades       enough trades on training (dip-buy 15, breakout 6; any other family: 15 if its
+                 average hold on training is 10 days or less, 6 otherwise)
   4 pf           profit factor of at least 1.3 on training
   5 neighbors    every one-setting-at-a-time neighbor is profitable on training
   6 locked test  run once, only for candidates that passed 1-5: profitable after costs and a
@@ -18,6 +19,7 @@ import json
 from dataclasses import dataclass, field
 from datetime import date, datetime
 
+import numpy as np
 import pandas as pd
 
 from . import backtest as B
@@ -34,7 +36,8 @@ class Family:
     fn: object
     label: str                       # labels.py label it needs
     neighbors: tuple                 # one-setting-at-a-time changes
-    min_trades: int
+    min_trades: int | None = None    # None: set by the average hold (see GateSettings)
+    rules: str = ""
 
 
 FAMILIES = {
@@ -51,7 +54,10 @@ class GateSettings:
     train_end: date
     test_start: date
     test_end: date
-    min_trades: dict = field(default_factory=lambda: {k: f.min_trades for k, f in FAMILIES.items()})
+    min_trades: dict = field(default_factory=lambda: {"dip_buy": 15, "breakout": 6})
+    short_hold_days: float = 10.0    # average hold of this many days or less counts as short
+    min_trades_short: int = 15
+    min_trades_long: int = 6
     min_profit_factor: float = 1.3
     test_max_dd_multiple: float = 2.0
     label_settings: L.LabelSettings = L.DEFAULT
@@ -60,6 +66,18 @@ class GateSettings:
     def from_settings(cls, cfg: S.Settings | None = None, **kw):
         cfg = cfg or S.load()
         return cls(cfg.train_start, cfg.train_end, cfg.test_start, cfg.test_end, **kw)
+
+
+def register(f: Family) -> Family:
+    FAMILIES[f.name] = f
+    return f
+
+
+def trades_needed(family: str, rep: dict, gs: GateSettings) -> int:
+    if family in gs.min_trades:
+        return gs.min_trades[family]
+    h = rep.get("avg_hold_days", float("nan"))
+    return gs.min_trades_short if not (h > gs.short_hold_days) else gs.min_trades_long
 
 
 def label_ticker(close: pd.Series, gs: GateSettings) -> dict:
@@ -77,6 +95,12 @@ def run_one(bars, ticker, family: str, params: dict | None, start, end, cost=Non
     rep = {k: v for k, v in res.report.items() if k != "guard"}
     rep["exposure"] = res.exposure
     rep["stops"] = int((res.trades["how"] == "stop").sum()) if len(res.trades) else 0
+    if len(res.trades):   # trading days held: entry open to exit open (a stop day counts as held)
+        idx = bars[ticker].index
+        a = idx.searchsorted(res.trades["entry_date"]); b = idx.searchsorted(res.trades["exit_date"])
+        rep["avg_hold_days"] = float(np.mean(b - a + (res.trades["how"] != "exit").to_numpy()))
+    else:
+        rep["avg_hold_days"] = float("nan")
     return {"report": rep, "equity": res.equity, "trades": res.trades}
 
 
@@ -85,11 +109,12 @@ def train_gates(bars_train, ticker: str, family: str, labels: dict, gs: GateSett
     f = FAMILIES[family]
     r = run_one(bars_train, ticker, family, None, gs.train_start, gs.train_end)
     rep = r["report"]
-    out = {"ticker": ticker, "family": family, "label_needed": f.label, "train": rep, "gates": {}, "failed_at": None}
+    out = {"ticker": ticker, "family": family, "label_needed": f.label, "train": rep, "gates": {}, "failed_at": None,
+           "trades_needed": trades_needed(family, rep, gs)}
     checks = [
         ("fits", bool(labels.get(f.label))),
         ("profitable", rep["total_return"] > 0),
-        ("trades", rep["trades"] >= gs.min_trades[family]),
+        ("trades", rep["trades"] >= trades_needed(family, rep, gs)),
         ("pf", rep["profit_factor"] >= gs.min_profit_factor),
     ]
     for g, ok in checks:

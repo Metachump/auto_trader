@@ -87,5 +87,215 @@
     "total_return": 0.04500025073413938,
     "max_drawdown": -0.16182221248358675,
     "pass": true
+  },
+  {
+    "rule": "three_down ticker=SPY code=46c06d62a76a35ee test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": -0.009553415504819252,
+    "max_drawdown": -0.05077182446539108,
+    "pass": false
+  },
+  {
+    "rule": "three_down ticker=QQQ code=46c06d62a76a35ee test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": -0.03626353676171401,
+    "max_drawdown": -0.06914877673331565,
+    "pass": false
+  },
+  {
+    "rule": "three_down ticker=XLK code=46c06d62a76a35ee test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": 0.06508048736615679,
+    "max_drawdown": -0.07791976388655686,
+    "pass": true
+  },
+  {
+    "rule": "three_down ticker=XLC code=46c06d62a76a35ee test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": -0.05467438432215321,
+    "max_drawdown": -0.10173595062058538,
+    "pass": false
+  },
+  {
+    "rule": "three_down ticker=GLD code=46c06d62a76a35ee test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": -0.06624580538754121,
+    "max_drawdown": -0.1542875039703967,
+    "pass": false
+  },
+  {
+    "rule": "weak_close ticker=XLC code=b71a788b95ee879a test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": -0.029298285073151242,
+    "max_drawdown": -0.06351891569947477,
+    "pass": false
+  },
+  {
+    "rule": "ten_day_low ticker=QQQ code=1f7985c0e1e92432 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": 0.042099808449241216,
+    "max_drawdown": -0.09962261977458553,
+    "pass": true
+  },
+  {
+    "rule": "ten_day_low ticker=XLI code=1f7985c0e1e92432 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": 0.11297245413049994,
+    "max_drawdown": -0.07223028544849375,
+    "pass": true
+  },
+  {
+    "rule": "ten_day_low ticker=XLC code=1f7985c0e1e92432 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": 0.003698235404010264,
+    "max_drawdown": -0.06541694681746513,
+    "pass": true
+  },
+  {
+    "rule": "sharp_drop ticker=USO code=3b22ab54ebb949c7 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": -0.04273524353473068,
+    "max_drawdown": -0.18602102768322382,
+    "pass": false
+  },
+  {
+    "rule": "tight_breakout ticker=XLF code=f844288faac63a1e test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": 0.07131621090035778,
+    "max_drawdown": -0.08284495949077086,
+    "pass": true
+  },
+  {
+    "rule": "tight_breakout ticker=XLY code=f844288faac63a1e test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": -0.1415131945593724,
+    "max_drawdown": -0.1645647137752485,
+    "pass": false
+  },
+  {
+    "rule": "tight_breakout ticker=XLC code=f844288faac63a1e test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": 0.08168854857976893,
+    "max_drawdown": -0.11569713885749333,
+    "pass": true
+  },
+  {
+    "rule": "tight_breakout ticker=SHY code=f844288faac63a1e test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": 0.029844936559016988,
+    "max_drawdown": -0.008702987317555921,
+    "pass": true
+  },
+  {
+    "rule": "six_month_momentum ticker=QQQ code=81967efaeaeb9c8e test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": 0.14702676739532405,
+    "max_drawdown": -0.14240831012896427,
+    "pass": true
+  },
+  {
+    "rule": "six_month_momentum ticker=XLK code=81967efaeaeb9c8e test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": 0.1985290473730752,
+    "max_drawdown": -0.17828878128852121,
+    "pass": true
+  },
+  {
+    "rule": "six_month_momentum ticker=XLF code=81967efaeaeb9c8e test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:04",
+    "total_return": 0.002471570500260256,
+    "max_drawdown": -0.12361546290886372,
+    "pass": true
+  },
+  {
+    "rule": "six_month_momentum ticker=XLC code=81967efaeaeb9c8e test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": 0.06782505331115907,
+    "max_drawdown": -0.13576557708717363,
+    "pass": true
+  },
+  {
+    "rule": "six_month_momentum ticker=SHY code=81967efaeaeb9c8e test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": 0.017307117515915404,
+    "max_drawdown": -0.020770654080254913,
+    "pass": true
+  },
+  {
+    "rule": "average_stack ticker=QQQ code=6c8ecf30819fbed9 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": 0.16608953610967303,
+    "max_drawdown": -0.09042346719780281,
+    "pass": true
+  },
+  {
+    "rule": "average_stack ticker=XLK code=6c8ecf30819fbed9 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": 0.2292911641786617,
+    "max_drawdown": -0.1278804984961791,
+    "pass": true
+  },
+  {
+    "rule": "average_stack ticker=XLY code=6c8ecf30819fbed9 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": -0.012476657436979899,
+    "max_drawdown": -0.10085942679952586,
+    "pass": false
+  },
+  {
+    "rule": "average_stack ticker=XLC code=6c8ecf30819fbed9 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": 0.015300633196728697,
+    "max_drawdown": -0.13320825367915157,
+    "pass": true
+  },
+  {
+    "rule": "average_stack ticker=SHY code=6c8ecf30819fbed9 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": 0.042367701422777015,
+    "max_drawdown": -0.0083665226602605,
+    "pass": true
+  },
+  {
+    "rule": "average_stack ticker=USO code=6c8ecf30819fbed9 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": 0.7806037555814316,
+    "max_drawdown": -0.20700008196804442,
+    "pass": true
+  },
+  {
+    "rule": "strong_close_breakout ticker=QQQ code=c4ec656091b0aab0 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": 0.028964002098828434,
+    "max_drawdown": -0.08460353826354816,
+    "pass": true
+  },
+  {
+    "rule": "strong_close_breakout ticker=XLF code=c4ec656091b0aab0 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": -0.09546762461210123,
+    "max_drawdown": -0.12752964218531537,
+    "pass": false
+  },
+  {
+    "rule": "strong_close_breakout ticker=XLC code=c4ec656091b0aab0 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": 0.026211132068965304,
+    "max_drawdown": -0.10920448551488227,
+    "pass": true
+  },
+  {
+    "rule": "uptrend_pause ticker=XLK code=71d497933709328c test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": 0.2684260085288037,
+    "max_drawdown": -0.07680843730860099,
+    "pass": true
+  },
+  {
+    "rule": "uptrend_pause ticker=XLC code=71d497933709328c test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:27:05",
+    "total_return": -0.030597250506116835,
+    "max_drawdown": -0.07798187372763721,
+    "pass": false
   }
 ]
