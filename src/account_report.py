@@ -226,6 +226,12 @@ dash.lineChart('acct_borrow_chart',{json.dumps(d_b)});dash.areaChart('acct_held_
             rows.append(row(f"Sleeve: {c['ticker']} {c['family'].replace('_', '-')}" + (" (in account)" if f"{c['ticker']} {c['family'].replace('_', '-')}" in names else ""), c["train"], c["test"]))
     rows.append(row("Full account (on top)", fin["on_top"]["train"], fin["on_top"]["test"]))
     rows.append(row("Full account (inside way)", fin["inside"]["train"], fin["inside"]["test"]))
+    mfj = RES / "market_filter.json"
+    if mfj.exists():
+        mf = json.loads(mfj.read_text())
+        if "test" in mf:
+            rows.append(row("Market filter: account with it (" + ("passed" if mf["passed"] else "failed, not in account") + ")",
+                            mf["train"]["with"], mf["test"]["with"]))
     otab = ("<table class='assets'><thead><tr><th></th><th colspan='3'>Training</th><th colspan='3'>Locked test</th></tr><tr><th style='text-align:left'>Backtest</th>"
             + "<th>Return/yr</th><th>Max DD</th><th>Return/DD</th>" * 2 + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
     spy = load_bars([cfg.market_ticker], cfg.data_start, cfg.test_end)[cfg.market_ticker]

@@ -154,3 +154,44 @@ BENCH = {
     "strong_close_breakout": (strong_close_breakout, ["QQQ", "XLC"]),
     "uptrend_pause": (uptrend_pause, ["XLK"]),
 }
+
+
+# ---------------- market filter (Prompt 6) ----------------
+def market_filter(bars: dict[str, pd.DataFrame], vix_days: int = 365, breadth_above: float = 0.50,
+                  line_bars: int = 200, hold_days: int = 5) -> pd.DataFrame:
+    """A condition on the whole market that sends the core to gold for a while.
+
+    bars["VIX"]["close"]  VIX close (FRED VIXCLS) on the trading calendar.
+    bars["STOCKS"]        one column of closes per S&P 500 stock (NaN where a stock has no bar).
+    At each close:
+      vix_high  VIX is above the median of its values in the `vix_days` calendar days before
+                that close (that close itself not included).
+      breadth   share of stocks closing above their own `line_bars`-day line, out of the stocks
+                that have a line that day.
+      on        vix_high and breadth > `breadth_above`.
+    The filter starts on a close where `on` turns true (it was false the close before) and no
+    hold is running. It then holds gold for `hold_days` days: `gold` is True on that close and
+    the next hold_days-1 closes, so the core holds gold for hold_days opens and then goes back to
+    normal trading. A new start needs `on` to turn true again after the hold.
+    """
+    v = bars["VIX"]["close"].astype(float)
+    med = v.rolling(f"{vix_days}D", closed="left").median()
+    vix_high = (v > med) & med.notna() & v.notna()
+    st = bars["STOCKS"].astype(float)
+    ln = st.rolling(line_bars, min_periods=line_bars).mean()
+    has = ln.notna() & st.notna()
+    above = (st > ln) & has
+    n = has.sum(axis=1)
+    breadth = (above.sum(axis=1) / n.where(n > 0)).astype(float)
+    on = (vix_high & (breadth > breadth_above)).to_numpy()
+    gold = [False] * len(on)
+    start = [False] * len(on)
+    left = 0
+    for i in range(len(on)):
+        if left > 0:
+            gold[i] = True; left -= 1
+        elif on[i] and (i == 0 or not on[i - 1]):
+            start[i] = gold[i] = True; left = hold_days - 1
+    return pd.DataFrame({"vix": v, "vix_median": med, "breadth": breadth, "on": on.astype(float),
+                         "start": pd.Series(start, index=v.index).astype(float),
+                         "gold": pd.Series(gold, index=v.index).astype(float)}, index=v.index)

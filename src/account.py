@@ -78,11 +78,16 @@ def _bars_for(system, last_day):
     cfg = S.load()
     core = system["core"]
     tick = list(dict.fromkeys([core["engine"], core["safe"], system.get("cash", cfg.cash_ticker),
+                               *([system["market_filter"]["hold"]] if system.get("market_filter", {}).get("hold") else []),
                                *[s["ticker"] for s in system.get("sleeves", []) if s.get("enabled", True)]]))
     return B._align(load_bars(tick, cfg.data_start, last_day))
 
 
-def run(system: dict, start, end, funding: str | None = None, size_rule: bool | None = None, bars=None) -> AccountResult:
+def run(system: dict, start, end, funding: str | None = None, size_rule: bool | None = None, bars=None,
+        market_filter: dict | None | bool = None, filter_inputs=None) -> AccountResult:
+    """market_filter: None = use system["market_filter"] if it's there and enabled; False = off;
+    a dict = use those settings. While the filter's `gold` flag is on at a close, the core holds
+    the filter's `hold` ticker at the next open instead of what the trend switch says."""
     cfg = S.load()
     funding = funding or system.get("funding", "on_top")
     assert funding in ("on_top", "inside")
@@ -101,7 +106,16 @@ def run(system: dict, start, end, funding: str | None = None, size_rule: bool | 
     cp = {"engine": core["engine"], "safe": core["safe"], "line_bars": int(core.get("line_days", 200))}
     B.guard(signals.trend_switch, {t: bars[t] for t in (core["engine"], core["safe"])}, cp, name="trend_switch")
     w = signals.trend_switch(bars, **cp)
-    core_pick = np.where(w[core["engine"]].to_numpy() > 0, core["engine"], core["safe"])
+    core_pick = np.where(w[core["engine"]].to_numpy() > 0, core["engine"], core["safe"]).astype(object)
+    mf = system.get("market_filter") if market_filter is None else (market_filter or None)
+    if mf and mf.get("enabled", True):
+        from .market import filter_inputs as _fi
+        fin = filter_inputs or _fi(idx)
+        fin = {k: v.reindex(idx) for k, v in fin.items()}
+        fp = {k: mf[k] for k in ("vix_days", "breadth_above", "line_bars", "hold_days") if k in mf}
+        B.guard(signals.market_filter, fin, fp, name="market_filter")
+        gold = signals.market_filter(fin, **fp)["gold"].to_numpy() > 0
+        core_pick[gold] = mf.get("hold", core["safe"])
     sigs = []
     for s in sleeves:
         fn, _ = FAMILY[s["family"]]

@@ -305,5 +305,13 @@
     "max_drawdown": -0.1278406953366087,
     "pass": null,
     "note": "account check, not a gate"
+  },
+  {
+    "rule": "market filter: VIX above 365-day median and breadth > 50% -> core in GLD 5 days {\"breadth_above\": 0.5, \"enabled\": true, \"hold\": \"GLD\", \"hold_days\": 5, \"line_bars\": 200, \"rule\": \"vix_breadth\", \"vix_days\": 365} code=43c4e16c5c418572 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T19:37:19",
+    "total_return": 0.7051287194754212,
+    "max_drawdown": -0.13600003322478005,
+    "pass": false,
+    "note": "max DD limit = account without filter -0.1278"
   }
 ]

@@ -192,3 +192,5 @@ timestamp,prompt,idea,window,result,detail
 2026-12-15T18:57:12,P5,account: size rule (half slot on wild days),train,drop,rpd on 0.526 vs off 0.585
 2026-12-15T18:57:12,P5,account: final (on top),locked test,ran once,test rpd 2.037
 2026-12-15T18:57:12,P5,account: final (inside),train+locked test,ran,"train rpd 0.553, test rpd 2.278"
+2026-12-15T19:37:19,P6,market filter: VIX above 365-day median and breadth > 50% -> core in GLD 5 days,train,pass,rpd with 1.005 vs without 0.585
+2026-12-15T19:37:19,P6,market filter: VIX above 365-day median and breadth > 50% -> core in GLD 5 days,locked test,fail (locked test),"test return 0.7051, max DD -0.1360 vs without -0.1278"

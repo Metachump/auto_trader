@@ -83,5 +83,10 @@
     "code_hash": "867ca5765403e4bb",
     "passed_at": "2026-12-15T18:40:12",
     "days_checked": 30
+  },
+  "market_filter": {
+    "code_hash": "43c4e16c5c418572",
+    "passed_at": "2026-12-15T19:37:19",
+    "days_checked": 30
   }
 }
