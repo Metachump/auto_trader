@@ -1,0 +1,83 @@
+# Phase 1 configuration only. No trading logic exists yet.
+# "TBD" values must be resolved and validated before the relevant module can run.
+
+[universe]
+market_proxy = "SPY"
+symbols = ["SPY"]
+min_price_usd = "TBD"
+min_average_daily_volume = "TBD"
+long_only = true
+cash_funded = true
+
+[market_data]
+timeframe = "1Day"
+price_adjustment = "split_and_dividend"
+
+[features]
+returns = true
+realized_volatility = true
+volume_change = true
+include_vix = false
+include_market_breadth = false
+realized_volatility_window_bars = "TBD"
+
+[hmm]
+min_states = 3
+max_states = 7
+state_count_selection = "BIC"
+fit_using_training_data_only = true
+inference_method = "forward_filter_only"
+regime_persistence_bars = 3
+flip_check_window_bars = 20
+max_flips_per_window = 4
+
+[allocation]
+max_invested_fraction = 0.95
+max_leverage = 1.0
+rebalance_frequency = "daily"
+minimum_rebalance_change = "TBD"
+low_confidence_scaling = "TBD"
+
+# Five-state labels are illustrative; 3-7 states are selected in training.
+[allocation.five_state_targets]
+crash = "TBD"
+bear = "TBD"
+neutral = "TBD"
+bull = "TBD"
+euphoria = "TBD"
+
+[backtest]
+training_trading_days = 252
+out_of_sample_trading_days = 126
+historical_start_date = "TBD"
+commission_bps = "TBD"
+slippage_bps = "TBD"
+model_overnight_gaps = true
+benchmarks = ["buy_and_hold", "sma_200", "random_entries_same_risk"]
+stress_one_day_crash_percentages = [10, 15]
+include_after_tax_estimate = true
+
+[risk]
+daily_loss_halve_positions_pct = 2.0
+daily_loss_close_all_pct = 3.0
+weekly_loss_halve_positions_pct = 5.0
+peak_drawdown_stop_pct = 10.0
+max_portfolio_risk_per_trade_pct = 1.0
+max_position_weight_pct = "TBD"
+block_file = "TRADING_BLOCKED"
+no_shorting = true
+no_options = true
+no_margin = true
+
+[broker]
+provider = "alpaca"
+paper = true
+allow_live_trading = false
+base_url = "https://paper-api.alpaca.markets"
+credentials_source = ".env"
+
+[monitoring]
+log_level = "INFO"
+dashboard_enabled = true
+critical_email_alerts = false
+critical_webhook_alerts = false
