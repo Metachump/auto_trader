@@ -1,0 +1,164 @@
+"""Build dashboard/index.html by joining dashboard/sections/* in name order.
+
+Run:  python dashboard/build.py
+The result opens by double-clicking. No server, no internet, standard library only.
+
+Section files are HTML fragments, normally one <section class="panel"> each.
+Placeholders filled in at build time:
+  {{PROJECT}}         project name
+  {{TODAY}}           today's date
+  {{SETTINGS_TABLE}}  the settings from CLAUDE.md as a table
+Charts: call dash.lineChart(elementId, {x:[...], series:[{name, values, color}]})
+inside a <script> in a section; hovering shows the values.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+SECTIONS = HERE / "sections"
+OUT = HERE / "index.html"
+PROJECT = "auto_trader"
+
+
+def settings_table() -> str:
+    path = ROOT / "CLAUDE.md"
+    if not path.exists():
+        return "<p>CLAUDE.md not found.</p>"
+    paras = [p.strip() for p in path.read_text(encoding="utf-8").split("\n\n") if p.strip()]
+    rows = []
+    for p in paras[1:]:  # first paragraph is the intro line
+        m = re.match(r"^([A-Z][A-Za-z ]{1,40}):\s+(.*)$", p, re.S)
+        label, value = (m.group(1), m.group(2)) if m else ("Rule", p)
+        rows.append(f"<tr><th>{html.escape(label)}</th><td>{html.escape(value)}</td></tr>")
+    return '<table class="kv">' + "".join(rows) + "</table>"
+
+
+TEMPLATE = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__PROJECT__ dashboard</title>
+<style>
+:root{--teal:#0f766e;--navy:#1e3a5f;--bronze:#a16207;--amber:#f59e0b;--bg:#f3f8fc;--ink:#000}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background-color:var(--bg);
+ background-image:linear-gradient(rgba(30,58,95,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(30,58,95,.06) 1px,transparent 1px);
+ background-size:24px 24px;color:var(--ink);
+ font-family:"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;line-height:1.45}
+header.top{padding:22px 32px 6px;color:var(--navy)}
+header.top h1{margin:0;font-size:22px;font-weight:650;letter-spacing:.01em}
+header.top .hint{font-size:12.5px;color:#334155;margin-top:2px}
+main{padding:12px 32px 48px;display:flex;flex-direction:column;gap:22px;max-width:1200px}
+.panel{background:rgba(255,255,255,.92);border:1px solid var(--teal);border-radius:6px;padding:18px 22px}
+.panel h2{margin:0;font-size:19px;font-weight:650;color:var(--ink)}
+.panel .sub{margin:3px 0 14px;font-size:13.5px;color:#1f2937}
+table.kv{border-collapse:collapse;width:100%;font-size:14px}
+table.kv th{text-align:left;vertical-align:top;white-space:nowrap;padding:7px 18px 7px 0;color:var(--navy);font-weight:600;width:1%}
+table.kv td{padding:7px 0}
+table.kv tr{border-top:1px solid rgba(15,118,110,.18)}
+table.kv tr:hover{background:rgba(15,118,110,.05)}
+.chart{position:relative;width:100%;height:360px}
+.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--teal);border-radius:4px;
+ padding:6px 9px;font-size:12.5px;display:none;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#ring{position:fixed;width:38px;height:38px;margin:-19px 0 0 -19px;border:3px solid var(--amber);
+ border-radius:50%;pointer-events:none;z-index:9998;left:-100px;top:-100px}
+#ink{position:fixed;inset:0;pointer-events:none;z-index:9997}
+body.drawing{user-select:none;cursor:crosshair}
+body.present header.top{display:none}
+body.present main{padding:0;max-width:none}
+body.present .panel{display:none}
+body.present .panel.current{display:block;position:fixed;left:0;top:0;width:1100px;transform-origin:0 0;margin:0}
+</style></head><body>
+<header class="top"><h1>__PROJECT__</h1>
+<div class="hint">P presents one panel at a time, arrow keys step, Escape returns. Shift-drag highlights.</div></header>
+<main>
+__SECTIONS__
+</main>
+<div id="ring"></div><canvas id="ink"></canvas><div class="tip" id="tip"></div>
+<script>
+(function(){
+const ring=document.getElementById('ring'),cv=document.getElementById('ink'),cx=cv.getContext('2d');
+const tip=document.getElementById('tip');
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+size();addEventListener('resize',()=>{size();if(presenting)place();});
+// amber ring follows the mouse
+addEventListener('mousemove',e=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+// shift-drag highlighter, fades ~2s after release
+let strokes=[],cur=null;
+addEventListener('mousedown',e=>{if(!e.shiftKey)return;e.preventDefault();document.body.classList.add('drawing');
+ cur={pts:[[e.clientX,e.clientY]],end:null};strokes.push(cur);});
+addEventListener('mousemove',e=>{if(cur)cur.pts.push([e.clientX,e.clientY]);});
+addEventListener('mouseup',()=>{if(cur){cur.end=performance.now();cur=null;document.body.classList.remove('drawing');}});
+(function loop(t){cx.clearRect(0,0,innerWidth,innerHeight);
+ strokes=strokes.filter(s=>!s.end||t-s.end<2000);
+ for(const s of strokes){const a=s.end?1-(t-s.end)/2000:1;if(s.pts.length<2)continue;
+  cx.globalAlpha=0.45*a;cx.strokeStyle='#f59e0b';cx.lineWidth=14;cx.lineCap='round';cx.lineJoin='round';
+  cx.beginPath();cx.moveTo(...s.pts[0]);for(const p of s.pts.slice(1))cx.lineTo(...p);cx.stroke();}
+ cx.globalAlpha=1;requestAnimationFrame(loop);})(0);
+// presenter mode
+const panels=[...document.querySelectorAll('.panel')];let idx=0,presenting=false;
+function place(){const p=panels[idx];if(!p)return;p.style.transform='none';
+ const w=p.offsetWidth,h=p.offsetHeight,W=innerWidth,H=innerHeight,m=16;
+ // keep bottom-right 25% width x 30% height empty: fit in left 75% (full height) or top 70% (full width)
+ const a={w:W*0.75-2*m,h:H-2*m},b={w:W-2*m,h:H*0.70-2*m};
+ const sa=Math.min(a.w/w,a.h/h),sb=Math.min(b.w/w,b.h/h);
+ const box=sa>=sb?a:b,s=Math.max(sa,sb);
+ const x=m+(box.w-w*s)/2,y=m+(box.h-h*s)/2;
+ p.style.transform=`translate(${x}px,${y}px) scale(${s})`;}
+function show(i){panels.forEach(p=>{p.classList.remove('current');p.style.transform='';});
+ idx=(i+panels.length)%panels.length;
+ if(presenting){panels[idx].classList.add('current');place();}
+ else panels[idx].scrollIntoView({behavior:'smooth',block:'start'});}
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+ if(e.key==='p'||e.key==='P'){presenting=true;document.body.classList.add('present');show(idx);}
+ else if(e.key==='Escape'){presenting=false;document.body.classList.remove('present');panels.forEach(p=>{p.classList.remove('current');p.style.transform='';});}
+ else if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();show(idx+1);}
+ else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(idx-1);}});
+// simple SVG line chart with hover values, for later sections
+window.dash={lineChart(id,d){const el=document.getElementById(id);const W=el.clientWidth||900,H=el.clientHeight||360,
+ L=60,R=16,T=12,B=28,n=d.x.length;let lo=Infinity,hi=-Infinity;
+ d.series.forEach(s=>s.values.forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}}));
+ if(lo===hi){lo-=1;hi+=1;}const X=i=>L+(W-L-R)*i/Math.max(1,n-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ const cols=['#0f766e','#1e3a5f','#a16207'];let svg=`<svg width="${W}" height="${H}" style="display:block">`;
+ for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);svg+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(30,58,95,.12)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11">${v.toLocaleString(undefined,{maximumFractionDigits:2})}</text>`;}
+ [0,Math.floor(n/2),n-1].forEach(i=>{svg+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11">${d.x[i]}</text>`;});
+ d.series.forEach((s,j)=>{let p='';s.values.forEach((v,i)=>{if(v!=null)p+=(p?'L':'M')+X(i)+','+Y(v);});
+  svg+=`<path d="${p}" fill="none" stroke="${s.color||cols[j%3]}" stroke-width="2"/>`;});
+ svg+=`<line id="${id}_g" y1="${T}" y2="${H-B}" stroke="#a16207" stroke-dasharray="3 3" visibility="hidden"/></svg>`;
+ el.innerHTML=svg;const g=document.getElementById(id+'_g');
+ el.onmousemove=e=>{const r=el.getBoundingClientRect(),sx=r.width/W,i=((e.clientX-r.left)/sx-L)/((W-L-R)/Math.max(1,n-1));
+  const k=Math.max(0,Math.min(n-1,Math.round(i)));g.setAttribute('x1',X(k));g.setAttribute('x2',X(k));g.setAttribute('visibility','visible');
+  tip.innerHTML=`<b>${d.x[k]}</b><br>`+d.series.map((s,j)=>`<span style="color:${s.color||cols[j%3]}">${s.name}</span>: ${s.values[k]==null?'n/a':s.values[k].toLocaleString(undefined,{maximumFractionDigits:4})}`).join('<br>');
+  tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';};
+ el.onmouseleave=()=>{tip.style.display='none';g.setAttribute('visibility','hidden');};}};
+})();
+</script></body></html>
+"""
+
+
+def build() -> Path:
+    files = sorted(p for p in SECTIONS.iterdir() if p.is_file() and not p.name.startswith("."))
+    fills = {
+        "{{PROJECT}}": PROJECT,
+        "{{TODAY}}": dt.date.today().strftime("%A, %B %d, %Y").replace(" 0", " "),
+        "{{SETTINGS_TABLE}}": settings_table(),
+    }
+    parts = []
+    for f in files:
+        text = f.read_text(encoding="utf-8")
+        for k, v in fills.items():
+            text = text.replace(k, v)
+        parts.append(f"<!-- {f.name} -->\n{text}")
+    page = TEMPLATE.replace("__PROJECT__", PROJECT).replace("__SECTIONS__", "\n".join(parts))
+    OUT.write_text(page, encoding="utf-8")
+    return OUT
+
+
+if __name__ == "__main__":
+    print(f"wrote {build()}")
