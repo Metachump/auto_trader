@@ -1,0 +1,133 @@
+{
+  "rule": {
+    "dip_pct": 0.08,
+    "avg_bars": 20,
+    "line_bars": 200,
+    "up_bars": 60,
+    "trail_pct": 0.1,
+    "parts": 10
+  },
+  "steps": {
+    "dip_pct": [
+      0.07,
+      0.09
+    ],
+    "avg_bars": [
+      15,
+      25
+    ],
+    "line_bars": [
+      150,
+      250
+    ],
+    "up_bars": [
+      40,
+      80
+    ],
+    "trail_pct": [
+      0.08,
+      0.12
+    ]
+  },
+  "list": {
+    "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+    "list_name": "S&P 500 members (Wikipedia, today's list)",
+    "pulled_on": "2026-12-15",
+    "listed": 503,
+    "kept": 482
+  },
+  "left_out": {
+    "ABNB": "missing 113 bars (first 2020-07-01)",
+    "APP": "missing 198 bars (first 2020-07-01)",
+    "COIN": "missing 197 bars (first 2020-07-01)",
+    "CEG": "missing 391 bars (first 2020-07-01)",
+    "DASH": "missing 112 bars (first 2020-07-01)",
+    "EXE": "missing 154 bars (first 2020-07-01)",
+    "FDXF": "missing 1482 bars (first 2020-07-01)",
+    "GEHC": "missing 620 bars (first 2020-07-01)",
+    "GEV": "missing 940 bars (first 2020-07-01)",
+    "HONA": "missing 1495 bars (first 2020-07-01)",
+    "HUBB": "high/low outside open/close",
+    "PLTR": "missing 63 bars (first 2020-07-01)",
+    "Q": "missing 1337 bars (first 2020-07-01)",
+    "RDDT": "missing 936 bars (first 2020-07-01)",
+    "HOOD": "missing 271 bars (first 2020-07-01)",
+    "RKT": "missing 25 bars (first 2020-07-01)",
+    "SNDK": "missing 1161 bars (first 2020-07-01)",
+    "SN": "missing 774 bars (first 2020-07-01)",
+    "SOLV": "missing 939 bars (first 2020-07-01)",
+    "VLTO": "missing 820 bars (first 2020-07-01)",
+    "VYLR": "missing 1570 bars (first 2020-07-01)"
+  },
+  "guard": "got through (30 days matched)",
+  "candidate": {
+    "train": {
+      "start": "2021-12-31",
+      "end": "2024-12-31",
+      "start_equity": 100000.0,
+      "end_equity": 125667.9645032698,
+      "total_return": 0.256679645032698,
+      "return_per_year": 0.07911397227266792,
+      "volatility": 0.1741772980131603,
+      "sharpe": 0.524750815861139,
+      "max_drawdown": -0.27904579109946837,
+      "trades": 435,
+      "avg_trade": 0.006483468947424148,
+      "median_trade": -0.000999500249874995,
+      "win_rate": 0.1793103448275862,
+      "profit_factor": 1.3260352218186156,
+      "avg_hold_days": 9.455172413793104,
+      "stops": {
+        "break-even stop": 277,
+        "trailing stop": 154,
+        "window end": 4
+      },
+      "avg_held": 4.883289124668435
+    },
+    "gates": {
+      "fits": false
+    },
+    "failed_at": "fits",
+    "trades_needed": 30,
+    "name": "screener_dip",
+    "family": "screener_dip",
+    "fits_detail": {
+      "label": false,
+      "events": 9964,
+      "edge": -0.0009582318913914593,
+      "stocks_labeled": 199,
+      "stocks": 482
+    }
+  },
+  "funnel": [
+    {
+      "gate": "candidates",
+      "left": 1
+    },
+    {
+      "gate": "fits",
+      "left": 0
+    },
+    {
+      "gate": "profitable",
+      "left": 0
+    },
+    {
+      "gate": "trades",
+      "left": 0
+    },
+    {
+      "gate": "pf",
+      "left": 0
+    },
+    {
+      "gate": "neighbors",
+      "left": 0
+    },
+    {
+      "gate": "locked test",
+      "left": 0
+    }
+  ],
+  "passed": false
+}

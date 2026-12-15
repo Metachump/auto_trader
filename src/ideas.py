@@ -3,7 +3,7 @@
 Run:  .venv/bin/python -m src.ideas
 Each idea is paired with every sleeve ticker that has its label on training and run through
 src/gates.py. Nothing here goes into the account. Writes results/ideas.csv, results/ideas.json,
-reports/ideas.md, dashboard/sections/04b_ideas.html, and logs every candidate in ideas_tested.csv.
+reports/ideas.md, dashboard/sections/04b_ideas.html, and logs every candidate in ideas_log.csv.
 """
 from __future__ import annotations
 
@@ -112,7 +112,7 @@ def main():
 
 
 def _log(cands, by_n):
-    f = RES / "ideas_tested.csv"
+    f = RES / "ideas_log.csv"
     now = datetime.now().isoformat(timespec="seconds")
     with f.open("a", newline="") as fh:
         w = csv.writer(fh)

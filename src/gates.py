@@ -58,6 +58,7 @@ class GateSettings:
     short_hold_days: float = 10.0    # average hold of this many days or less counts as short
     min_trades_short: int = 15
     min_trades_long: int = 6
+    min_trades_screener: int = 30    # a screener sleeve (many stocks, one slot)
     min_profit_factor: float = 1.3
     test_max_dd_multiple: float = 2.0
     label_settings: L.LabelSettings = L.DEFAULT
@@ -165,3 +166,42 @@ def funnel(cands: list[dict]) -> list[dict]:
         left = [c for c in left if c["gates"].get(g)]
         out.append({"gate": g, "left": len(left)})
     return out
+
+
+# ---------------- the same gates for sleeves that aren't one ticker (Prompt 4c screener) ----------------
+def judge_training(rep: dict, fits: bool, min_trades: int, neighbor_returns, gs: GateSettings) -> dict:
+    """Gates 1-5 for any sleeve, given its training report. `neighbor_returns()` is only called
+    when gates 1-4 pass and returns {neighbor: training total return}."""
+    out = {"train": rep, "gates": {}, "failed_at": None, "trades_needed": min_trades}
+    checks = [("fits", bool(fits)), ("profitable", rep["total_return"] > 0),
+              ("trades", rep["trades"] >= min_trades), ("pf", rep["profit_factor"] >= gs.min_profit_factor)]
+    for g, ok in checks:
+        out["gates"][g] = bool(ok)
+        if not ok:
+            out["failed_at"] = g
+            return out
+    nb = neighbor_returns()
+    out["neighbors"] = nb
+    out["gates"]["neighbors"] = all(v > 0 for v in nb.values())
+    if not out["gates"]["neighbors"]:
+        out["failed_at"] = "neighbors"
+    return out
+
+
+def judge_locked(rule: str, run_test, cand: dict, gs: GateSettings, log_file=None) -> dict:
+    """Gate 6 for any sleeve. `run_test()` returns the test report; it is only called once per rule id."""
+    log_file = log_file or (S.ROOT / "results" / "locked_test_log.json")
+    log = json.loads(log_file.read_text()) if log_file.exists() else []
+    if any(e["rule"] == rule for e in log):
+        raise RuntimeError(f"locked test already run for: {rule}")
+    rep = run_test()
+    limit = gs.test_max_dd_multiple * cand["train"]["max_drawdown"]
+    ok = rep["total_return"] > 0 and rep["max_drawdown"] >= limit
+    log.append({"rule": rule, "ran_at": datetime.now().isoformat(timespec="seconds"),
+                "total_return": rep["total_return"], "max_drawdown": rep["max_drawdown"], "pass": bool(ok)})
+    log_file.write_text(json.dumps(log, indent=2))
+    cand.update(test=rep, test_dd_limit=limit)
+    cand["gates"]["locked test"] = bool(ok)
+    if not ok:
+        cand["failed_at"] = "locked test"
+    return cand

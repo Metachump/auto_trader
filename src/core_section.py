@@ -16,7 +16,7 @@ pct = lambda x, d=1: f"{x*100:.{d}f}%" if isinstance(x, (int, float)) else "n/a"
 def main():
     o = json.loads((ROOT / "results" / "core.json").read_text())
     daily = pd.read_csv(ROOT / "results" / "core_daily.csv", index_col=0, parse_dates=True)
-    ideas = sum(1 for _ in csv.DictReader(open(ROOT / "results" / "ideas_tested.csv")))
+    ideas = sum(1 for _ in csv.DictReader(open(ROOT / "results" / "ideas_log.csv")))
     e1, e2 = o["step1_engine"], o["step2_safe"]
     eng, safe = e1["engine"], e2["safe"]
 

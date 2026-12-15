@@ -147,6 +147,7 @@ window.dash={barChart,lineChart(id,d){const el=document.getElementById(id);const
  if(lo===hi){lo-=1;hi+=1;}const X=i=>L+(W-L-R)*i/Math.max(1,n-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
  const cols=['#0f766e','#1e3a5f','#a16207'];let svg=`<svg width="${W}" height="${H}" style="display:block">`;
  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);svg+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(30,58,95,.12)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11">${v.toLocaleString(undefined,{maximumFractionDigits:Math.abs(hi)>=1000?0:2})}</text>`;}
+ if(d.shadeFrom!=null)svg+=`<rect x="${X(d.shadeFrom)}" y="${T}" width="${W-R-X(d.shadeFrom)}" height="${H-T-B}" fill="#a16207" opacity="0.08"/><text x="${X(d.shadeFrom)+6}" y="${T+14}" font-size="11" fill="#a16207">${d.shadeLabel||'locked test'}</text>`;
  [[0,'start'],[Math.floor(n/2),'middle'],[n-1,'end']].forEach(([i,an])=>{svg+=`<text x="${X(i)}" y="${H-8}" text-anchor="${an}" font-size="11">${d.x[i]}</text>`;});
  d.series.forEach((s,j)=>{let p='';s.values.forEach((v,i)=>{if(v!=null)p+=(p?'L':'M')+X(i)+','+Y(v);});
   svg+=`<path d="${p}" fill="none" stroke="${s.color||cols[j%3]}" stroke-width="2"/>`;});
@@ -154,7 +155,7 @@ window.dash={barChart,lineChart(id,d){const el=document.getElementById(id);const
  el.innerHTML=svg;const g=document.getElementById(id+'_g');
  el.onmousemove=e=>{const r=el.getBoundingClientRect(),sx=r.width/W,i=((e.clientX-r.left)/sx-L)/((W-L-R)/Math.max(1,n-1));
   const k=Math.max(0,Math.min(n-1,Math.round(i)));g.setAttribute('x1',X(k));g.setAttribute('x2',X(k));g.setAttribute('visibility','visible');
-  tip.innerHTML=`<b>${d.x[k]}</b><br>`+d.series.map((s,j)=>`<span style="color:${s.color||cols[j%3]}">${s.name}</span>: ${s.values[k]==null?'n/a':s.values[k].toLocaleString(undefined,{maximumFractionDigits:4})}`).join('<br>');
+  tip.innerHTML=`<b>${d.x[k]}</b><br>`+d.series.map((s,j)=>`<span style="color:${s.color||cols[j%3]}">${s.name}</span>: ${s.values[k]==null?'n/a':s.values[k].toLocaleString(undefined,{maximumFractionDigits:4})}`).join('<br>')+(d.tips?'<br>'+d.tips[k]:'');
   tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';};
  el.onmouseleave=()=>{tip.style.display='none';g.setAttribute('visibility','hidden');};}};
 })();

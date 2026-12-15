@@ -78,5 +78,10 @@
     "code_hash": "71d497933709328c",
     "passed_at": "2026-12-15T18:27:04",
     "days_checked": 30
+  },
+  "screener_dip": {
+    "code_hash": "867ca5765403e4bb",
+    "passed_at": "2026-12-15T18:40:12",
+    "days_checked": 30
   }
 }

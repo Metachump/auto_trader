@@ -5,3 +5,4 @@ matplotlib>=3.8
 plotly>=5.20
 pyyaml>=6.0
 pytest>=8.0
+pyarrow

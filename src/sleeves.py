@@ -3,7 +3,7 @@
 Run:  .venv/bin/python -m src.sleeves
 Gates 1-5 read the training window only; the locked test runs once, only for survivors.
 Writes results/sleeves.json, results/sleeve_candidates.csv, reports/sleeves.md,
-dashboard/sections/04_sleeves.html, and adds every candidate to results/ideas_tested.csv.
+dashboard/sections/04_sleeves.html, and adds every candidate to results/ideas_log.csv.
 """
 from __future__ import annotations
 
@@ -83,7 +83,7 @@ def main():
 
 
 def _log_ideas(cands):
-    f = RES / "ideas_tested.csv"
+    f = RES / "ideas_log.csv"
     new = not f.exists()
     with f.open("a", newline="") as fh:
         w = csv.writer(fh)

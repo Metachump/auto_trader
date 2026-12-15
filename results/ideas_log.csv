@@ -171,3 +171,4 @@ timestamp,prompt,idea,window,result,detail
 2026-12-15T18:27:05,P4b,claude idea 10 Pause in an uptrend: SHY,train,fail (pf),"train 0.0065 total, 50 trades, pf 1.15"
 2026-12-15T18:27:05,P4b,claude idea 10 Pause in an uptrend: USO,train,fail (profitable),"train -0.0712 total, 35 trades, pf 0.89"
 2026-12-15T18:27:05,P4b,claude idea 10 Pause in an uptrend: DBC,train,fail (pf),"train 0.0704 total, 29 trades, pf 1.25"
+2026-12-15T18:40:13,P4c,screener: S&P 500 dip under 20-day average,train,fail (fits),"train 0.2567 total, 435 trades, pf 1.33"

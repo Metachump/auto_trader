@@ -3,7 +3,7 @@
 Run:  .venv/bin/python -m src.core
 Steps 1-4 read the training window only. The locked test (step 5) runs once: a second run of
 the same rule is refused. Writes results/core.json, results/core_daily.csv,
-results/locked_test_log.json, results/ideas_tested.csv and (on a pass) config/system.yaml.
+results/locked_test_log.json, results/ideas_log.csv and (on a pass) config/system.yaml.
 Then run  .venv/bin/python -m src.core_section  to draw dashboard section 03_core.
 """
 from __future__ import annotations
@@ -70,7 +70,7 @@ def write_system_yaml(engine: str, safe: str) -> None:
 
 
 def log_idea(idea: str, window: str, result: str, detail: str) -> None:
-    f = RES / "ideas_tested.csv"
+    f = RES / "ideas_log.csv"
     new = not f.exists()
     with f.open("a", newline="") as fh:
         w = csv.writer(fh)
