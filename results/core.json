@@ -23,253 +23,284 @@
       "UAL": -0.193887,
       "UNH": -0.2804
     },
-    "engine": "SPY",
+    "engine": "QQQ",
     "rule_pick": "ORCL",
     "chosen_by": "your pick"
   },
   "step2_safe": {
-    "engine_down_days": 220,
+    "engine_down_days": 252,
     "candidates": {
       "BIL": {
-        "down_return": 0.018849046412418247,
-        "corr_engine": 0.01863469590408691
+        "down_return": 0.016791268720949493,
+        "corr_engine": 0.027857169690351964
       },
       "SHY": {
-        "down_return": -0.01108350342278741,
-        "corr_engine": 0.13074397948136604
+        "down_return": -0.00849383565581574,
+        "corr_engine": 0.13852350021589738
       },
       "IEF": {
-        "down_return": -0.06564996897884368,
-        "corr_engine": 0.1290439406109944
+        "down_return": -0.06624851714106794,
+        "corr_engine": 0.12541422976857053
       },
       "TLT": {
-        "down_return": -0.2300363801380103,
-        "corr_engine": 0.09255123818016388
+        "down_return": -0.19216205857936142,
+        "corr_engine": 0.08767214674313151
       },
       "GLD": {
-        "down_return": -0.02405592475184437,
-        "corr_engine": 0.16234251842803915
+        "down_return": 0.07320622545424516,
+        "corr_engine": 0.1347091188236764
       }
     },
-    "cash_ticker_return": 0.018849046412418247,
-    "safe": "BIL"
+    "cash_ticker_return": 0.016791268720949493,
+    "safe": "GLD"
   },
   "step3_train": {
     "start": "2021-12-31",
     "end": "2024-12-31",
     "start_equity": 100000.0,
-    "end_equity": 121647.87929389291,
-    "total_return": 0.21647879293892913,
-    "return_per_year": 0.06748482483762763,
-    "volatility": 0.1117255025693794,
-    "sharpe": 0.6412557144567645,
-    "max_drawdown": -0.1916654057534578,
-    "trades": 24,
-    "avg_trade": -0.005395044724429032,
-    "median_trade": -0.0008786796510267258,
-    "win_rate": 0.2916666666666667,
+    "end_equity": 146060.84102167946,
+    "total_return": 0.46060841021679466,
+    "return_per_year": 0.1345720715210319,
+    "volatility": 0.17296454330593608,
+    "sharpe": 0.8175450892504426,
+    "max_drawdown": -0.28405537665942815,
+    "trades": 14,
+    "avg_trade": -0.012615965100934918,
+    "median_trade": -0.0052732384762085305,
+    "win_rate": 0.2857142857142857,
     "first_held_day": "2022-01-03",
-    "switches": 24,
-    "switches_per_year": 7.998175182481751,
+    "switches": 14,
+    "switches_per_year": 4.665602189781022,
     "time_share": {
-      "SPY": 0.7078353253652059,
-      "BIL": 0.2921646746347942
+      "QQQ": 0.6653386454183267,
+      "GLD": 0.3346613545816733
     },
-    "costs_paid": 2159.647555572388,
+    "costs_paid": 1255.964137271982,
     "switch_list": [
       {
-        "date": "2022-01-24",
-        "from": "SPY",
-        "to": "BIL"
+        "date": "2022-01-21",
+        "from": "QQQ",
+        "to": "GLD"
       },
       {
-        "date": "2022-01-25",
-        "from": "BIL",
-        "to": "SPY"
+        "date": "2022-02-02",
+        "from": "GLD",
+        "to": "QQQ"
       },
       {
-        "date": "2022-01-26",
-        "from": "SPY",
-        "to": "BIL"
+        "date": "2022-02-04",
+        "from": "QQQ",
+        "to": "GLD"
       },
       {
-        "date": "2022-01-31",
-        "from": "BIL",
-        "to": "SPY"
+        "date": "2022-02-10",
+        "from": "GLD",
+        "to": "QQQ"
       },
       {
-        "date": "2022-02-14",
-        "from": "SPY",
-        "to": "BIL"
+        "date": "2022-02-11",
+        "from": "QQQ",
+        "to": "GLD"
       },
       {
-        "date": "2022-02-16",
-        "from": "BIL",
-        "to": "SPY"
+        "date": "2022-03-30",
+        "from": "GLD",
+        "to": "QQQ"
       },
       {
-        "date": "2022-02-18",
-        "from": "SPY",
-        "to": "BIL"
+        "date": "2022-03-31",
+        "from": "QQQ",
+        "to": "GLD"
       },
       {
-        "date": "2022-03-21",
-        "from": "BIL",
-        "to": "SPY"
+        "date": "2022-04-05",
+        "from": "GLD",
+        "to": "QQQ"
       },
       {
-        "date": "2022-04-12",
-        "from": "SPY",
-        "to": "BIL"
+        "date": "2022-04-06",
+        "from": "QQQ",
+        "to": "GLD"
       },
       {
-        "date": "2022-08-17",
-        "from": "BIL",
-        "to": "SPY"
+        "date": "2023-01-27",
+        "from": "GLD",
+        "to": "QQQ"
       },
       {
-        "date": "2022-08-18",
-        "from": "SPY",
-        "to": "BIL"
+        "date": "2023-01-31",
+        "from": "QQQ",
+        "to": "GLD"
       },
       {
-        "date": "2022-12-01",
-        "from": "BIL",
-        "to": "SPY"
-      },
-      {
-        "date": "2022-12-06",
-        "from": "SPY",
-        "to": "BIL"
-      },
-      {
-        "date": "2022-12-14",
-        "from": "BIL",
-        "to": "SPY"
-      },
-      {
-        "date": "2022-12-15",
-        "from": "SPY",
-        "to": "BIL"
-      },
-      {
-        "date": "2023-01-12",
-        "from": "BIL",
-        "to": "SPY"
-      },
-      {
-        "date": "2023-01-19",
-        "from": "SPY",
-        "to": "BIL"
-      },
-      {
-        "date": "2023-01-23",
-        "from": "BIL",
-        "to": "SPY"
+        "date": "2023-02-01",
+        "from": "GLD",
+        "to": "QQQ"
       },
       {
         "date": "2023-03-13",
-        "from": "SPY",
-        "to": "BIL"
+        "from": "QQQ",
+        "to": "GLD"
       },
       {
-        "date": "2023-03-15",
-        "from": "BIL",
-        "to": "SPY"
-      },
-      {
-        "date": "2023-03-16",
-        "from": "SPY",
-        "to": "BIL"
-      },
-      {
-        "date": "2023-03-17",
-        "from": "BIL",
-        "to": "SPY"
-      },
-      {
-        "date": "2023-10-26",
-        "from": "SPY",
-        "to": "BIL"
-      },
-      {
-        "date": "2023-11-02",
-        "from": "BIL",
-        "to": "SPY"
+        "date": "2023-03-14",
+        "from": "GLD",
+        "to": "QQQ"
       }
     ]
   },
   "step4_neighbors": {
     "results": {
       "200-day line (core)": {
-        "total_return": 0.21647879293892913,
-        "return_per_year": 0.06748482483762763,
-        "max_drawdown": -0.1916654057534578,
-        "switches": 24
+        "total_return": 0.46060841021679466,
+        "return_per_year": 0.1345720715210319,
+        "max_drawdown": -0.28405537665942815,
+        "switches": 14
       },
       "100-day line": {
-        "total_return": 0.22749067629465136,
-        "return_per_year": 0.07069547090081718,
-        "max_drawdown": -0.16697549601731854,
-        "switches": 28
+        "total_return": 0.2790100202765442,
+        "return_per_year": 0.08546674555914624,
+        "max_drawdown": -0.2768052738440163,
+        "switches": 32
       },
       "150-day line": {
-        "total_return": 0.2053896536092854,
-        "return_per_year": 0.06423201125447231,
-        "max_drawdown": -0.1880538326895439,
-        "switches": 26
+        "total_return": 0.6193511402524736,
+        "return_per_year": 0.17426043108379896,
+        "max_drawdown": -0.23501761968302104,
+        "switches": 16
       },
       "250-day line": {
-        "total_return": 0.23559734029298918,
-        "return_per_year": 0.07304681332856533,
-        "max_drawdown": -0.1824147935753183,
-        "switches": 22
+        "total_return": 0.26754937566674264,
+        "return_per_year": 0.0822156243769927,
+        "max_drawdown": -0.36055244805892983,
+        "switches": 18
       },
       "200-day EMA": {
-        "total_return": -0.005836243631455851,
-        "return_per_year": -0.0019487673147650098,
-        "max_drawdown": -0.3016766176921021,
-        "switches": 36
+        "total_return": 0.5106543582540739,
+        "return_per_year": 0.14738212567342912,
+        "max_drawdown": -0.2680803783692597,
+        "switches": 20
       },
       "50/200 cross": {
-        "total_return": 0.37839618213095094,
-        "return_per_year": 0.11287765718128107,
-        "max_drawdown": -0.12865538709831992,
+        "total_return": 0.5507335487960261,
+        "return_per_year": 0.15743845369526022,
+        "max_drawdown": -0.2686443547152265,
         "switches": 2
       }
     },
     "pass_rule": "every neighbor makes money after costs",
-    "pass": false
+    "pass": true
   },
-  "failed_step": 4,
+  "step5_locked_test": {
+    "start": "2024-12-31",
+    "end": "2026-10-23",
+    "start_equity": 100000.0,
+    "end_equity": 149032.47499398902,
+    "total_return": 0.49032474993989017,
+    "return_per_year": 0.24666611994965293,
+    "volatility": 0.19585675489978327,
+    "sharpe": 1.2263837454310371,
+    "max_drawdown": -0.11217806970811339,
+    "trades": 6,
+    "avg_trade": 0.04434412777658988,
+    "median_trade": 0.050150650131971064,
+    "win_rate": 0.6666666666666666,
+    "first_held_day": "2025-01-02",
+    "switches": 6,
+    "switches_per_year": 3.315431164901664,
+    "time_share": {
+      "QQQ": 0.8744493392070485,
+      "GLD": 0.12555066079295155
+    },
+    "costs_paid": 687.5625153782582,
+    "switch_list": [
+      {
+        "date": "2025-03-07",
+        "from": "QQQ",
+        "to": "GLD"
+      },
+      {
+        "date": "2025-03-26",
+        "from": "GLD",
+        "to": "QQQ"
+      },
+      {
+        "date": "2025-03-27",
+        "from": "QQQ",
+        "to": "GLD"
+      },
+      {
+        "date": "2025-05-13",
+        "from": "GLD",
+        "to": "QQQ"
+      },
+      {
+        "date": "2026-03-23",
+        "from": "QQQ",
+        "to": "GLD"
+      },
+      {
+        "date": "2026-04-09",
+        "from": "GLD",
+        "to": "QQQ"
+      }
+    ],
+    "pass_rule": "makes money after costs",
+    "pass": true
+  },
   "step6_cost_check": {
     "cost_rate": 0.001,
-    "test": "not run: the locked test is kept unused",
     "train": {
       "start": "2021-12-31",
       "end": "2024-12-31",
       "start_equity": 100000.0,
-      "end_equity": 118703.76229426132,
-      "total_return": 0.18703762294261317,
-      "return_per_year": 0.05880463270128833,
-      "volatility": 0.11180005669564211,
-      "sharpe": 0.5677614672869733,
-      "max_drawdown": -0.20925458667214436,
-      "trades": 24,
-      "avg_trade": -0.006389153122559721,
-      "median_trade": -0.00187730215943277,
-      "win_rate": 0.2916666666666667,
+      "end_equity": 143958.29229363913,
+      "total_return": 0.43958292293639123,
+      "return_per_year": 0.12910292036672266,
+      "volatility": 0.1729783854918821,
+      "sharpe": 0.7895097683818859,
+      "max_drawdown": -0.29046997302918554,
+      "trades": 14,
+      "avg_trade": -0.013602856183738117,
+      "median_trade": -0.006267468619775618,
+      "win_rate": 0.2857142857142857,
       "first_held_day": "2022-01-03",
-      "switches": 24,
-      "switches_per_year": 7.998175182481751,
+      "switches": 14,
+      "switches_per_year": 4.665602189781022,
       "time_share": {
-        "SPY": 0.7078353253652059,
-        "BIL": 0.2921646746347942
+        "QQQ": 0.6653386454183267,
+        "GLD": 0.3346613545816733
       },
-      "costs_paid": 4267.859403320673
+      "costs_paid": 2494.0273909535126
+    },
+    "test": {
+      "start": "2024-12-31",
+      "end": "2026-10-23",
+      "start_equity": 100000.0,
+      "end_equity": 148066.9603710057,
+      "total_return": 0.48066960371005707,
+      "return_per_year": 0.2421967343800011,
+      "volatility": 0.19584796306937147,
+      "sharpe": 1.2080360661164464,
+      "max_drawdown": -0.11217806970811339,
+      "trades": 6,
+      "avg_trade": 0.043300305038271,
+      "median_trade": 0.04910102377020675,
+      "win_rate": 0.6666666666666666,
+      "first_held_day": "2025-01-02",
+      "switches": 6,
+      "switches_per_year": 3.315431164901664,
+      "time_share": {
+        "QQQ": 0.8744493392070485,
+        "GLD": 0.12555066079295155
+      },
+      "costs_paid": 1370.387702593021
     }
   },
-  "step5_locked_test": {
-    "status": "not run: step 4 failed, the locked test is kept unused"
+  "passed": true,
+  "saved_to_system_yaml": {
+    "engine": "QQQ",
+    "safe": "GLD",
+    "line_days": 200
   }
 }

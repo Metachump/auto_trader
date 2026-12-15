@@ -4,5 +4,11 @@
     "ran_at": "2026-12-15T03:23:05",
     "total_return": -0.07827378773170612,
     "pass": false
+  },
+  {
+    "rule": "trend_switch engine=QQQ safe=GLD line_days=200 code=38332ad4fd71309a",
+    "ran_at": "2026-12-15T14:28:00",
+    "total_return": 0.49032474993989017,
+    "pass": true
   }
 ]

@@ -1,3 +1,4 @@
 timestamp,prompt,idea,window,result,detail
 2026-12-15T03:23:05,P3,core: trend switch SMR/GLD 200-day,train+locked test,fail (locked test),"train 0.4121/yr, test -0.0440/yr"
 2026-12-15T14:24:50,P3,core: trend switch SPY/BIL 200-day,train,fail (neighbors),200-day line (core) 0.2165; 100-day line 0.2275; 150-day line 0.2054; 250-day line 0.2356; 200-day EMA -0.0058; 50/200 cross 0.3784
+2026-12-15T14:28:00,P3,core: trend switch QQQ/GLD 200-day,train+locked test,pass,"train 0.1346/yr, test 0.2467/yr"
