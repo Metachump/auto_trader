@@ -148,6 +148,7 @@ window.dash={barChart,lineChart(id,d){const el=document.getElementById(id);const
  const cols=['#0f766e','#1e3a5f','#a16207'];let svg=`<svg width="${W}" height="${H}" style="display:block">`;
  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);svg+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(30,58,95,.12)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11">${v.toLocaleString(undefined,{maximumFractionDigits:Math.abs(hi)>=1000?0:2})}</text>`;}
  if(d.shadeFrom!=null)svg+=`<rect x="${X(d.shadeFrom)}" y="${T}" width="${W-R-X(d.shadeFrom)}" height="${H-T-B}" fill="#a16207" opacity="0.08"/><text x="${X(d.shadeFrom)+6}" y="${T+14}" font-size="11" fill="#a16207">${d.shadeLabel||'locked test'}</text>`;
+ if(d.bands){const hw=(W-L-R)/Math.max(1,n-1)/2;d.bands.forEach(([a,b])=>{const x0=Math.max(L,X(a)-hw),x1=Math.min(W-R,X(b)+hw);svg+=`<rect x="${x0}" y="${T}" width="${Math.max(1,x1-x0)}" height="${H-T-B}" fill="${d.bandColor||'#0f766e'}" opacity="0.28"/>`;});}
  [[0,'start'],[Math.floor(n/2),'middle'],[n-1,'end']].forEach(([i,an])=>{svg+=`<text x="${X(i)}" y="${H-8}" text-anchor="${an}" font-size="11">${d.x[i]}</text>`;});
  d.series.forEach((s,j)=>{let p='';s.values.forEach((v,i)=>{if(v!=null)p+=(p?'L':'M')+X(i)+','+Y(v);});
   svg+=`<path d="${p}" fill="none" stroke="${s.color||cols[j%3]}" stroke-width="2"/>`;});
@@ -158,6 +159,7 @@ window.dash={barChart,lineChart(id,d){const el=document.getElementById(id);const
   tip.innerHTML=`<b>${d.x[k]}</b><br>`+d.series.map((s,j)=>`<span style="color:${s.color||cols[j%3]}">${s.name}</span>: ${s.values[k]==null?'n/a':s.values[k].toLocaleString(undefined,{maximumFractionDigits:4})}`).join('<br>')+(d.tips?'<br>'+d.tips[k]:'');
   tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';};
  el.onmouseleave=()=>{tip.style.display='none';g.setAttribute('visibility','hidden');};}};
+// lineChart extras: shadeFrom (index, bronze to the end), bands [[i0,i1],...] (shaded spans), tips
 // stacked area chart (values as fractions, shown as %): dash.areaChart(id,{x,series:[{name,values,color}],shadeFrom,ref})
 window.dash.areaChart=(id,d)=>{const el=document.getElementById(id);const W=el.clientWidth||900,H=el.clientHeight||360,L=60,R=16,T=12,B=28,n=d.x.length;
  const cum=[];let acc=new Array(n).fill(0);d.series.forEach(s=>{const lo=acc.slice();acc=acc.map((a,i)=>a+(s.values[i]||0));cum.push([lo,acc.slice()]);});
