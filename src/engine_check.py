@@ -100,6 +100,20 @@ def main():
                    "pass_range": "gets through the guard", "result": real["status"],
                    "days_checked": real.get("days_checked"), "pass": real_ok})
 
+    # 3c. the same guard on every engine candidate (cash ticker as the safe asset)
+    per = {}
+    for eng in cfg.engine_candidates:
+        b = load_bars([eng, cfg.cash_ticker], cfg.data_start, cfg.train_end)
+        b = B._align({t: df.loc[:str(cfg.train_end)] for t, df in b.items()})
+        try:
+            B.guard(signals.trend_switch, b, {"engine": eng, "safe": cfg.cash_ticker, "line_bars": 200},
+                    name="trend_switch", force=True)
+            per[eng] = "got through"
+        except B.LookAheadError as e:
+            per[eng] = str(e)
+    checks.append({"check": "trend switch on every engine candidate", "pass_range": "all get through the guard",
+                   "result": per, "pass": all(v == "got through" for v in per.values())})
+
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "engine_check.json").write_text(json.dumps(checks, indent=2, default=str))
     write_section(checks, (planted, r1), (noise, r2))
@@ -137,7 +151,7 @@ def _chart_panel(pid, title, check, bars, res, vmin, vmax):
 
 
 def write_section(checks, planted, noise):
-    p, n, ch, rl = checks
+    p, n, ch, rl, allc = checks
     cheat_row = ("stopped: \u201csignal uses future data\u201d" if ch["pass"] else f"NOT stopped ({ch['message']})")
     real_row = (f"got through ({rl['days_checked']} random days matched)" if rl["pass"] else f"stopped ({rl['result']})")
     sec = "\n".join([
@@ -150,6 +164,7 @@ def write_section(checks, planted, noise):
     <tr><th>Signal</th><th>Guard result</th><th>Check</th></tr>
     <tr><td>Cheating: buy when tomorrow's close is higher</td><td>{cheat_row}</td><td>{'pass' if ch['pass'] else 'fail'}</td></tr>
     <tr><td>Trend switch: {rl['signal']}</td><td>{real_row}</td><td>{'pass' if rl['pass'] else 'fail'}</td></tr>
+    <tr><td>Trend switch on each engine candidate ({', '.join(allc['result'])})</td><td>{sum(v == 'got through' for v in allc['result'].values())} of {len(allc['result'])} got through</td><td>{'pass' if allc['pass'] else 'fail'}</td></tr>
   </table>
 </section>"""])
     (ROOT / "dashboard" / "sections" / "02_engine.html").write_text(sec, encoding="utf-8")

@@ -2,9 +2,9 @@
 
 Training window only: 2022-01-03 to 2024-12-31. No bar after 2024-12-31 was read. No trading strategies.
 
-Definitions: "its line" is the 200-bar average close; uptrend/downtrend is set by the previous close being above/below it. Keeps going: 50-bar-high closes above the line, 20-bar return minus the average 20-bar return, needs at least 6 events. Snaps back: RSI(2) below 10 above the line, 5-bar return minus the average 5-bar return, needs at least 12 events. Holds up: annualized return on SPY downtrend days beats BIL's and correlation with SPY below 0.5. Calm/wild days: the market ticker's trailing 20-bar volatility at or below / above its median in the window. BTC-USD is measured on its own bars (weekends included) and lined up on SPY's days for correlation, downtrend-day returns and calm/wild moves.
+Definitions: "its line" is the 200-bar average close; uptrend/downtrend is set by the previous close being above/below it. Keeps going: 50-bar-high closes above the line, 20-bar return minus the average 20-bar return, needs at least 6 events. Snaps back: RSI(2) below 10 above the line, 5-bar return minus the average 5-bar return, needs at least 12 events. Holds up: annualized return on SPY downtrend days beats BIL's and correlation with SPY below 0.5. Calm/wild days: the market ticker's trailing 20-bar volatility at or below / above its median in the window. BTC-USD is measured on its own bars (weekends included) and lined up on SPY's days for correlation, downtrend-day returns and calm/wild moves. Engine and safe candidates that aren't study tickers (the single stocks) are profiled too. SMR's history starts 2022-03-01, so it has fewer bars and no line until late 2022.
 
-## Keeps going (12)
+## Keeps going (13)
 
 - QQQ: keeps going after new highs, bounces after quick drops, moves closely with the market, doesn't hold up when the market falls, rough ride.
 - XLK: keeps going after new highs, bounces after quick drops, moves closely with the market, doesn't hold up when the market falls, rough ride.
@@ -18,8 +18,9 @@ Definitions: "its line" is the 200-bar average close; uptrend/downtrend is set b
 - USO: keeps going after new highs, bounces after quick drops, barely moves with the market, doesn't hold up when the market falls, rough ride.
 - DBC: keeps going after new highs, bounces after quick drops, barely moves with the market, holds up when the market falls, rough ride.
 - BTC-USD: keeps going after new highs, bounces after quick drops, partly moves with the market, doesn't hold up when the market falls, rough ride.
+- IOVA: keeps going after new highs, too few quick drops to judge (10), barely moves with the market, doesn't hold up when the market falls, rough ride.
 
-## Snaps back (16)
+## Snaps back (17)
 
 - SPY: doesn't keep going after new highs, bounces after quick drops, is the market, doesn't hold up when the market falls, middling ride.
 - QQQ: keeps going after new highs, bounces after quick drops, moves closely with the market, doesn't hold up when the market falls, rough ride.
@@ -37,20 +38,26 @@ Definitions: "its line" is the 200-bar average close; uptrend/downtrend is set b
 - USO: keeps going after new highs, bounces after quick drops, barely moves with the market, doesn't hold up when the market falls, rough ride.
 - DBC: keeps going after new highs, bounces after quick drops, barely moves with the market, holds up when the market falls, rough ride.
 - BTC-USD: keeps going after new highs, bounces after quick drops, partly moves with the market, doesn't hold up when the market falls, rough ride.
+- LRCX: doesn't keep going after new highs, bounces after quick drops, moves closely with the market, doesn't hold up when the market falls, rough ride.
 
-## Holds up (3)
+## Holds up (4)
 
 - XLE: doesn't keep going after new highs, bounces after quick drops, partly moves with the market, holds up when the market falls, rough ride.
 - XLU: doesn't keep going after new highs, doesn't bounce after quick drops, partly moves with the market, holds up when the market falls, rough ride.
 - DBC: keeps going after new highs, bounces after quick drops, barely moves with the market, holds up when the market falls, rough ride.
+- UNH: doesn't keep going after new highs, doesn't bounce after quick drops, partly moves with the market, holds up when the market falls, rough ride.
 
-## No label (5)
+## No label (9)
 
 - XLP: doesn't keep going after new highs, doesn't bounce after quick drops, partly moves with the market, doesn't hold up when the market falls, middling ride.
 - XLB: doesn't keep going after new highs, doesn't bounce after quick drops, moves closely with the market, doesn't hold up when the market falls, middling ride.
 - XLRE: doesn't keep going after new highs, doesn't bounce after quick drops, partly moves with the market, doesn't hold up when the market falls, rough ride.
 - TLT: too few new highs to judge (5), too few quick drops to judge (9), barely moves with the market, doesn't hold up when the market falls, rough ride.
 - SLV: doesn't keep going after new highs, doesn't bounce after quick drops, barely moves with the market, doesn't hold up when the market falls, rough ride.
+- ORCL: doesn't keep going after new highs, doesn't bounce after quick drops, partly moves with the market, doesn't hold up when the market falls, rough ride.
+- PFE: too few new highs to judge (5), doesn't bounce after quick drops, partly moves with the market, doesn't hold up when the market falls, rough ride.
+- SMR: too few new highs to judge (4), too few quick drops to judge (6), barely moves with the market, doesn't hold up when the market falls, rough ride.
+- UAL: doesn't keep going after new highs, doesn't bounce after quick drops, partly moves with the market, doesn't hold up when the market falls, rough ride.
 
 ## Key numbers
 
@@ -80,3 +87,10 @@ Definitions: "its line" is the 200-bar average close; uptrend/downtrend is set b
 | USO | Commodities | 11.3% | 34.1% | -36.2% | 57% | -46.3% | 0.18% (12) | 0.55% (17) | 0.80% (28) | 0.11 | -0.9% | 1.36% / 1.94% |
 | DBC | Commodities | 4.5% | 19.5% | -27.3% | 49% | -21.8% | 1.23% (10) | 0.85% (16) | 0.34% (34) | 0.18 | 4.5% | 0.70% / 1.12% |
 | BTC-USD | Crypto | 26.3% | 54.4% | -66.7% | 54% | 155.3% | 4.13% (16) | 1.17% (31) | -0.82% (36) | 0.42 | -29.0% | 2.27% / 2.63% |
+| IOVA | Single stocks | -27.2% | 88.4% | -82.7% | 26% | -44.3% | 3.48% (6) | -6.68% (10) | 0.25% (43) | 0.30 | -67.9% | 3.65% / 3.99% |
+| LRCX | Single stocks | 1.1% | 45.1% | -56.4% | 55% | 26.9% | -2.67% (12) | 1.57% (15) | -1.68% (23) | 0.71 | 24.3% | 1.79% / 2.45% |
+| ORCL | Single stocks | 25.7% | 31.0% | -31.0% | 70% | 33.3% | -1.42% (15) | -0.13% (24) | -1.32% (16) | 0.57 | 40.9% | 1.28% / 1.36% |
+| PFE | Single stocks | -18.8% | 24.4% | -51.2% | 34% | -28.7% | -3.00% (5) | -0.94% (20) | -0.14% (41) | 0.32 | -1.5% | 1.12% / 1.22% |
+| SMR | Single stocks | 22.6% | 95.4% | -87.5% | 28% | 257.9% | 23.27% (4) | 4.83% (6) | 0.17% (24) | 0.23 | -8.3% | 4.94% / 2.91% |
+| UAL | Single stocks | 28.9% | 45.7% | -41.2% | 52% | -19.4% | -0.75% (14) | -1.86% (16) | 0.17% (28) | 0.53 | -0.7% | 1.76% / 2.39% |
+| UNH | Single stocks | 1.7% | 24.4% | -22.1% | 66% | -28.0% | -1.65% (14) | -0.84% (24) | 0.92% (23) | 0.31 | 11.2% | 1.09% / 1.09% |

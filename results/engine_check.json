@@ -35,5 +35,23 @@
     "result": "got through",
     "days_checked": 30,
     "pass": true
+  },
+  {
+    "check": "trend switch on every engine candidate",
+    "pass_range": "all get through the guard",
+    "result": {
+      "SPY": "got through",
+      "QQQ": "got through",
+      "IWM": "got through",
+      "DIA": "got through",
+      "IOVA": "got through",
+      "LRCX": "got through",
+      "ORCL": "got through",
+      "PFE": "got through",
+      "SMR": "got through",
+      "UAL": "got through",
+      "UNH": "got through"
+    },
+    "pass": true
   }
 ]

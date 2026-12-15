@@ -20,6 +20,7 @@ CALM_WILD_BARS = 20  # market's trailing 20-bar volatility splits calm days from
 
 TYPES = {  # display grouping only
     "Stock indices": ["SPY", "QQQ", "IWM", "DIA"],
+    "Single stocks": ["IOVA", "LRCX", "ORCL", "PFE", "SMR", "UAL", "UNH"],
     "Sectors": ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "XLC", "XLRE"],
     "Bonds": ["TLT", "IEF", "SHY"],
     "Cash": ["BIL"],
@@ -136,7 +137,9 @@ def write_report(df: pd.DataFrame, cfg: S.Settings, s: L.LabelSettings) -> None:
         f"Snaps back: RSI(2) below 10 above the line, 5-bar return minus the average 5-bar return, needs at least {s.snap_min_events} events. "
         f"Holds up: annualized return on {cfg.market_ticker} downtrend days beats {cfg.cash_ticker}'s and correlation with {cfg.market_ticker} below 0.5. "
         "Calm/wild days: the market ticker's trailing 20-bar volatility at or below / above its median in the window. "
-        "BTC-USD is measured on its own bars (weekends included) and lined up on SPY's days for correlation, downtrend-day returns and calm/wild moves.",
+        "BTC-USD is measured on its own bars (weekends included) and lined up on SPY's days for correlation, downtrend-day returns and calm/wild moves. "
+        "Engine and safe candidates that aren't study tickers (the single stocks) are profiled too. SMR's history starts 2022-03-01, "
+        "so it has fewer bars and no line until late 2022.",
         "",
     ]
     groups = [("Keeps going", "keeps_going"), ("Snaps back", "snaps_back"), ("Holds up", "holds_up")]
@@ -219,10 +222,20 @@ s+='</svg>';document.getElementById('heat').innerHTML=s;}})();
     (ROOT / "dashboard" / "sections" / "01_assets.html").write_text(sec, encoding="utf-8")
 
 
+def study_universe(cfg: S.Settings) -> list[str]:
+    """Study tickers plus any engine or safe candidate not already in them."""
+    out = list(cfg.study_tickers)
+    for t in (*cfg.engine_candidates, *cfg.safe_candidates):
+        if t not in out:
+            out.append(t)
+    return out
+
+
 def main() -> pd.DataFrame:
     cfg, s = S.load(), L.DEFAULT
-    closes = load_closes(cfg.study_tickers, cfg.data_start, cfg.train_end)   # nothing after training
-    df = pd.DataFrame([profile(t, closes, cfg, s) for t in cfg.study_tickers])
+    tickers = study_universe(cfg)
+    closes = load_closes(tickers, cfg.data_start, cfg.train_end)   # nothing after training
+    df = pd.DataFrame([profile(t, closes, cfg, s) for t in tickers])
     df["labels"] = [", ".join(tags(p)) for p in df.to_dict("records")]
     df["plain_line"] = [plain_line(p, s) for p in df.to_dict("records")]
     mkt = closes[cfg.market_ticker].dropna().index
