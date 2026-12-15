@@ -20,3 +20,24 @@ def trend_switch(bars: dict[str, pd.DataFrame], engine: str, safe: str, line_bar
     w.loc[above, engine] = 1.0
     w.loc[~above, safe] = 1.0
     return w
+
+
+def _switch(engine_on: pd.Series, engine: str, safe: str) -> pd.DataFrame:
+    w = pd.DataFrame(0.0, index=engine_on.index, columns=[engine, safe])
+    on = engine_on.fillna(False).astype(bool)
+    w.loc[on, engine] = 1.0
+    w.loc[~on, safe] = 1.0
+    return w
+
+
+def trend_switch_ema(bars: dict[str, pd.DataFrame], engine: str, safe: str, line_bars: int = 200) -> pd.DataFrame:
+    """Same switch with an exponential moving average as the line (needs line_bars of history)."""
+    c = bars[engine]["close"]
+    ema = c.ewm(span=line_bars, adjust=False, min_periods=line_bars).mean()
+    return _switch(c > ema, engine, safe)
+
+
+def cross_switch(bars: dict[str, pd.DataFrame], engine: str, safe: str, fast: int = 50, slow: int = 200) -> pd.DataFrame:
+    """Hold the engine while its 50-bar average is above its 200-bar average, otherwise the safe asset."""
+    c = bars[engine]["close"]
+    return _switch(line(c, fast) > line(c, slow), engine, safe)

@@ -8,5 +8,15 @@
     "code_hash": "38332ad4fd71309a",
     "passed_at": "2026-12-15T03:14:16",
     "days_checked": 30
+  },
+  "trend_switch_ema": {
+    "code_hash": "9180712de4ade3e9",
+    "passed_at": "2026-12-15T03:22:54",
+    "days_checked": 30
+  },
+  "cross_switch": {
+    "code_hash": "cc723047a4e0bf94",
+    "passed_at": "2026-12-15T03:22:54",
+    "days_checked": 30
   }
 }

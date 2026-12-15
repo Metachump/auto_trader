@@ -105,7 +105,9 @@ def _align(bars: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
 def run(bars: dict[str, pd.DataFrame], signal, *, kind: str = "position", params: dict | None = None,
         ticker: str | None = None, hold_bars: int = 1, cost_rate: float | None = None,
         starting_money: float | None = None, cash_ticker: str | None = None,
-        name: str | None = None, skip_guard: bool = False) -> Result:
+        name: str | None = None, skip_guard: bool = False, start=None, end=None) -> Result:
+    """start/end: the signal is worked out on all the bars given (so lines have history),
+    but money starts on the close before `start` and the first trade is at `start`'s open."""
     cfg = S.load()
     c = cfg.cost_rate if cost_rate is None else cost_rate
     money = cfg.starting_money if starting_money is None else starting_money
@@ -115,6 +117,13 @@ def run(bars: dict[str, pd.DataFrame], signal, *, kind: str = "position", params
     params = params or {}
     guard_info = None if skip_guard else guard(signal, bars, params, name)
     sig = signal(bars, **params)
+    if start is not None or end is not None:
+        idx = next(iter(bars.values())).index
+        lo = 0 if start is None else max(int(idx.searchsorted(pd.Timestamp(start))) - 1, 0)
+        hi = len(idx) if end is None else int(idx.searchsorted(pd.Timestamp(end), side="right"))
+        keep = idx[lo:hi]
+        bars = {t: df.loc[keep] for t, df in bars.items()}
+        sig = sig.loc[keep]
     if kind == "events":
         res = _run_events(bars, sig, ticker or next(iter(bars)), hold_bars, c, money)
     else:
@@ -169,6 +178,7 @@ def _run_positions(bars, w, c, money, cash_ticker) -> Result:
     W = w.to_numpy()
     n, k = O.shape
     shares, cash, eq = np.zeros(k), money, np.empty(n)
+    vals = np.zeros((n, k))
     cur_target = np.zeros(k)
     entry = [None] * k  # (entry_i, entry_price, spent, signal_i)
     trades, costs = [], 0.0
@@ -205,6 +215,7 @@ def _run_positions(bars, w, c, money, cash_ticker) -> Result:
                         entry[j] = (d, O[d, j], spend, d - 1)
             cur_target = tgt.copy()
         eq[d] = cash + shares @ C[d]
+        vals[d] = shares * C[d]
     for j in range(k):  # mark open trades at the last close (no exit cost), flagged open
         if entry[j] is not None and shares[j] > 0:
             e_i, e_p, spent, s_i = entry[j]
@@ -213,6 +224,7 @@ def _run_positions(bars, w, c, money, cash_ticker) -> Result:
                            "open": True})
     res = Result(pd.Series(eq, index=idx, name="equity"), pd.DataFrame(trades))
     res.costs = costs
+    res.values = pd.DataFrame(vals, index=idx, columns=tick)   # money in each ticker at each close
     return res
 
 

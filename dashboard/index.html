@@ -105,6 +105,22 @@ s+='</svg>';document.getElementById('heat').innerHTML=s;})();
     <tr><td>Trend switch on each engine candidate (SPY, QQQ, IWM, DIA, IOVA, LRCX, ORCL, PFE, SMR, UAL, UNH)</td><td>11 of 11 got through</td><td>pass</td></tr>
   </table>
 </section>
+<!-- 02b_engine_activity.html -->
+<section class="panel" id="eng_switches">
+  <h2>Engine candidates: trades a year on the 200-day switch</h2>
+  <p class="sub">Switches between engine and safe asset per year, training window. Fewer is closer to "a few times a year".</p>
+  <div id="eng_sw_chart"></div>
+</section>
+<section class="panel" id="eng_volume">
+  <h2>Engine candidates: trading volume vs SPY</h2>
+  <p class="sub">Dollars traded on the market per year as a share of SPY's, training window, log scale.</p>
+  <div id="eng_vol_chart"></div>
+</section>
+<script>addEventListener('load',()=>{
+ dash.barChart('eng_sw_chart',{"labels": ["UAL", "IOVA", "DIA", "UNH", "PFE", "SPY", "IWM", "LRCX", "QQQ", "ORCL", "SMR"], "values": [12.36, 11.36, 10.69, 10.36, 10.36, 8.02, 6.02, 5.01, 4.68, 4.01, 1.46], "tips": ["<b>UAL</b><br>12.4 switches a year (37 in 3.0 yrs)<br>6.3 round trips a year<br>20 days per hold on average<br>in the engine 52% of the time", "<b>IOVA</b><br>11.4 switches a year (34 in 3.0 yrs)<br>5.7 round trips a year<br>22 days per hold on average<br>in the engine 26% of the time", "<b>DIA</b><br>10.7 switches a year (32 in 3.0 yrs)<br>5.3 round trips a year<br>23 days per hold on average<br>in the engine 75% of the time", "<b>UNH</b><br>10.4 switches a year (31 in 3.0 yrs)<br>5.0 round trips a year<br>24 days per hold on average<br>in the engine 66% of the time", "<b>PFE</b><br>10.4 switches a year (31 in 3.0 yrs)<br>5.0 round trips a year<br>24 days per hold on average<br>in the engine 34% of the time", "<b>SPY</b><br>8.0 switches a year (24 in 3.0 yrs)<br>4.0 round trips a year<br>30 days per hold on average<br>in the engine 71% of the time", "<b>IWM</b><br>6.0 switches a year (18 in 3.0 yrs)<br>3.0 round trips a year<br>40 days per hold on average<br>in the engine 53% of the time", "<b>LRCX</b><br>5.0 switches a year (15 in 3.0 yrs)<br>2.3 round trips a year<br>47 days per hold on average<br>in the engine 55% of the time", "<b>QQQ</b><br>4.7 switches a year (14 in 3.0 yrs)<br>2.3 round trips a year<br>50 days per hold on average<br>in the engine 67% of the time", "<b>ORCL</b><br>4.0 switches a year (12 in 3.0 yrs)<br>2.0 round trips a year<br>58 days per hold on average<br>in the engine 70% of the time", "<b>SMR</b><br>1.5 switches a year (3 in 2.0 yrs)<br>1.0 round trips a year<br>129 days per hold on average<br>in the engine 39% of the time"]},{fmt:v=>v.toFixed(1),color:'#0f766e'});
+ dash.barChart('eng_vol_chart',{"labels": ["SPY", "QQQ", "IWM", "UNH", "DIA", "PFE", "ORCL", "LRCX", "UAL", "IOVA", "SMR"], "values": [100.0, 53.996580760414524, 17.259216089889172, 5.133653322235456, 4.044474241531721, 3.165090509366365, 2.6644491556859196, 2.3077407993601335, 1.1977639316287152, 0.1435572600403578, 0.1079569277083829], "tips": ["<b>SPY</b><br>$8.8T traded a year<br>$34.8B a day<br>78.0M shares a day<br>100.00% of SPY's dollar volume", "<b>QQQ</b><br>$4.7T traded a year<br>$18.8B a day<br>52.5M shares a day<br>54.00% of SPY's dollar volume", "<b>IWM</b><br>$1.5T traded a year<br>$6.0B a day<br>31.1M shares a day<br>17.26% of SPY's dollar volume", "<b>UNH</b><br>$449.3B traded a year<br>$1.8B a day<br>3.5M shares a day<br>5.13% of SPY's dollar volume", "<b>DIA</b><br>$353.9B traded a year<br>$1.4B a day<br>4.0M shares a day<br>4.04% of SPY's dollar volume", "<b>PFE</b><br>$277.0B traded a year<br>$1.1B a day<br>30.4M shares a day<br>3.17% of SPY's dollar volume", "<b>ORCL</b><br>$233.2B traded a year<br>$926.6M a day<br>8.6M shares a day<br>2.66% of SPY's dollar volume", "<b>LRCX</b><br>$202.0B traded a year<br>$802.6M a day<br>13.0M shares a day<br>2.31% of SPY's dollar volume", "<b>UAL</b><br>$104.8B traded a year<br>$416.6M a day<br>9.0M shares a day<br>1.20% of SPY's dollar volume", "<b>IOVA</b><br>$12.6B traded a year<br>$49.9M a day<br>5.4M shares a day<br>0.14% of SPY's dollar volume", "<b>SMR</b><br>$9.4B traded a year<br>$37.5M a day<br>3.0M shares a day<br>0.11% of SPY's dollar volume"]},{fmt:v=>v>=1?v.toFixed(1)+'%':v.toFixed(2)+'%',color:'#1e3a5f',log:true});
+});</script>
+
 </main>
 <div id="ring"></div><canvas id="ink"></canvas><div class="tip" id="tip"></div>
 <script>
@@ -151,8 +167,20 @@ document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.cl
  if(!el){if(tip.dataset.own==='1'){tip.style.display='none';tip.dataset.own='';}return;}
  tip.dataset.own='1';tip.innerHTML=el.getAttribute('data-tip');tip.style.display='block';
  tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';});
+// horizontal bar chart with hover values: dash.barChart(id,{labels,values,tips},{fmt,color,log})
+window.dash=window.dash||{};
+const barChart=(id,d,o={})=>{const el=document.getElementById(id),n=d.labels.length,row=30,L=80,R=70,W=el.clientWidth||900,H=n*row+10;
+ const fmt=o.fmt||(v=>v.toFixed(2)),vals=d.values,pos=vals.filter(v=>v>0);
+ const lo=o.log?Math.min(...pos)/2:0,hi=Math.max(...vals);
+ const X=v=>o.log?L+(W-L-R)*(Math.log10(Math.max(v,lo))-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo)):L+(W-L-R)*Math.max(v,0)/(hi||1);
+ let s=`<svg width="${W}" height="${H}" style="display:block">`;
+ vals.forEach((v,i)=>{const y=5+i*row,c=(o.colors&&o.colors[i])||o.color||'#0f766e';
+  s+=`<text x="${L-8}" y="${y+row/2+4}" text-anchor="end" font-size="12" font-weight="600">${d.labels[i]}</text>`;
+  s+=`<rect x="${L}" y="${y+5}" width="${Math.max(X(v)-L,1)}" height="${row-10}" fill="${c}" data-tip="${(d.tips&&d.tips[i]||d.labels[i]+': '+fmt(v)).replace(/"/g,'&quot;')}"/>`;
+  s+=`<text x="${X(v)+6}" y="${y+row/2+4}" font-size="12">${fmt(v)}</text>`;});
+ el.innerHTML=s+'</svg>';};
 // simple SVG line chart with hover values, for later sections
-window.dash={lineChart(id,d){const el=document.getElementById(id);const W=el.clientWidth||900,H=el.clientHeight||360,
+window.dash={barChart,lineChart(id,d){const el=document.getElementById(id);const W=el.clientWidth||900,H=el.clientHeight||360,
  L=60,R=16,T=12,B=28,n=d.x.length;let lo=Infinity,hi=-Infinity;
  d.series.forEach(s=>s.values.forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}}));
  if(lo===hi){lo-=1;hi+=1;}const X=i=>L+(W-L-R)*i/Math.max(1,n-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));

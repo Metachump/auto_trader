@@ -125,8 +125,20 @@ document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.cl
  if(!el){if(tip.dataset.own==='1'){tip.style.display='none';tip.dataset.own='';}return;}
  tip.dataset.own='1';tip.innerHTML=el.getAttribute('data-tip');tip.style.display='block';
  tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';});
+// horizontal bar chart with hover values: dash.barChart(id,{labels,values,tips},{fmt,color,log})
+window.dash=window.dash||{};
+const barChart=(id,d,o={})=>{const el=document.getElementById(id),n=d.labels.length,row=30,L=80,R=70,W=el.clientWidth||900,H=n*row+10;
+ const fmt=o.fmt||(v=>v.toFixed(2)),vals=d.values,pos=vals.filter(v=>v>0);
+ const lo=o.log?Math.min(...pos)/2:0,hi=Math.max(...vals);
+ const X=v=>o.log?L+(W-L-R)*(Math.log10(Math.max(v,lo))-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo)):L+(W-L-R)*Math.max(v,0)/(hi||1);
+ let s=`<svg width="${W}" height="${H}" style="display:block">`;
+ vals.forEach((v,i)=>{const y=5+i*row,c=(o.colors&&o.colors[i])||o.color||'#0f766e';
+  s+=`<text x="${L-8}" y="${y+row/2+4}" text-anchor="end" font-size="12" font-weight="600">${d.labels[i]}</text>`;
+  s+=`<rect x="${L}" y="${y+5}" width="${Math.max(X(v)-L,1)}" height="${row-10}" fill="${c}" data-tip="${(d.tips&&d.tips[i]||d.labels[i]+': '+fmt(v)).replace(/"/g,'&quot;')}"/>`;
+  s+=`<text x="${X(v)+6}" y="${y+row/2+4}" font-size="12">${fmt(v)}</text>`;});
+ el.innerHTML=s+'</svg>';};
 // simple SVG line chart with hover values, for later sections
-window.dash={lineChart(id,d){const el=document.getElementById(id);const W=el.clientWidth||900,H=el.clientHeight||360,
+window.dash={barChart,lineChart(id,d){const el=document.getElementById(id);const W=el.clientWidth||900,H=el.clientHeight||360,
  L=60,R=16,T=12,B=28,n=d.x.length;let lo=Infinity,hi=-Infinity;
  d.series.forEach(s=>s.values.forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}}));
  if(lo===hi){lo-=1;hi+=1;}const X=i=>L+(W-L-R)*i/Math.max(1,n-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));

@@ -1,0 +1,2 @@
+timestamp,prompt,idea,window,result,detail
+2026-12-15T03:23:05,P3,core: trend switch SMR/GLD 200-day,train+locked test,fail (locked test),"train 0.4121/yr, test -0.0440/yr"

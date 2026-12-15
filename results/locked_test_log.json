@@ -1,0 +1,8 @@
+[
+  {
+    "rule": "trend_switch engine=SMR safe=GLD line_days=200 code=38332ad4fd71309a",
+    "ran_at": "2026-12-15T03:23:05",
+    "total_return": -0.07827378773170612,
+    "pass": false
+  }
+]

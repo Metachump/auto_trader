@@ -1,0 +1,282 @@
+{
+  "settings": {
+    "train": [
+      "2022-01-03",
+      "2024-12-31"
+    ],
+    "test": [
+      "2025-01-02",
+      "2026-10-23"
+    ],
+    "cost_rate": 0.0005,
+    "starting_money": 100000.0
+  },
+  "step1_engine": {
+    "trend_gap": {
+      "SPY": 0.039664,
+      "QQQ": 0.279621,
+      "IWM": 0.063201,
+      "DIA": -0.09035,
+      "IOVA": -0.443236,
+      "LRCX": 0.268853,
+      "ORCL": 0.332944,
+      "PFE": -0.287054,
+      "SMR": 2.579254,
+      "UAL": -0.193887,
+      "UNH": -0.2804
+    },
+    "engine": "SMR"
+  },
+  "step2_safe": {
+    "engine_down_days": 313,
+    "candidates": {
+      "BIL": {
+        "down_return": 0.05061420095639857,
+        "corr_engine": -0.014003456254287661
+      },
+      "SHY": {
+        "down_return": 0.035504869319436416,
+        "corr_engine": 0.05567319561808366
+      },
+      "IEF": {
+        "down_return": 0.007535085862613533,
+        "corr_engine": 0.05564861946013467
+      },
+      "TLT": {
+        "down_return": -0.04538103030960883,
+        "corr_engine": 0.05083275560289404
+      },
+      "GLD": {
+        "down_return": 0.16043962273722867,
+        "corr_engine": 0.15175190550689044
+      }
+    },
+    "cash_ticker_return": 0.05061420095639857,
+    "safe": "GLD"
+  },
+  "step3_train": {
+    "start": "2022-03-01",
+    "end": "2024-12-31",
+    "start_equity": 100000.0,
+    "end_equity": 266132.85751347087,
+    "total_return": 1.6613285751347084,
+    "return_per_year": 0.4121207667072324,
+    "volatility": 0.7062014388263481,
+    "sharpe": 0.8379987358217895,
+    "max_drawdown": -0.6111533402354226,
+    "trades": 3,
+    "avg_trade": -0.03766445192548725,
+    "median_trade": 0.014978879782468368,
+    "win_rate": 0.6666666666666666,
+    "first_held_day": "2022-03-02",
+    "switches": 3,
+    "switches_per_year": 1.0576737451737452,
+    "time_share": {
+      "GLD": 0.7180925666199158,
+      "SMR": 0.28190743338008417
+    },
+    "costs_paid": 331.656533601914,
+    "switch_list": [
+      {
+        "date": "2024-03-11",
+        "from": "GLD",
+        "to": "SMR"
+      },
+      {
+        "date": "2024-03-22",
+        "from": "SMR",
+        "to": "GLD"
+      },
+      {
+        "date": "2024-03-28",
+        "from": "GLD",
+        "to": "SMR"
+      }
+    ]
+  },
+  "step4_neighbors": {
+    "results": {
+      "200-day line (core)": {
+        "total_return": 1.6613285751347084,
+        "return_per_year": 0.4121207667072324,
+        "max_drawdown": -0.6111533402354226,
+        "switches": 3
+      },
+      "100-day line": {
+        "total_return": 1.7953717327038774,
+        "return_per_year": 0.43679829418084726,
+        "max_drawdown": -0.5970297011940191,
+        "switches": 17
+      },
+      "150-day line": {
+        "total_return": 2.1309772886191363,
+        "return_per_year": 0.4953948415842093,
+        "max_drawdown": -0.5970297011940191,
+        "switches": 15
+      },
+      "250-day line": {
+        "total_return": 1.44359110864165,
+        "return_per_year": 0.3702585850011204,
+        "max_drawdown": -0.5585072843886293,
+        "switches": 7
+      },
+      "200-day EMA": {
+        "total_return": 1.1174018826181196,
+        "return_per_year": 0.30276034455327494,
+        "max_drawdown": -0.6119439975553855,
+        "switches": 7
+      },
+      "50/200 cross": {
+        "total_return": 3.4244926630447132,
+        "return_per_year": 0.6892902740852684,
+        "max_drawdown": -0.5585072843886294,
+        "switches": 1
+      }
+    },
+    "pass_rule": "every neighbor makes money after costs",
+    "pass": true
+  },
+  "step5_locked_test": {
+    "start": "2024-12-31",
+    "end": "2026-10-23",
+    "start_equity": 100000.0,
+    "end_equity": 92172.62122682939,
+    "total_return": -0.07827378773170612,
+    "return_per_year": -0.044039325200946,
+    "volatility": 0.7790200998455354,
+    "sharpe": 0.32612831582141494,
+    "max_drawdown": -0.6645823269768584,
+    "trades": 13,
+    "avg_trade": 0.013522283206804922,
+    "median_trade": -0.02855218560121564,
+    "win_rate": 0.23076923076923078,
+    "first_held_day": "2025-01-02",
+    "switches": 13,
+    "switches_per_year": 7.183434190620272,
+    "time_share": {
+      "GLD": 0.5925110132158591,
+      "SMR": 0.40748898678414097
+    },
+    "costs_paid": 915.9420102275876,
+    "switch_list": [
+      {
+        "date": "2025-03-04",
+        "from": "SMR",
+        "to": "GLD"
+      },
+      {
+        "date": "2025-03-05",
+        "from": "GLD",
+        "to": "SMR"
+      },
+      {
+        "date": "2025-03-10",
+        "from": "SMR",
+        "to": "GLD"
+      },
+      {
+        "date": "2025-03-12",
+        "from": "GLD",
+        "to": "SMR"
+      },
+      {
+        "date": "2025-03-14",
+        "from": "SMR",
+        "to": "GLD"
+      },
+      {
+        "date": "2025-03-17",
+        "from": "GLD",
+        "to": "SMR"
+      },
+      {
+        "date": "2025-03-28",
+        "from": "SMR",
+        "to": "GLD"
+      },
+      {
+        "date": "2025-04-29",
+        "from": "GLD",
+        "to": "SMR"
+      },
+      {
+        "date": "2025-04-30",
+        "from": "SMR",
+        "to": "GLD"
+      },
+      {
+        "date": "2025-05-02",
+        "from": "GLD",
+        "to": "SMR"
+      },
+      {
+        "date": "2025-05-08",
+        "from": "SMR",
+        "to": "GLD"
+      },
+      {
+        "date": "2025-05-12",
+        "from": "GLD",
+        "to": "SMR"
+      },
+      {
+        "date": "2025-11-10",
+        "from": "SMR",
+        "to": "GLD"
+      }
+    ],
+    "pass_rule": "makes money after costs",
+    "pass": false
+  },
+  "step6_cost_check": {
+    "cost_rate": 0.001,
+    "train": {
+      "start": "2022-03-01",
+      "end": "2024-12-31",
+      "start_equity": 100000.0,
+      "end_equity": 265203.1195856045,
+      "total_return": 1.6520311958560452,
+      "return_per_year": 0.4103795365538989,
+      "volatility": 0.7062859509671164,
+      "sharpe": 0.8362375161164071,
+      "max_drawdown": -0.6119302568325835,
+      "trades": 3,
+      "avg_trade": -0.038626307026938665,
+      "median_trade": 0.01396440763152551,
+      "win_rate": 0.6666666666666666,
+      "first_held_day": "2022-03-02",
+      "switches": 3,
+      "switches_per_year": 1.0576737451737452,
+      "time_share": {
+        "GLD": 0.7180925666199158,
+        "SMR": 0.28190743338008417
+      },
+      "costs_paid": 662.1907160538929
+    },
+    "test": {
+      "start": "2024-12-31",
+      "end": "2026-10-23",
+      "start_equity": 100000.0,
+      "end_equity": 90936.68578620613,
+      "total_return": -0.09063314213793872,
+      "return_per_year": -0.05114379943480851,
+      "volatility": 0.7791650696965856,
+      "sharpe": 0.31662257400630844,
+      "max_drawdown": -0.6685832876117801,
+      "trades": 13,
+      "avg_trade": 0.012509266925230774,
+      "median_trade": -0.02952314841968673,
+      "win_rate": 0.23076923076923078,
+      "first_held_day": "2025-01-02",
+      "switches": 13,
+      "switches_per_year": 7.183434190620272,
+      "time_share": {
+        "GLD": 0.5925110132158591,
+        "SMR": 0.40748898678414097
+      },
+      "costs_paid": 1820.0056387154477
+    }
+  },
+  "passed": false,
+  "failed_step": 5
+}
