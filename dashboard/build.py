@@ -115,11 +115,16 @@ function show(i){panels.forEach(p=>{p.classList.remove('current');p.style.transf
  idx=(i+panels.length)%panels.length;
  if(presenting){panels[idx].classList.add('current');place();}
  else panels[idx].scrollIntoView({behavior:'smooth',block:'start'});}
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+addEventListener('keydown',e=>{tip.style.display='none';if(e.target.closest&&e.target.closest('input,textarea'))return;
  if(e.key==='p'||e.key==='P'){presenting=true;document.body.classList.add('present');show(idx);}
  else if(e.key==='Escape'){presenting=false;document.body.classList.remove('present');panels.forEach(p=>{p.classList.remove('current');p.style.transform='';});}
  else if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();show(idx+1);}
  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(idx-1);}});
+// any element with data-tip shows it on hover
+document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');
+ if(!el){if(tip.dataset.own==='1'){tip.style.display='none';tip.dataset.own='';}return;}
+ tip.dataset.own='1';tip.innerHTML=el.getAttribute('data-tip');tip.style.display='block';
+ tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';});
 // simple SVG line chart with hover values, for later sections
 window.dash={lineChart(id,d){const el=document.getElementById(id);const W=el.clientWidth||900,H=el.clientHeight||360,
  L=60,R=16,T=12,B=28,n=d.x.length;let lo=Infinity,hi=-Infinity;
