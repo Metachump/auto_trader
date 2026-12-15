@@ -1,0 +1,460 @@
+{
+  "system": {
+    "core": {
+      "engine": "QQQ",
+      "safe": "GLD",
+      "line_days": 200
+    },
+    "funding": "on_top",
+    "slot": 0.2,
+    "margin_rate": 0.065,
+    "size_rule": false,
+    "ai_layer": false,
+    "cash": "BIL",
+    "cost_per_fill": 0.0005,
+    "sleeves": [
+      {
+        "name": "USO dip-buy",
+        "ticker": "USO",
+        "family": "DIP-BUY",
+        "enabled": true,
+        "rsi_below": 10,
+        "exit_above_avg_days": 5,
+        "max_days": 10,
+        "stop": 0.08
+      },
+      {
+        "name": "QQQ breakout",
+        "ticker": "QQQ",
+        "family": "BREAKOUT",
+        "enabled": true,
+        "high_days": 50,
+        "low_days": 20,
+        "stop": 0.1
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step": 0,
+      "added": "core alone",
+      "rpd": 0.47360645439350896,
+      "report": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "funding": "on_top",
+        "size_rule": false,
+        "start_equity": 100000.0,
+        "end_equity": 146044.7670989874,
+        "total_return": 0.46044767098987394,
+        "return_per_year": 0.13453045979108436,
+        "max_drawdown": -0.2840553766594279,
+        "return_per_drawdown": 0.47360645439350896,
+        "sharpe": 0.8185136481892351,
+        "sleeve_trades": 0,
+        "core_switches": 14,
+        "trades_per_year": 4.665602189781022,
+        "most_borrowed": -0.0,
+        "avg_borrowed": 0.0,
+        "max_gross": 1.0,
+        "interest_paid": 0.0,
+        "costs_paid": 1255.8259190451508
+      },
+      "tried": {}
+    },
+    {
+      "step": 1,
+      "added": "USO dip-buy",
+      "rpd": 0.5387660914543333,
+      "report": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "funding": "on_top",
+        "size_rule": false,
+        "start_equity": 100000.0,
+        "end_equity": 150507.8815727738,
+        "total_return": 0.5050788157277379,
+        "return_per_year": 0.145969116749759,
+        "max_drawdown": -0.2709322636763074,
+        "return_per_drawdown": 0.5387660914543333,
+        "sharpe": 0.8756109263833725,
+        "sleeve_trades": 17,
+        "core_switches": 14,
+        "trades_per_year": 10.330976277372262,
+        "most_borrowed": 0.22111908382217113,
+        "avg_borrowed": 0.012929967777377626,
+        "max_gross": 1.221119083822171,
+        "interest_paid": 283.4220150769202,
+        "costs_paid": 1625.245600881806
+      },
+      "tried": {
+        "QQQ dip-buy": 0.47887060869115766,
+        "QQQ breakout": 0.5101243212489179,
+        "XLK dip-buy": 0.4758564266550243,
+        "XLK breakout": 0.49729564900393386,
+        "XLF breakout": 0.44544484142078344,
+        "XLY dip-buy": 0.46915568535729646,
+        "USO dip-buy": 0.5387660914543333
+      },
+      "skipped": {}
+    },
+    {
+      "step": 2,
+      "added": "QQQ breakout",
+      "rpd": 0.5851180416198597,
+      "report": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "funding": "on_top",
+        "size_rule": false,
+        "start_equity": 100000.0,
+        "end_equity": 155742.57133877737,
+        "total_return": 0.5574257133877738,
+        "return_per_year": 0.15910065360002923,
+        "max_drawdown": -0.27191206266614143,
+        "return_per_drawdown": 0.5851180416198597,
+        "sharpe": 0.8871838563123766,
+        "sleeve_trades": 24,
+        "core_switches": 14,
+        "trades_per_year": 12.663777372262773,
+        "most_borrowed": 0.404693287842253,
+        "avg_borrowed": 0.09292562738726863,
+        "max_gross": 1.404693287842253,
+        "interest_paid": 2265.1126018801347,
+        "costs_paid": 1769.2484916994886
+      },
+      "tried": {
+        "QQQ dip-buy": 0.541910387186506,
+        "QQQ breakout": 0.5851180416198597,
+        "XLK dip-buy": 0.5386238410578654,
+        "XLK breakout": 0.5638623517199235,
+        "XLF breakout": 0.5061648306074443,
+        "XLY dip-buy": 0.5317526487915697
+      },
+      "skipped": {}
+    },
+    {
+      "step": 3,
+      "added": null,
+      "why": "nothing improves return per drawdown",
+      "tried": {
+        "XLK dip-buy": 0.5837367419749933,
+        "XLF breakout": 0.5527375268955412,
+        "XLY dip-buy": 0.5768296665100977
+      },
+      "skipped": {
+        "QQQ dip-buy": "ticker already has a sleeve",
+        "XLK breakout": "correlation 0.85 with QQQ breakout"
+      }
+    }
+  ],
+  "correlation_standalone": {
+    "QQQ dip-buy": {
+      "QQQ dip-buy": 1.0,
+      "QQQ breakout": 0.224,
+      "XLK dip-buy": 0.794,
+      "XLK breakout": 0.122,
+      "XLF breakout": 0.2,
+      "XLY dip-buy": 0.479,
+      "USO dip-buy": -0.007
+    },
+    "QQQ breakout": {
+      "QQQ dip-buy": 0.224,
+      "QQQ breakout": 1.0,
+      "XLK dip-buy": 0.259,
+      "XLK breakout": 0.845,
+      "XLF breakout": 0.268,
+      "XLY dip-buy": 0.155,
+      "USO dip-buy": 0.004
+    },
+    "XLK dip-buy": {
+      "QQQ dip-buy": 0.794,
+      "QQQ breakout": 0.259,
+      "XLK dip-buy": 1.0,
+      "XLK breakout": 0.201,
+      "XLF breakout": 0.188,
+      "XLY dip-buy": 0.304,
+      "USO dip-buy": 0.018
+    },
+    "XLK breakout": {
+      "QQQ dip-buy": 0.122,
+      "QQQ breakout": 0.845,
+      "XLK dip-buy": 0.201,
+      "XLK breakout": 1.0,
+      "XLF breakout": 0.163,
+      "XLY dip-buy": 0.128,
+      "USO dip-buy": 0.003
+    },
+    "XLF breakout": {
+      "QQQ dip-buy": 0.2,
+      "QQQ breakout": 0.268,
+      "XLK dip-buy": 0.188,
+      "XLK breakout": 0.163,
+      "XLF breakout": 1.0,
+      "XLY dip-buy": 0.169,
+      "USO dip-buy": 0.001
+    },
+    "XLY dip-buy": {
+      "QQQ dip-buy": 0.479,
+      "QQQ breakout": 0.155,
+      "XLK dip-buy": 0.304,
+      "XLK breakout": 0.128,
+      "XLF breakout": 0.169,
+      "XLY dip-buy": 1.0,
+      "USO dip-buy": -0.01
+    },
+    "USO dip-buy": {
+      "QQQ dip-buy": -0.007,
+      "QQQ breakout": 0.004,
+      "XLK dip-buy": 0.018,
+      "XLK breakout": 0.003,
+      "XLF breakout": 0.001,
+      "XLY dip-buy": -0.01,
+      "USO dip-buy": 1.0
+    }
+  },
+  "size_check": {
+    "off": {
+      "start": "2021-12-31",
+      "end": "2024-12-31",
+      "funding": "on_top",
+      "size_rule": false,
+      "start_equity": 100000.0,
+      "end_equity": 155742.57133877737,
+      "total_return": 0.5574257133877738,
+      "return_per_year": 0.15910065360002923,
+      "max_drawdown": -0.27191206266614143,
+      "return_per_drawdown": 0.5851180416198597,
+      "sharpe": 0.8871838563123766,
+      "sleeve_trades": 24,
+      "core_switches": 14,
+      "trades_per_year": 12.663777372262773,
+      "most_borrowed": 0.404693287842253,
+      "avg_borrowed": 0.09292562738726863,
+      "max_gross": 1.404693287842253,
+      "interest_paid": 2265.1126018801347,
+      "costs_paid": 1769.2484916994886
+    },
+    "on": {
+      "start": "2021-12-31",
+      "end": "2024-12-31",
+      "funding": "on_top",
+      "size_rule": true,
+      "start_equity": 100000.0,
+      "end_equity": 151213.1137674768,
+      "total_return": 0.5121311376747681,
+      "return_per_year": 0.14775580303961955,
+      "max_drawdown": -0.2807194626632331,
+      "return_per_drawdown": 0.52634684334971,
+      "sharpe": 0.8577022200844071,
+      "sleeve_trades": 24,
+      "core_switches": 14,
+      "trades_per_year": 12.663777372262773,
+      "most_borrowed": 0.26515263914008713,
+      "avg_borrowed": 0.054043109913331444,
+      "max_gross": 1.2651526391400871,
+      "interest_paid": 1187.8734518893093,
+      "costs_paid": 1658.2895281254491
+    },
+    "kept": false
+  },
+  "final": {
+    "on_top": {
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "funding": "on_top",
+        "size_rule": false,
+        "start_equity": 100000.0,
+        "end_equity": 155742.62117741775,
+        "total_return": 0.5574262117741775,
+        "return_per_year": 0.15910077721174098,
+        "max_drawdown": -0.27191247979890987,
+        "return_per_drawdown": 0.5851175986089434,
+        "sharpe": 0.8871846684957215,
+        "sleeve_trades": 24,
+        "core_switches": 14,
+        "trades_per_year": 12.663777372262773,
+        "most_borrowed": 0.4046932262795196,
+        "avg_borrowed": 0.09292562473812466,
+        "max_gross": 1.4046932262795195,
+        "interest_paid": 2265.113171927462,
+        "costs_paid": 1769.2493782597478
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "funding": "on_top",
+        "size_rule": false,
+        "start_equity": 100000.0,
+        "end_equity": 152029.719116858,
+        "total_return": 0.5202971911685801,
+        "return_per_year": 0.26045854258355505,
+        "max_drawdown": -0.1278406953366087,
+        "return_per_drawdown": 2.0373680063125383,
+        "sharpe": 1.2200445917954443,
+        "sleeve_trades": 15,
+        "core_switches": 6,
+        "trades_per_year": 11.604009077155824,
+        "most_borrowed": 0.38608040797825166,
+        "avg_borrowed": 0.10245519462495277,
+        "max_gross": 1.3860804079782516,
+        "interest_paid": 1517.9766607977147,
+        "costs_paid": 1076.341456282003
+      }
+    },
+    "inside": {
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "funding": "inside",
+        "size_rule": false,
+        "start_equity": 100000.0,
+        "end_equity": 151842.61836019083,
+        "total_return": 0.5184261836019082,
+        "return_per_year": 0.14934594851851513,
+        "max_drawdown": -0.27016125386540546,
+        "return_per_drawdown": 0.5528029885178108,
+        "sharpe": 0.8982662015478997,
+        "sleeve_trades": 24,
+        "core_switches": 14,
+        "trades_per_year": 12.663777372262773,
+        "most_borrowed": 0.00010386378081688267,
+        "avg_borrowed": 2.88461025540238e-05,
+        "max_gross": 1.0001038637808168,
+        "interest_paid": 0.6680166565704678,
+        "costs_paid": 2157.558005620593
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "funding": "inside",
+        "size_rule": false,
+        "start_equity": 100000.0,
+        "end_equity": 149424.78935475217,
+        "total_return": 0.49424789354752163,
+        "return_per_year": 0.2484784475493924,
+        "max_drawdown": -0.10907584553982974,
+        "return_per_drawdown": 2.2780336592363057,
+        "sharpe": 1.2443580064338011,
+        "sleeve_trades": 15,
+        "core_switches": 6,
+        "trades_per_year": 11.604009077155824,
+        "most_borrowed": 0.00019926119564743765,
+        "avg_borrowed": 1.89899519507088e-05,
+        "max_gross": 1.0001992611956474,
+        "interest_paid": 0.28513103025282277,
+        "costs_paid": 1416.664504432786
+      }
+    }
+  },
+  "core_alone": {
+    "train": {
+      "start": "2021-12-31",
+      "end": "2024-12-31",
+      "funding": "on_top",
+      "size_rule": false,
+      "start_equity": 100000.0,
+      "end_equity": 146044.82580283878,
+      "total_return": 0.46044825802838774,
+      "return_per_year": 0.13453061176755932,
+      "max_drawdown": -0.2840557333764626,
+      "return_per_drawdown": 0.4736063946622201,
+      "sharpe": 0.818514606017832,
+      "sleeve_trades": 0,
+      "core_switches": 14,
+      "trades_per_year": 4.665602189781022,
+      "most_borrowed": -0.0,
+      "avg_borrowed": 0.0,
+      "max_gross": 1.0,
+      "interest_paid": 0.0,
+      "costs_paid": 1255.8266768785154
+    },
+    "test": {
+      "start": "2024-12-31",
+      "end": "2026-10-23",
+      "funding": "on_top",
+      "size_rule": false,
+      "start_equity": 100000.0,
+      "end_equity": 149065.09795393347,
+      "total_return": 0.49065097953933456,
+      "return_per_year": 0.2468169056318441,
+      "max_drawdown": -0.11217806970811339,
+      "return_per_drawdown": 2.200224217389906,
+      "sharpe": 1.2284471741069045,
+      "sleeve_trades": 0,
+      "core_switches": 6,
+      "trades_per_year": 3.315431164901664,
+      "most_borrowed": -0.0,
+      "avg_borrowed": 0.0,
+      "max_gross": 1.0,
+      "interest_paid": 0.0,
+      "costs_paid": 687.713021664845
+    }
+  },
+  "whole_run": {
+    "start": "2021-12-31",
+    "end": "2026-10-23",
+    "funding": "on_top",
+    "size_rule": false,
+    "start_equity": 100000.0,
+    "end_equity": 238714.33250888746,
+    "total_return": 1.3871433250888745,
+    "return_per_year": 0.19826927177936815,
+    "max_drawdown": -0.27191247979890987,
+    "return_per_drawdown": 0.7291657665951787,
+    "sharpe": 1.0293228495326943,
+    "sleeve_trades": 39,
+    "core_switches": 20,
+    "trades_per_year": 12.26508252703472,
+    "most_borrowed": 0.4046932262795196,
+    "avg_borrowed": 0.09627094916231321,
+    "max_gross": 1.4046932262795195,
+    "interest_paid": 4643.115816063989,
+    "costs_paid": 3394.986669144939
+  },
+  "whole_run_core": {
+    "start": "2021-12-31",
+    "end": "2026-10-23",
+    "funding": "on_top",
+    "size_rule": false,
+    "start_equity": 100000.0,
+    "end_equity": 219070.72989178478,
+    "total_return": 1.190707298917848,
+    "return_per_year": 0.17706816511078416,
+    "max_drawdown": -0.2840557333764626,
+    "return_per_drawdown": 0.6233571243433186,
+    "sharpe": 0.990654636999067,
+    "sleeve_trades": 0,
+    "core_switches": 20,
+    "trades_per_year": 4.1576550939100745,
+    "most_borrowed": -0.0,
+    "avg_borrowed": 0.0,
+    "max_gross": 1.0,
+    "interest_paid": 0.0,
+    "costs_paid": 2193.0503231503412
+  },
+  "p4_locked_test_failures": [
+    "XLY breakout",
+    "XLC dip-buy",
+    "XLC breakout",
+    "GLD dip-buy"
+  ],
+  "correlation_picked": {
+    "core": {
+      "core": 1.0,
+      "USO dip-buy": 0.02,
+      "QQQ breakout": 0.627
+    },
+    "USO dip-buy": {
+      "core": 0.02,
+      "USO dip-buy": 1.0,
+      "QQQ breakout": 0.004
+    },
+    "QQQ breakout": {
+      "core": 0.627,
+      "USO dip-buy": 0.004,
+      "QQQ breakout": 1.0
+    }
+  }
+}

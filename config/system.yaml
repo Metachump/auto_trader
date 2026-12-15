@@ -1,4 +1,11 @@
-core:
-  engine: QQQ
-  safe: GLD
-  line_days: 200
+core: {engine: QQQ, safe: GLD, line_days: 200}
+funding: on_top     # on_top = sleeves bought on top of the core with borrowed money, inside = a sleeve's slot comes out of the core
+slot: 0.20
+margin_rate: 0.065   # a year, on borrowed money
+size_rule: false    # true = a sleeve trade that starts on a wild day uses half its slot
+ai_layer: false     # true = the bot follows saved Fed calls for the core
+cash: BIL
+cost_per_fill: 0.0005
+sleeves:            # one line per picked sleeve
+  - {name: USO dip-buy, ticker: USO, family: DIP-BUY, enabled: true, rsi_below: 10, exit_above_avg_days: 5, max_days: 10, stop: 0.08}
+  - {name: QQQ breakout, ticker: QQQ, family: BREAKOUT, enabled: true, high_days: 50, low_days: 20, stop: 0.10}

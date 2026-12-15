@@ -158,6 +158,23 @@ window.dash={barChart,lineChart(id,d){const el=document.getElementById(id);const
   tip.innerHTML=`<b>${d.x[k]}</b><br>`+d.series.map((s,j)=>`<span style="color:${s.color||cols[j%3]}">${s.name}</span>: ${s.values[k]==null?'n/a':s.values[k].toLocaleString(undefined,{maximumFractionDigits:4})}`).join('<br>')+(d.tips?'<br>'+d.tips[k]:'');
   tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';};
  el.onmouseleave=()=>{tip.style.display='none';g.setAttribute('visibility','hidden');};}};
+// stacked area chart (values as fractions, shown as %): dash.areaChart(id,{x,series:[{name,values,color}],shadeFrom,ref})
+window.dash.areaChart=(id,d)=>{const el=document.getElementById(id);const W=el.clientWidth||900,H=el.clientHeight||360,L=60,R=16,T=12,B=28,n=d.x.length;
+ const cum=[];let acc=new Array(n).fill(0);d.series.forEach(s=>{const lo=acc.slice();acc=acc.map((a,i)=>a+(s.values[i]||0));cum.push([lo,acc.slice()]);});
+ const hi=Math.max(...acc)*1.05||1,X=i=>L+(W-L-R)*i/Math.max(1,n-1),Y=v=>T+(H-T-B)*(1-v/hi);
+ let svg=`<svg width="${W}" height="${H}" style="display:block">`;
+ for(let k=0;k<=4;k++){const v=hi*k/4,y=Y(v);svg+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(30,58,95,.12)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11">${Math.round(v*100)}%</text>`;}
+ if(d.shadeFrom!=null)svg+=`<rect x="${X(d.shadeFrom)}" y="${T}" width="${W-R-X(d.shadeFrom)}" height="${H-T-B}" fill="#a16207" opacity="0.08"/><text x="${X(d.shadeFrom)+6}" y="${T+14}" font-size="11" fill="#a16207">locked test</text>`;
+ d.series.forEach((s,j)=>{const [lo,up]=cum[j];let p='M'+X(0)+','+Y(up[0]);for(let i=1;i<n;i++)p+='L'+X(i)+','+Y(up[i]);for(let i=n-1;i>=0;i--)p+='L'+X(i)+','+Y(lo[i]);
+  svg+=`<path d="${p}Z" fill="${s.color}" opacity="0.85"/>`;});
+ if(d.ref!=null)svg+=`<line x1="${L}" x2="${W-R}" y1="${Y(d.ref)}" y2="${Y(d.ref)}" stroke="#000" stroke-dasharray="4 3"/><text x="${W-R-4}" y="${Y(d.ref)-4}" text-anchor="end" font-size="11">100% of equity</text>`;
+ [[0,'start'],[Math.floor(n/2),'middle'],[n-1,'end']].forEach(([i,an])=>{svg+=`<text x="${X(i)}" y="${H-8}" text-anchor="${an}" font-size="11">${d.x[i]}</text>`;});
+ svg+=`<line id="${id}_g" y1="${T}" y2="${H-B}" stroke="#a16207" stroke-dasharray="3 3" visibility="hidden"/></svg>`;el.innerHTML=svg;const g=document.getElementById(id+'_g');
+ el.onmousemove=e=>{const r=el.getBoundingClientRect(),sx=r.width/W,i=((e.clientX-r.left)/sx-L)/((W-L-R)/Math.max(1,n-1));const k=Math.max(0,Math.min(n-1,Math.round(i)));
+  g.setAttribute('x1',X(k));g.setAttribute('x2',X(k));g.setAttribute('visibility','visible');
+  tip.innerHTML=`<b>${d.x[k]}</b><br>`+d.series.filter(s=>s.values[k]>0.0005).map(s=>`<span style="color:${s.color}">${s.name}</span>: ${(s.values[k]*100).toFixed(1)}%`).join('<br>')+`<br><b>total ${(acc[k]*100).toFixed(1)}%</b>`;
+  tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';};
+ el.onmouseleave=()=>{tip.style.display='none';g.setAttribute('visibility','hidden');};};
 })();
 </script></body></html>
 """

@@ -297,5 +297,13 @@
     "total_return": -0.030597250506116835,
     "max_drawdown": -0.07798187372763721,
     "pass": false
+  },
+  {
+    "rule": "account {\"ai_layer\": false, \"cash\": \"BIL\", \"core\": {\"engine\": \"QQQ\", \"line_days\": 200, \"safe\": \"GLD\"}, \"cost_per_fill\": 0.0005, \"funding\": \"on_top\", \"margin_rate\": 0.065, \"size_rule\": false, \"sleeves\": [{\"enabled\": true, \"exit_above_avg_days\": 5, \"family\": \"DIP-BUY\", \"max_days\": 10, \"name\": \"USO dip-buy\", \"rsi_below\": 10, \"stop\": 0.08, \"ticker\": \"USO\"}, {\"enabled\": true, \"family\": \"BREAKOUT\", \"high_days\": 50, \"low_days\": 20, \"name\": \"QQQ breakout\", \"stop\": 0.1, \"ticker\": \"QQQ\"}], \"slot\": 0.2} code=047a92824a0c6e86 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:57:12",
+    "total_return": 0.5202971911685801,
+    "max_drawdown": -0.1278406953366087,
+    "pass": null,
+    "note": "account check, not a gate"
   }
 ]

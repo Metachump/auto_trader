@@ -172,3 +172,23 @@ timestamp,prompt,idea,window,result,detail
 2026-12-15T18:27:05,P4b,claude idea 10 Pause in an uptrend: USO,train,fail (profitable),"train -0.0712 total, 35 trades, pf 0.89"
 2026-12-15T18:27:05,P4b,claude idea 10 Pause in an uptrend: DBC,train,fail (pf),"train 0.0704 total, 29 trades, pf 1.25"
 2026-12-15T18:40:13,P4c,screener: S&P 500 dip under 20-day average,train,fail (fits),"train 0.2567 total, 435 trades, pf 1.33"
+2026-12-15T18:57:12,P5,account: core alone,train,base,rpd 0.474
+2026-12-15T18:57:12,P5,account: add QQQ dip-buy to [core],train,tried,rpd 0.479
+2026-12-15T18:57:12,P5,account: add QQQ breakout to [core],train,tried,rpd 0.510
+2026-12-15T18:57:12,P5,account: add XLK dip-buy to [core],train,tried,rpd 0.476
+2026-12-15T18:57:12,P5,account: add XLK breakout to [core],train,tried,rpd 0.497
+2026-12-15T18:57:12,P5,account: add XLF breakout to [core],train,tried,rpd 0.445
+2026-12-15T18:57:12,P5,account: add XLY dip-buy to [core],train,tried,rpd 0.469
+2026-12-15T18:57:12,P5,account: add USO dip-buy to [core],train,tried,rpd 0.539
+2026-12-15T18:57:12,P5,account: add QQQ dip-buy to [USO dip-buy],train,tried,rpd 0.542
+2026-12-15T18:57:12,P5,account: add QQQ breakout to [USO dip-buy],train,tried,rpd 0.585
+2026-12-15T18:57:12,P5,account: add XLK dip-buy to [USO dip-buy],train,tried,rpd 0.539
+2026-12-15T18:57:12,P5,account: add XLK breakout to [USO dip-buy],train,tried,rpd 0.564
+2026-12-15T18:57:12,P5,account: add XLF breakout to [USO dip-buy],train,tried,rpd 0.506
+2026-12-15T18:57:12,P5,account: add XLY dip-buy to [USO dip-buy],train,tried,rpd 0.532
+2026-12-15T18:57:12,P5,"account: add XLK dip-buy to [USO dip-buy, QQQ breakout]",train,tried,rpd 0.584
+2026-12-15T18:57:12,P5,"account: add XLF breakout to [USO dip-buy, QQQ breakout]",train,tried,rpd 0.553
+2026-12-15T18:57:12,P5,"account: add XLY dip-buy to [USO dip-buy, QQQ breakout]",train,tried,rpd 0.577
+2026-12-15T18:57:12,P5,account: size rule (half slot on wild days),train,drop,rpd on 0.526 vs off 0.585
+2026-12-15T18:57:12,P5,account: final (on top),locked test,ran once,test rpd 2.037
+2026-12-15T18:57:12,P5,account: final (inside),train+locked test,ran,"train rpd 0.553, test rpd 2.278"

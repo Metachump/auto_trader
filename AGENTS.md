@@ -24,6 +24,8 @@ Cost: 0.05% of the traded value on every buy and every sell.
 
 Starting money: $100,000.
 
+Long only. Sleeve trades can be bought on top of the core with borrowed money, as config/system.yaml sets out, and borrowed money pays the margin rate in that file.
+
 config/system.yaml only changes when a prompt says to write it, when the kill check switches a sleeve off, or when I say yes.
 
 No rule changes because of recent results. A change goes back through the full test process first.
