@@ -79,7 +79,7 @@ def log_idea(idea: str, window: str, result: str, detail: str) -> None:
         w.writerow([datetime.now().isoformat(timespec="seconds"), "P3", idea, window, result, detail])
 
 
-def main(train_only: bool = False):
+def main(train_only: bool = False, engine_override: str | None = None):
     cfg = S.load()
     tr0, tr1, te0, te1 = cfg.train_start, cfg.train_end, cfg.test_start, cfg.test_end
     out: dict = {"settings": {"train": [str(tr0), str(tr1)], "test": [str(te0), str(te1)],
@@ -88,8 +88,10 @@ def main(train_only: bool = False):
     # ---- Step 1: the engine (from the Prompt 1 asset study) ----
     prof = pd.read_csv(RES / "asset_profiles.csv").set_index("ticker")
     gaps = prof.loc[list(cfg.engine_candidates), "trend_gap"].astype(float)
-    engine = str(gaps.idxmax())
-    out["step1_engine"] = {"trend_gap": gaps.round(6).to_dict(), "engine": engine}
+    rule_pick = str(gaps.idxmax())
+    engine = engine_override or rule_pick
+    out["step1_engine"] = {"trend_gap": gaps.round(6).to_dict(), "engine": engine, "rule_pick": rule_pick,
+                           "chosen_by": "your pick" if engine_override else "biggest trend gap"}
 
     # ---- Step 2: the safe asset (training window only) ----
     tickers = list(dict.fromkeys([*cfg.engine_candidates, *cfg.safe_candidates, cfg.cash_ticker]))
@@ -134,8 +136,12 @@ def main(train_only: bool = False):
     rule_id = f"trend_switch engine={engine} safe={safe} line_days={LINE} code={B._code_hash(signals.trend_switch)}"
     if not neighbors_pass:
         out["failed_step"] = 4
+        c2 = cfg.cost_rate * 2
+        out["step6_cost_check"] = {"cost_rate": c2, "test": "not run: the locked test is kept unused",
+            "train": {k: v for k, v in summarize(run_rule(tb, signals.trend_switch, base, tr0, tr1, cost=c2, name="trend_switch"), tr0, tr1).items() if k != "switch_list"}}
         out["step5_locked_test"] = {"status": "not run: step 4 failed, the locked test is kept unused"}
-        log_idea(f"core: trend switch {engine}/{safe} 200-day", "train", "fail (neighbors)", json.dumps(nres))
+        log_idea(f"core: trend switch {engine}/{safe} 200-day", "train", "fail (neighbors)",
+                 "; ".join(f"{k} {v['total_return']:.4f}" for k, v in nres.items()))
         _save(out, daily)
         return out
 
@@ -200,6 +206,9 @@ def fingerprint(out) -> str:
 
 
 if __name__ == "__main__":
-    o = main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--engine", default=None, help="override the trend-gap engine pick")
+    o = main(engine_override=ap.parse_args().engine)
     print(json.dumps({k: v for k, v in o.items() if k not in ("step3_train",)}, indent=1, default=float)[:6000])
     print(fingerprint(o))

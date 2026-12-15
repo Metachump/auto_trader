@@ -127,15 +127,18 @@ document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.cl
  tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';});
 // horizontal bar chart with hover values: dash.barChart(id,{labels,values,tips},{fmt,color,log})
 window.dash=window.dash||{};
-const barChart=(id,d,o={})=>{const el=document.getElementById(id),n=d.labels.length,row=30,L=80,R=70,W=el.clientWidth||900,H=n*row+10;
+const barChart=(id,d,o={})=>{const el=document.getElementById(id),n=d.labels.length,row=30,L=Math.max(80,12+7.5*Math.max(...d.labels.map(x=>String(x).length))),R=70,W=el.clientWidth||900,H=n*row+10;
  const fmt=o.fmt||(v=>v.toFixed(2)),vals=d.values,pos=vals.filter(v=>v>0);
- const lo=o.log?Math.min(...pos)/2:0,hi=Math.max(...vals);
- const X=v=>o.log?L+(W-L-R)*(Math.log10(Math.max(v,lo))-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo)):L+(W-L-R)*Math.max(v,0)/(hi||1);
+ const lo=o.log?Math.min(...pos)/2:Math.min(0,...vals),hi=Math.max(o.log?0:0,...vals)||1;
+ const X=v=>o.log?L+(W-L-R)*(Math.log10(Math.max(v,lo))-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo)):L+(W-L-R)*(v-lo)/(hi-lo);
+ const x0=o.log?L:X(0);
  let s=`<svg width="${W}" height="${H}" style="display:block">`;
- vals.forEach((v,i)=>{const y=5+i*row,c=(o.colors&&o.colors[i])||o.color||'#0f766e';
+ vals.forEach((v,i)=>{const y=5+i*row,c=(d.colors&&d.colors[i])||(o.colors&&o.colors[i])||o.color||'#0f766e';
   s+=`<text x="${L-8}" y="${y+row/2+4}" text-anchor="end" font-size="12" font-weight="600">${d.labels[i]}</text>`;
-  s+=`<rect x="${L}" y="${y+5}" width="${Math.max(X(v)-L,1)}" height="${row-10}" fill="${c}" data-tip="${(d.tips&&d.tips[i]||d.labels[i]+': '+fmt(v)).replace(/"/g,'&quot;')}"/>`;
-  s+=`<text x="${X(v)+6}" y="${y+row/2+4}" font-size="12">${fmt(v)}</text>`;});
+  const a=o.log?L:Math.min(X(v),x0),bw=o.log?X(v)-L:Math.abs(X(v)-x0);
+  s+=`<rect x="${a}" y="${y+5}" width="${Math.max(bw,1)}" height="${row-10}" fill="${c}" data-tip="${(d.tips&&d.tips[i]||d.labels[i]+': '+fmt(v)).replace(/"/g,'&quot;')}"/>`;
+  s+=`<text x="${Math.max(X(v),x0)+6}" y="${y+row/2+4}" font-size="12">${fmt(v)}</text>`;});
+ if(!o.log&&lo<0)s+=`<line x1="${x0}" x2="${x0}" y1="0" y2="${H}" stroke="#1e3a5f" stroke-width="1"/>`;
  el.innerHTML=s+'</svg>';};
 // simple SVG line chart with hover values, for later sections
 window.dash={barChart,lineChart(id,d){const el=document.getElementById(id);const W=el.clientWidth||900,H=el.clientHeight||360,
