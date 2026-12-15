@@ -10,7 +10,7 @@ Study tickers: SPY QQQ IWM DIA XLK XLF XLE XLV XLI XLY XLP XLU XLB XLC XLRE TLT 
 
 Market ticker: SPY. Its uptrend and downtrend days stand for the whole market.
 
-Engine candidates: SPY QQQ IWM DIA IOVA LRCX ORCL PFE SMR UAL UNH.
+Engine candidates: SPY QQQ IWM DIA LRCX ORCL PFE UAL UNH.
 
 Safe candidates: BIL SHY IEF TLT GLD.
 
