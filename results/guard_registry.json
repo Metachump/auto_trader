@@ -1,0 +1,12 @@
+{
+  "flag_signal": {
+    "code_hash": "1993ac6dfd8c9b6a",
+    "passed_at": "2026-12-15T03:04:35",
+    "days_checked": 30
+  },
+  "trend_switch": {
+    "code_hash": "38332ad4fd71309a",
+    "passed_at": "2026-12-15T03:04:36",
+    "days_checked": 30
+  }
+}

@@ -131,8 +131,8 @@ window.dash={lineChart(id,d){const el=document.getElementById(id);const W=el.cli
  d.series.forEach(s=>s.values.forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}}));
  if(lo===hi){lo-=1;hi+=1;}const X=i=>L+(W-L-R)*i/Math.max(1,n-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
  const cols=['#0f766e','#1e3a5f','#a16207'];let svg=`<svg width="${W}" height="${H}" style="display:block">`;
- for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);svg+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(30,58,95,.12)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11">${v.toLocaleString(undefined,{maximumFractionDigits:2})}</text>`;}
- [0,Math.floor(n/2),n-1].forEach(i=>{svg+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11">${d.x[i]}</text>`;});
+ for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);svg+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(30,58,95,.12)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11">${v.toLocaleString(undefined,{maximumFractionDigits:Math.abs(hi)>=1000?0:2})}</text>`;}
+ [[0,'start'],[Math.floor(n/2),'middle'],[n-1,'end']].forEach(([i,an])=>{svg+=`<text x="${X(i)}" y="${H-8}" text-anchor="${an}" font-size="11">${d.x[i]}</text>`;});
  d.series.forEach((s,j)=>{let p='';s.values.forEach((v,i)=>{if(v!=null)p+=(p?'L':'M')+X(i)+','+Y(v);});
   svg+=`<path d="${p}" fill="none" stroke="${s.color||cols[j%3]}" stroke-width="2"/>`;});
  svg+=`<line id="${id}_g" y1="${T}" y2="${H-B}" stroke="#a16207" stroke-dasharray="3 3" visibility="hidden"/></svg>`;

@@ -1,0 +1,39 @@
+[
+  {
+    "check": "planted edge",
+    "seed": 7,
+    "pass_range": [
+      0.006,
+      0.012
+    ],
+    "result": 0.00843064470178776,
+    "trades": 156,
+    "pass": true
+  },
+  {
+    "check": "pure noise",
+    "seed": 8,
+    "pass_range": [
+      -0.004,
+      0.002
+    ],
+    "result": -0.0009887811427843445,
+    "trades": 140,
+    "pass": true
+  },
+  {
+    "check": "cheating signal",
+    "pass_range": "stopped with 'signal uses future data'",
+    "result": "stopped",
+    "message": "signal uses future data",
+    "pass": true
+  },
+  {
+    "check": "real trend switch",
+    "signal": "trend_switch(SPY / BIL, 200-day line)",
+    "pass_range": "gets through the guard",
+    "result": "got through",
+    "days_checked": 30,
+    "pass": true
+  }
+]

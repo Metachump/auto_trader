@@ -41,3 +41,31 @@ def _check(df: pd.DataFrame, last_day: date) -> pd.DataFrame:
     if missing:
         raise RuntimeError(f"no data for {missing}")
     return df
+
+
+def load_bars(tickers, first_day: date, last_day: date, refresh: bool = False) -> dict[str, pd.DataFrame]:
+    """Adjusted daily open/high/low/close per ticker, each on its own trading days."""
+    DATA.mkdir(exist_ok=True)
+    tickers = list(tickers)
+    out: dict[str, pd.DataFrame] = {}
+    need = []
+    for t in tickers:
+        f = DATA / f"bars_{t}_{first_day}_{last_day}.csv"
+        if f.exists() and not refresh:
+            out[t] = pd.read_csv(f, index_col=0, parse_dates=True)
+        else:
+            need.append(t)
+    if need:
+        import yfinance as yf
+
+        raw = yf.download(need, start=str(first_day), end=str(last_day + timedelta(days=1)),
+                          auto_adjust=True, progress=False, threads=True, group_by="column")
+        for t in need:
+            df = pd.DataFrame({c.lower(): raw[c][t] for c in ("Open", "High", "Low", "Close")}).dropna()
+            df.index = pd.to_datetime(df.index).tz_localize(None)
+            df = df[df.index <= pd.Timestamp(last_day)]
+            df.to_csv(DATA / f"bars_{t}_{first_day}_{last_day}.csv")
+            out[t] = df
+    for t, df in out.items():
+        assert df.index.max() <= pd.Timestamp(last_day), f"{t}: a bar after the allowed last day was read"
+    return {t: out[t] for t in tickers}
