@@ -1,0 +1,18 @@
+{
+  "date": "2023-07-26",
+  "pass": "dated",
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "helper": "fed_dated_13",
+  "packet_file": "dated_2023-07-26.txt",
+  "attempts": [
+    {
+      "raw": "{\"action\": \"hold\", \"days\": 0, \"reason\": \"The statements show a widely expected 25bp hike with otherwise nearly unchanged language, an upgraded growth description, and a continued data-dependent stance, so nothing here justifies moving the core away from QQQ.\"}",
+      "ok": true,
+      "problem": ""
+    }
+  ],
+  "status": "ok",
+  "action": "hold",
+  "days": 0,
+  "reason": "The statements show a widely expected 25bp hike with otherwise nearly unchanged language, an upgraded growth description, and a continued data-dependent stance, so nothing here justifies moving the core away from QQQ."
+}

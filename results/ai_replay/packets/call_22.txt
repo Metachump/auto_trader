@@ -1,0 +1,25 @@
+Read the current and previous Fed policy statements and what the core holds now. The core holds QQQ when QQQ is above its 200-day average, and GLD when it's below. Make your own judgment about what the core should hold for the next few weeks. Pick one action: hold (no change), QQQ, GLD or cash. For anything but hold, pick how many trading days it lasts: 5, 10 or 20. Hold is always 0 days. The action starts at the next market open and then ends. Give exactly one sentence of reasoning, based only on these statements. Reply with only this JSON: {"action": "...", "days": 0, "reason": "..."}
+
+CURRENT STATEMENT:
+Recent indicators suggest that economic activity has continued to expand at a solid pace. Job gains have slowed, and the unemployment rate has moved up but remains low. Inflation has made further progress toward the [NAME]'s [RATE] objective but remains somewhat elevated.
+
+The [NAME] seeks to achieve maximum employment and inflation at the rate of [RATE] over the longer run. The [NAME] has gained greater confidence that inflation is moving sustainably toward [RATE], and judges that the risks to achieving its employment and inflation goals are roughly in balance. The economic outlook is uncertain, and the [NAME] is attentive to the risks to both sides of its dual mandate.
+
+In light of the progress on inflation and the balance of risks, the [NAME] decided to lower the target range for the federal funds rate by [RATE] to [RATE]. In considering additional adjustments to the target range for the federal funds rate, the [NAME] will carefully assess incoming data, the evolving outlook, and the balance of risks. The [NAME] will continue reducing its holdings of Treasury securities and agency debt and agency mortgage‑backed securities. The [NAME] is strongly committed to supporting maximum employment and returning inflation to its [RATE] objective.
+
+In assessing the appropriate stance of monetary policy, the [NAME] will continue to monitor the implications of incoming information for the economic outlook. The [NAME] would be prepared to adjust the stance of monetary policy as appropriate if risks emerge that could impede the attainment of the [NAME]'s goals. The [NAME]'s assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.
+
+Voting for the monetary policy action were [NAME], Chair; [NAME], Vice Chair; [NAME]; [NAME]; [NAME]; [NAME]; [NAME]; [NAME]; [NAME]; [NAME]; and [NAME]. Voting against this action was [NAME], who preferred to lower the target range for the federal funds rate by [RATE] at this meeting.
+
+PREVIOUS STATEMENT:
+Recent indicators suggest that economic activity has continued to expand at a solid pace. Job gains have moderated, and the unemployment rate has moved up but remains low. Inflation has eased over the past year but remains somewhat elevated. In recent months, there has been some further progress toward the [NAME]'s [RATE] inflation objective.
+
+The [NAME] seeks to achieve maximum employment and inflation at the rate of [RATE] over the longer run. The [NAME] judges that the risks to achieving its employment and inflation goals continue to move into better balance. The economic outlook is uncertain, and the [NAME] is attentive to the risks to both sides of its dual mandate.
+
+In support of its goals, the [NAME] decided to maintain the target range for the federal funds rate at [RATE]. In considering any adjustments to the target range for the federal funds rate, the [NAME] will carefully assess incoming data, the evolving outlook, and the balance of risks. The [NAME] does not expect it will be appropriate to reduce the target range until it has gained greater confidence that inflation is moving sustainably toward [RATE]. In addition, the [NAME] will continue reducing its holdings of Treasury securities and agency debt and agency mortgage‑backed securities. The [NAME] is strongly committed to returning inflation to its [RATE] objective.
+
+In assessing the appropriate stance of monetary policy, the [NAME] will continue to monitor the implications of incoming information for the economic outlook. The [NAME] would be prepared to adjust the stance of monetary policy as appropriate if risks emerge that could impede the attainment of the [NAME]'s goals. The [NAME]'s assessments will take into account a wide range of information, including readings on labor market conditions, inflation pressures and inflation expectations, and financial and international developments.
+
+Voting for the monetary policy action were [NAME], Chair; [NAME], Vice Chair; [NAME]; [NAME]; [NAME]; [NAME]; [NAME]; [NAME]; [NAME]; [NAME]; [NAME]; and [NAME]. [NAME] voted as an alternate member at this meeting.
+
+THE CORE HELD AT THAT DAY'S CLOSE: QQQ

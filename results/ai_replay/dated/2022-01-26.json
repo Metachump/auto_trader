@@ -1,0 +1,18 @@
+{
+  "date": "2022-01-26",
+  "pass": "dated",
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "helper": "fed_dated_01",
+  "packet_file": "dated_2022-01-26.txt",
+  "attempts": [
+    {
+      "raw": "{\"action\": \"cash\", \"days\": 10, \"reason\": \"The statement now signals that a rate increase will soon be appropriate with inflation well above 2 percent and asset purchases ending in March, a hawkish shift from December that argues for staying out of both QQQ and GLD for a while.\"}",
+      "ok": true,
+      "problem": ""
+    }
+  ],
+  "status": "ok",
+  "action": "cash",
+  "days": 10,
+  "reason": "The statement now signals that a rate increase will soon be appropriate with inflation well above 2 percent and asset purchases ending in March, a hawkish shift from December that argues for staying out of both QQQ and GLD for a while."
+}

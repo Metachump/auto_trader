@@ -1,0 +1,23 @@
+Read the current and previous Fed policy statements and what the core holds now. The core holds QQQ when QQQ is above its 200-day average, and GLD when it's below. Make your own judgment about what the core should hold for the next few weeks. Pick one action: hold (no change), QQQ, GLD or cash. For anything but hold, pick how many trading days it lasts: 5, 10 or 20. Hold is always 0 days. The action starts at the next market open and then ends. Give exactly one sentence of reasoning, based only on these statements. Reply with only this JSON: {"action": "...", "days": 0, "reason": "..."}
+
+CURRENT STATEMENT:
+The [NAME] approved the following statement for release by a 12 – 0 vote:
+
+The [NAME] decided to raise the target range for the federal funds rate by [RATE] to [RATE], in support of the [NAME]'s dual mandate. The [NAME] is continuing its policy of maintaining ample reserves in the banking system.
+
+Economic activity is expanding at a solid pace. While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient. Productivity growth is strong, and capital investment is robust. Job gains have kept pace with the workforce, and the unemployment rate has changed little.
+
+Inflation remains elevated. Today's policy action will support a timelier return to the [NAME]'s [RATE] goal. The [NAME] will deliver price stability.
+
+PREVIOUS STATEMENT:
+The [NAME] approved the following statement for release by a 9 – 3 vote:
+
+The [NAME] decided to maintain the target range for the federal funds rate at [RATE], in support of the [NAME]'s dual mandate. The [NAME] is continuing its policy of maintaining ample reserves in the banking system.
+
+Economic activity is expanding at a solid pace despite elevated uncertainty that owes, in part, to the [EVENT] in the [NAME]. Productivity growth and capital investment are strong. Job gains have kept pace with the workforce, and the unemployment rate has changed little.
+
+Inflation remains elevated relative to the [NAME]'s [RATE] goal, in part reflecting supply shocks that have driven price increases in certain sectors, including energy. The [NAME] will deliver price stability.
+
+Voting against the monetary policy action were [NAME], [NAME], and [NAME], who preferred to raise the target range for the federal funds rate by [RATE] at this meeting.
+
+THE CORE HELD AT THAT DAY'S CLOSE: QQQ

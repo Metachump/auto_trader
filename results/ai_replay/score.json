@@ -1,0 +1,89 @@
+{
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "statements": 38,
+  "calls_dated": 38,
+  "calls_hidden": 38,
+  "failed_dated": 0,
+  "failed_hidden": 0,
+  "agreed_pct": 86.84210526315789,
+  "agreed_action_pct": 86.84210526315789,
+  "table": {
+    "core alone": {
+      "whole replay": {
+        "return_per_year": 0.17706816511078416,
+        "max_drawdown": -0.2840557333764626,
+        "return_per_drawdown": 0.6233571243433186,
+        "total_return": 1.190707298917848,
+        "core_switches": 20
+      },
+      "training": {
+        "return_per_year": 0.13453061176755932,
+        "max_drawdown": -0.2840557333764626,
+        "return_per_drawdown": 0.4736063946622201,
+        "total_return": 0.46044825802838774,
+        "core_switches": 14
+      },
+      "locked test": {
+        "return_per_year": 0.2468169056318441,
+        "max_drawdown": -0.11217806970811339,
+        "return_per_drawdown": 2.200224217389906,
+        "total_return": 0.49065097953933456,
+        "core_switches": 6
+      }
+    },
+    "dated calls": {
+      "whole replay": {
+        "return_per_year": 0.1708114363046762,
+        "max_drawdown": -0.2530353584674514,
+        "return_per_drawdown": 0.675049674240085,
+        "total_return": 1.1352558244532789,
+        "core_switches": 27
+      },
+      "training": {
+        "return_per_year": 0.12487841954388434,
+        "max_drawdown": -0.2530353584674514,
+        "return_per_drawdown": 0.493521618086224,
+        "total_return": 0.4234811975146944,
+        "core_switches": 21
+      },
+      "locked test": {
+        "return_per_year": 0.2468169056318441,
+        "max_drawdown": -0.11217806970811339,
+        "return_per_drawdown": 2.200224217389906,
+        "total_return": 0.49065097953933456,
+        "core_switches": 6
+      }
+    },
+    "hidden calls": {
+      "whole replay": {
+        "return_per_year": 0.1659659310507331,
+        "max_drawdown": -0.2480448676501099,
+        "return_per_drawdown": 0.6690964123669888,
+        "total_return": 1.0930804443274074,
+        "core_switches": 28
+      },
+      "training": {
+        "return_per_year": 0.1273774047638374,
+        "max_drawdown": -0.2480448676501099,
+        "return_per_drawdown": 0.513525661589237,
+        "total_return": 0.4329915135991089,
+        "core_switches": 20
+      },
+      "locked test": {
+        "return_per_year": 0.22861900500319599,
+        "max_drawdown": -0.11217806970811339,
+        "return_per_drawdown": 2.038000881973287,
+        "total_return": 0.4515101974851803,
+        "core_switches": 8
+      }
+    }
+  },
+  "answer": "turn on",
+  "dated_minus_hidden_rpd": 0.005953261873096194,
+  "days_overridden": {
+    "dated": 50,
+    "hidden": 60
+  },
+  "sealed_files": 76,
+  "yaml_changed": false
+}

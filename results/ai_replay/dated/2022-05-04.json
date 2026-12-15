@@ -1,0 +1,18 @@
+{
+  "date": "2022-05-04",
+  "pass": "dated",
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "helper": "fed_dated_03",
+  "packet_file": "dated_2022-05-04.txt",
+  "attempts": [
+    {
+      "raw": "{\"action\": \"cash\", \"days\": 10, \"reason\": \"The statement adds balance sheet reduction from June 1, signals ongoing rate increases, and says the Committee is highly attentive to inflation while noting weaker activity and Ukraine and China supply risks, so staying out of both QQQ and GLD for a couple of weeks looks prudent.\"}",
+      "ok": true,
+      "problem": ""
+    }
+  ],
+  "status": "ok",
+  "action": "cash",
+  "days": 10,
+  "reason": "The statement adds balance sheet reduction from June 1, signals ongoing rate increases, and says the Committee is highly attentive to inflation while noting weaker activity and Ukraine and China supply risks, so staying out of both QQQ and GLD for a couple of weeks looks prudent."
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2022-12-14",
+  "pass": "dated",
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "helper": "fed_dated_08",
+  "packet_file": "dated_2022-12-14.txt",
+  "attempts": [
+    {
+      "raw": "{\"action\": \"hold\", \"days\": 0, \"reason\": \"The statement keeps the hawkish stance with a smaller hike (50bp after 75bp) but still anticipates ongoing increases and is strongly committed to returning inflation to 2 percent, so there is no clear case to change the core's current GLD position.\"}",
+      "ok": true,
+      "problem": ""
+    }
+  ],
+  "status": "ok",
+  "action": "hold",
+  "days": 0,
+  "reason": "The statement keeps the hawkish stance with a smaller hike (50bp after 75bp) but still anticipates ongoing increases and is strongly committed to returning inflation to 2 percent, so there is no clear case to change the core's current GLD position."
+}

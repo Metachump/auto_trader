@@ -1,0 +1,18 @@
+{
+  "date": "2025-05-07",
+  "pass": "dated",
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "helper": "fed_dated_27",
+  "packet_file": "dated_2025-05-07.txt",
+  "attempts": [
+    {
+      "raw": "{\"action\": \"hold\", \"days\": 0, \"reason\": \"The statement keeps rates unchanged and describes solid growth and labor conditions, but says uncertainty and risks of both higher unemployment and higher inflation have risen, so nothing justifies changing the core's current holding.\"}",
+      "ok": true,
+      "problem": ""
+    }
+  ],
+  "status": "ok",
+  "action": "hold",
+  "days": 0,
+  "reason": "The statement keeps rates unchanged and describes solid growth and labor conditions, but says uncertainty and risks of both higher unemployment and higher inflation have risen, so nothing justifies changing the core's current holding."
+}

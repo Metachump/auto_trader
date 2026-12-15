@@ -1,0 +1,18 @@
+{
+  "date": "2023-06-14",
+  "pass": "dated",
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "helper": "fed_dated_12",
+  "packet_file": "dated_2023-06-14.txt",
+  "attempts": [
+    {
+      "raw": "{\"action\": \"hold\", \"days\": 0, \"reason\": \"The Fed paused hikes with unchanged language on robust job gains and a resilient banking system, so nothing in the statements justifies changing the core's QQQ holding.\"}",
+      "ok": true,
+      "problem": ""
+    }
+  ],
+  "status": "ok",
+  "action": "hold",
+  "days": 0,
+  "reason": "The Fed paused hikes with unchanged language on robust job gains and a resilient banking system, so nothing in the statements justifies changing the core's QQQ holding."
+}

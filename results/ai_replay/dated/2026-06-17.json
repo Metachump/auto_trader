@@ -1,0 +1,18 @@
+{
+  "date": "2026-06-17",
+  "pass": "dated",
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "helper": "fed_dated_36",
+  "packet_file": "dated_2026-06-17.txt",
+  "attempts": [
+    {
+      "raw": "{\"action\": \"hold\", \"days\": 0, \"reason\": \"The statement is unanimous, rates are unchanged, growth, productivity and investment are strong, and the easing bias and dissents from April are gone, so the core's current QQQ position fits and needs no change.\"}",
+      "ok": true,
+      "problem": ""
+    }
+  ],
+  "status": "ok",
+  "action": "hold",
+  "days": 0,
+  "reason": "The statement is unanimous, rates are unchanged, growth, productivity and investment are strong, and the easing bias and dissents from April are gone, so the core's current QQQ position fits and needs no change."
+}

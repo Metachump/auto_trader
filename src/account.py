@@ -84,8 +84,12 @@ def _bars_for(system, last_day):
 
 
 def run(system: dict, start, end, funding: str | None = None, size_rule: bool | None = None, bars=None,
-        market_filter: dict | None | bool = None, filter_inputs=None, active: dict | None = None) -> AccountResult:
-    """active: {sleeve name: bool Series on the trading days} for a roster that changes (the quarterly
+        market_filter: dict | None | bool = None, filter_inputs=None, active: dict | None = None,
+        core_override=None) -> AccountResult:
+    """core_override: a Series of tickers on the trading days (None/NaN = no override). Where it's set
+    at a close, the core holds that ticker at the next open instead of what the trend switch says
+    (the Fed-call layer, Prompt 7).
+active: {sleeve name: bool Series on the trading days} for a roster that changes (the quarterly
     re-pick). A sleeve may only hold at an open where it's active: on the first open it isn't, a
     trade it holds is sold at that open (how="dropped"); while it's active it waits for its next
     entry signal; a sleeve that stays active keeps its trade. None = every sleeve always active.
@@ -120,6 +124,10 @@ market_filter: None = use system["market_filter"] if it's there and enabled; Fal
         B.guard(signals.market_filter, fin, fp, name="market_filter")
         gold = signals.market_filter(fin, **fp)["gold"].to_numpy() > 0
         core_pick[gold] = mf.get("hold", core["safe"])
+    if core_override is not None:
+        ov = core_override.reindex(idx).to_numpy(object)
+        on = np.array([isinstance(v, str) for v in ov])
+        core_pick[on] = ov[on]
     sigs = []
     for s in sleeves:
         fn, _ = FAMILY[s["family"]]

@@ -1,0 +1,18 @@
+{
+  "date": "2025-06-18",
+  "pass": "dated",
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "helper": "fed_dated_28",
+  "packet_file": "dated_2025-06-18.txt",
+  "attempts": [
+    {
+      "raw": "{\"action\": \"hold\", \"days\": 0, \"reason\": \"The statement is largely unchanged, with solid growth and labor market, and less uncertainty than before, so there is no basis to change the core's current QQQ holding.\"}",
+      "ok": true,
+      "problem": ""
+    }
+  ],
+  "status": "ok",
+  "action": "hold",
+  "days": 0,
+  "reason": "The statement is largely unchanged, with solid growth and labor market, and less uncertainty than before, so there is no basis to change the core's current QQQ holding."
+}

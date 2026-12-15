@@ -1,0 +1,18 @@
+{
+  "date": "2023-03-22",
+  "pass": "dated",
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "helper": "fed_dated_10",
+  "packet_file": "dated_2023-03-22.txt",
+  "attempts": [
+    {
+      "raw": "{\"action\": \"hold\", \"days\": 0, \"reason\": \"The statement shows a hike with softer language on further firming plus tighter credit conditions expected, which is balanced enough to leave the core in QQQ.\"}",
+      "ok": true,
+      "problem": ""
+    }
+  ],
+  "status": "ok",
+  "action": "hold",
+  "days": 0,
+  "reason": "The statement shows a hike with softer language on further firming plus tighter credit conditions expected, which is balanced enough to leave the core in QQQ."
+}

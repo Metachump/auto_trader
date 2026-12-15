@@ -195,3 +195,5 @@ timestamp,prompt,idea,window,result,detail
 2026-12-15T19:37:19,P5b,market filter: VIX above 365-day median and breadth > 50% -> core in GLD 5 days,train,pass,rpd with 1.005 vs without 0.585
 2026-12-15T19:37:19,P5b,market filter: VIX above 365-day median and breadth > 50% -> core in GLD 5 days,locked test,fail (locked test),"test return 0.7051, max DD -0.1360 vs without -0.1278"
 2026-12-15T20:40:01,P6,"picking routine: quarterly re-pick (src/repick.py), 11 decisions","2024-03-28..2026-10-23 (check, not a gate)",made money,routine rpd 1.834 vs core 1.755; locked test rpd 2.347 vs core 2.239
+2026-12-15T20:58:16,P7,"Fed-call layer, dated calls (Claude Sonnet 5.5)",whole replay 2022-01-03..2026-10-23,memory check only,"rpd 0.675 vs core alone 0.623; 0.1708/yr, max DD -0.2530"
+2026-12-15T20:58:16,P7,"Fed-call layer, hidden calls (Claude Sonnet 5.5)",whole replay 2022-01-03..2026-10-23,pass (turn on rule),"rpd 0.669 vs core alone 0.623; 0.1660/yr, max DD -0.2480"
