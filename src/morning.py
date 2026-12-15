@@ -15,6 +15,7 @@ import json
 import sys
 from datetime import datetime, time, timedelta
 
+from . import limits as L
 from .bot import LOGS, NY, Log, load_system, settle
 
 
@@ -40,7 +41,8 @@ def run(dry: bool = False, broker=None, now: datetime | None = None) -> str:
         return "ok (no state)"
     state = json.loads(sf.read_text())
     sysd, _ = load_system()
-    probs = settle(broker, sysd, state, str(today), log, place=not dry)
+    p = L.read_pause()
+    probs = settle(broker, sysd, state, str(today), log, place=not dry, restop=not (p and p["mode"] == L.SELL_ALL))
     for p in probs:
         log.alert(p)
     still = [o["client_order_id"] for o in state.get("pending", []) if o["session"] <= str(today)]

@@ -33,7 +33,7 @@ def _table(head: list[str], rows: list[list], left: int = 1, wrap_cols: tuple = 
             if i < left:
                 st.append("text-align:left")
             if i in wrap_cols:
-                st.append(WRAP)
+                st += [WRAP, "text-align:left"]
             tag = "th" if i == 0 else "td"
             tds.append(f"<{tag}{' style=\"' + ';'.join(st) + '\"' if st else ''}>{v}</{tag}>")
         body.append("<tr>" + "".join(tds) + "</tr>")
@@ -103,11 +103,27 @@ def write(res_file: Path | None = None, label: str | None = None) -> None:
                 _table(["Ticker", "Target", "Shares", "Value", "Weight", "Unrealized"], rows))
 
     # orders queued
-    rows = [[_e(o["client_order_id"]), _e(o["side"]), _e(o["qty"]), _e(o["symbol"]), "market-on-open (opg)", _e(o["books"]), _e(o["status"])]
-            for o in r.get("orders") or []]
+    rows = [[_e(o["client_order_id"]), _e(o["side"]), _e(o["qty"]), _e(o["symbol"]), "market-on-open (opg)", _e(o["books"]),
+             _e(o.get("limit") or ""), _e(o["status"])]
+            for o in (r.get("orders") or []) + (r.get("blocked") or [])]
     p4 = _panel("live_orders", f"Live: orders queued for the next open, {r.get('next_session', '')}",
                 "Whole shares, rounded down; leftover cash stays cash. The client order id is the session, ticker, side and book.",
-                _table(["Client order id", "Side", "Shares", "Ticker", "Type", "Book", "Status"], rows))
+                _table(["Client order id", "Side", "Shares", "Ticker", "Type", "Book", "Changed by limit", "Status"], rows))
+
+    # risk limits
+    lv = r.get("limit_levels") or {}
+    ls = r.get("limits") or {}
+    what = {"pause": "PAUSE file: no new sleeve trades, nothing new borrowed; core and exits run. First line \"sell all\": sell everything.",
+            "bad-day stop": f"Equity more than {100 * lv.get('bad_day', 0.05):.0f}% below the previous close makes PAUSE; only removing it resumes.",
+            "borrowing stop": f"More than {100 * lv.get('borrow_stop', 0):.1f}% below the high: new sleeve slots come from the core; back within {100 * lv.get('borrow_back', 0):.1f}%."}
+    rows = []
+    for k in ("pause", "bad-day stop", "borrowing stop"):
+        v = ls.get(k, "not run yet")
+        on = not (v == "off" or v.startswith("off") or v.startswith("armed") or v == "not run yet")
+        rows.append([_e(k), f"<b style='color:{bronze if on else teal}'>{'ON' if on else 'off'}</b>", _e(v), _e(what[k])])
+    p6 = _panel("live_limits", "Live: risk limits",
+                "On top of the rules: they can stop new trades or borrowing, never change config/system.yaml. Orders they change are tagged in logs/orders.csv.",
+                _table(["Limit", "State", "Tonight", "What it does"], rows, left=1, wrap_cols=(2, 3)))
 
     # last 30 runs
     runs = _runs()[-30:][::-1]
@@ -117,7 +133,7 @@ def write(res_file: Path | None = None, label: str | None = None) -> None:
     p5 = _panel("live_runs", "Live: the last 30 runs",
                 "Newest first, from logs/runs.csv. Dry runs aren't logged; until Prompt 9, alerts are lines in logs/alerts.log.",
                 _table(["Run at", "Trading day", "Mode", "Result", "Core", "AI call", "Orders sent", "Alerts"], rows, left=1, wrap_cols=(3, 5)))
-    (SEC / "08_live.html").write_text(p1 + p2 + p3 + p4 + p5, encoding="utf-8")
+    (SEC / "08_live.html").write_text(p1 + p6 + p2 + p3 + p4 + p5, encoding="utf-8")
 
     # live block on the overview
     held = ", ".join(f"{p['qty']:g} {p['symbol']} (${p['market_value']:,.0f})" for p in r.get("positions") or []) or "nothing (all cash)"
@@ -127,7 +143,8 @@ def write(res_file: Path | None = None, label: str | None = None) -> None:
                     "From the bot's last run; details in the Live panels.",
                     _table(["", ""], [["Account holds", _e(held)], ["Equity", f"${eq:,.0f}"],
                                       ["Core tomorrow", _e(dec.get("core", ""))], ["AI call", _e(r.get("ai_call", ""))],
-                                      ["Orders queued", _e(len(r.get("orders") or []))], ["Last run", _e(f"{tag}: {last}")]],
+                                      ["Orders queued", _e(len(r.get("orders") or []))],
+                                      ["Risk limits", _e("; ".join(f"{k}: {v.split(':')[0]}" for k, v in (r.get("limits") or {}).items()) or "not run yet")], ["Last run", _e(f"{tag}: {last}")]],
                            left=2, wrap_cols=(1,))) + "<!-- live:end -->")
     f0 = SEC / "00_overview.html"
     old = f0.read_text(encoding="utf-8")

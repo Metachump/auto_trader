@@ -30,3 +30,6 @@ htmlcov/
 Thumbs.db
 .vscode/
 .idea/
+
+# The bot's pause switch (local to the machine that runs the bot)
+PAUSE

@@ -1,12 +1,17 @@
 <section class="panel" id="live_regime">
   <h2>Live: today&#x27;s regime, 2026-12-15</h2>
-  <p class="sub">Each ticker against its 200-day line at today's close, and calm or wild (20-day volatility vs its 1-year median). offline dry run as of 2026-12-15, not traded (no broker connected yet).</p>
+  <p class="sub">Each ticker against its 200-day line at today's close, and calm or wild (20-day volatility vs its 1-year median). offline dry run as of 2026-12-15, not traded (first real run not made yet).</p>
   <table class='assets'><thead><tr><th style="text-align:left">Ticker</th><th>Close</th><th>200-day line</th><th>Line</th><th>Volatility</th></tr></thead><tbody><tr><th style="text-align:left">QQQ</th><td>626.53</td><td>685.50</td><td><b style='color:#a16207'>below</b></td><td><span style='color:#a16207'>wild</span></td></tr><tr><th style="text-align:left">GLD</th><td>339.13</td><td>395.45</td><td><b style='color:#a16207'>below</b></td><td><span style='color:#a16207'>wild</span></td></tr><tr><th style="text-align:left">USO</th><td>127.39</td><td>133.75</td><td><b style='color:#a16207'>below</b></td><td><span style='color:#1e3a5f'>calm</span></td></tr><tr><th style="text-align:left">BIL</th><td>91.53</td><td>90.21</td><td><b style='color:#0f766e'>above</b></td><td><span style='color:#1e3a5f'>calm</span></td></tr></tbody></table>
+</section>
+<section class="panel" id="live_limits">
+  <h2>Live: risk limits</h2>
+  <p class="sub">On top of the rules: they can stop new trades or borrowing, never change config/system.yaml. Orders they change are tagged in logs/orders.csv.</p>
+  <table class='assets'><thead><tr><th style="text-align:left">Limit</th><th>State</th><th>Tonight</th><th>What it does</th></tr></thead><tbody><tr><th style="text-align:left">pause</th><td><b style='color:#0f766e'>off</b></td><td style="white-space:normal;text-align:left">off</td><td style="white-space:normal;text-align:left">PAUSE file: no new sleeve trades, nothing new borrowed; core and exits run. First line &quot;sell all&quot;: sell everything.</td></tr><tr><th style="text-align:left">bad-day stop</th><td><b style='color:#0f766e'>off</b></td><td style="white-space:normal;text-align:left">armed (trips past a 5% drop)</td><td style="white-space:normal;text-align:left">Equity more than 5% below the previous close makes PAUSE; only removing it resumes.</td></tr><tr><th style="text-align:left">borrowing stop</th><td><b style='color:#0f766e'>off</b></td><td style="white-space:normal;text-align:left">off: 0.0% below the high 100,000; on past 27.2%, off within 13.6%</td><td style="white-space:normal;text-align:left">More than 27.2% below the high: new sleeve slots come from the core; back within 13.6%.</td></tr></tbody></table>
 </section>
 <section class="panel" id="live_books">
   <h2>Live: the core&#x27;s holding, the AI call and each sleeve</h2>
   <p class="sub">Tomorrow's call for each book. AI call: which Fed call covers the next session, or no active call; ai_layer off means seen, nothing changes.</p>
-  <table class='assets'><thead><tr><th style="text-align:left">Book</th><th>Tomorrow</th><th>Holds now</th><th>AI call</th><th>Stop</th></tr></thead><tbody><tr><th style="text-align:left">core</th><td>GLD</td><td>nothing</td><td style="white-space:normal">no active call</td><td></td></tr><tr><th style="text-align:left">USO dip-buy</th><td>no change</td><td>flat</td><td style="white-space:normal"></td><td></td></tr><tr><th style="text-align:left">QQQ breakout</th><td>no change</td><td>flat</td><td style="white-space:normal"></td><td></td></tr></tbody></table>
+  <table class='assets'><thead><tr><th style="text-align:left">Book</th><th>Tomorrow</th><th>Holds now</th><th>AI call</th><th>Stop</th></tr></thead><tbody><tr><th style="text-align:left">core</th><td>GLD</td><td>nothing</td><td style="white-space:normal;text-align:left">no active call</td><td></td></tr><tr><th style="text-align:left">USO dip-buy</th><td>no change</td><td>flat</td><td style="white-space:normal;text-align:left"></td><td></td></tr><tr><th style="text-align:left">QQQ breakout</th><td>no change</td><td>flat</td><td style="white-space:normal;text-align:left"></td><td></td></tr></tbody></table>
 </section>
 <section class="panel" id="live_pos">
   <h2>Live: target weights and positions at Alpaca</h2>
@@ -16,7 +21,7 @@
 <section class="panel" id="live_orders">
   <h2>Live: orders queued for the next open, 2026-12-16</h2>
   <p class="sub">Whole shares, rounded down; leftover cash stays cash. The client order id is the session, ticker, side and book.</p>
-  <table class='assets'><thead><tr><th style="text-align:left">Client order id</th><th>Side</th><th>Shares</th><th>Ticker</th><th>Type</th><th>Book</th><th>Status</th></tr></thead><tbody><tr><th style="text-align:left">2026-12-16-GLD-buy-core</th><td>buy</td><td>294</td><td>GLD</td><td>market-on-open (opg)</td><td>core</td><td>dry run (not sent)</td></tr></tbody></table>
+  <table class='assets'><thead><tr><th style="text-align:left">Client order id</th><th>Side</th><th>Shares</th><th>Ticker</th><th>Type</th><th>Book</th><th>Changed by limit</th><th>Status</th></tr></thead><tbody><tr><th style="text-align:left">2026-12-16-GLD-buy-core</th><td>buy</td><td>294</td><td>GLD</td><td>market-on-open (opg)</td><td>core</td><td></td><td>dry run (not sent)</td></tr></tbody></table>
 </section>
 <section class="panel" id="live_runs">
   <h2>Live: the last 30 runs</h2>

@@ -22,7 +22,7 @@ def plan():
     books["core"]["shares"] = {"GLD": 300}
     dec = {"core": "QQQ", "sleeves": {"USO dip-buy": "enter", "QQQ breakout": "enter"}}
     close = {"QQQ": 500.0, "GLD": 300.0, "USO": 80.0, "BIL": 91.0}
-    tg, _ = bot.targets(sysd, "on_top", books, dec, close, 100_000.0, {}, False)
+    tg, _, _ = bot.targets(sysd, "on_top", books, dec, close, 100_000.0, {}, False)
     return bot.plan_orders("2026-12-16", books, tg)
 
 

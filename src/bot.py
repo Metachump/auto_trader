@@ -29,6 +29,7 @@ from . import signals
 from .account import DRIFT, FAMILY, sleeve_params
 from .backtest import _align
 from .broker import OPEN_STATUSES
+from . import limits as L
 
 NY = ZoneInfo("America/New_York")
 ROOT = S.ROOT
@@ -38,6 +39,7 @@ SYSTEM = ROOT / "config" / "system.yaml"
 LOCK_HOURS = 6
 EQUITY_DROP = 0.03
 OVER_TARGET = 1.05
+PAUSE_FILE = L.PAUSE
 
 
 class Stop(Exception):
@@ -162,55 +164,84 @@ def regimes(sysd: dict, bars: dict[str, pd.DataFrame]) -> dict:
 
 # ======================= weights, risk, orders =======================
 def targets(sysd: dict, funding: str, books: dict, dec: dict, close: dict[str, float], equity: float,
-            wild: dict[str, bool], block_entries: bool) -> tuple[dict, list[str]]:
-    """Whole-share targets per book: {book: {ticker: shares}} and notes."""
+            wild: dict[str, bool], block_entries: bool, limits: dict | None = None) -> tuple[dict, list[str], dict]:
+    """Whole-share targets per book: {book: {ticker: shares}}, notes, and how each sleeve trade is
+    funded ("on_top" = borrowed, "inside" = its slot comes out of the core).
+    limits (Prompt 8b): pause (no new sleeve trades, nothing new borrowed), sell_all (every target 0),
+    borrow_stop (new sleeve trades funded inside), borrowed_now (what the account borrows tonight)."""
+    lim = {"pause": False, "sell_all": False, "borrow_stop": False, "borrowed_now": 0.0, "pause_name": "pause",
+           **(limits or {})}
     notes = []
     slot = float(sysd["slot"])
     tg: dict[str, dict[str, int]] = {}
-    moved = False
+    funded: dict[str, str] = {}
+    cur = {t: q for t, q in books["core"]["shares"].items() if q}
+    if lim["sell_all"]:
+        for s in sysd.get("sleeves", []):
+            tg[s["name"]] = {s["ticker"]: 0}
+            if books[s["name"]]["shares"]:
+                dec["sleeves"][s["name"]] = "sell all"
+        tg["core"] = {t: 0 for t in cur}
+        dec["core_after_limits"] = "nothing (sell all)"
+        return tg, ["sell all: every position goes at the next open"], funded
+    moved_inside = False
     for s in sysd.get("sleeves", []):
         name, t = s["name"], s["ticker"]
         b = books[name]
         act = dec["sleeves"].get(name, "no change")
+        was = b.get("funded") or funding
         if act in ("exit", "close", "off"):
             tg[name] = {t: 0}
-            moved |= bool(b["shares"])
+            moved_inside |= bool(b["shares"]) and was == "inside"
         elif act == "enter":
             if block_entries:
                 tg[name] = {t: 0}
                 dec["sleeves"][name] = "entry blocked (equity drop)"
                 notes.append(f"{name}: entry blocked, equity more than 3% below the previous close")
+            elif lim["pause"]:
+                tg[name] = {t: 0}
+                dec["sleeves"][name] = f"entry blocked ({lim['pause_name']})"
+                notes.append(f"{name}: entry blocked by the {lim['pause_name']}")
             else:
                 half = bool(sysd.get("size_rule")) and wild.get(t, False)
                 q = int(math.floor(slot * equity * (0.5 if half else 1.0) / close[t]))
                 tg[name] = {t: q}
-                moved = True
+                f = "inside" if (funding == "inside" or lim["borrow_stop"]) else "on_top"
+                funded[name] = f
+                moved_inside |= f == "inside"
+                if lim["borrow_stop"] and funding == "on_top":
+                    notes.append(f"{name}: slot taken from the core (borrowing stop)")
         else:
             tg[name] = {t: int(b["shares"])}
-    sleeve_val = sum(q * close[t] for book in tg.values() for t, q in book.items())
+            if b["shares"]:
+                funded[name] = was
+    val = {k: sum(q * close[t] for t, q in v.items()) for k, v in tg.items()}
+    inside_val = sum(val[k] for k, f in funded.items() if f == "inside")
+    on_top_val = sum(val[k] for k, f in funded.items() if f == "on_top")
     want = dec["core"]
-    core_dollars = equity if funding == "on_top" else equity - sleeve_val
-    cur = {t: q for t, q in books["core"]["shares"].items() if q}
+    core_dollars = equity - inside_val
+    if lim["pause"]:                                   # borrow nothing new
+        core_dollars = min(core_dollars, equity + max(lim["borrowed_now"], 0.0) - on_top_val)
     cur_val = sum(q * close[t] for t, q in cur.items())
-    rebalance = (set(cur) != {want} or abs(cur_val / equity - core_dollars / equity) > DRIFT
-                 or (funding == "inside" and moved))
+    rebalance = (set(cur) != {want} or abs(cur_val / equity - core_dollars / equity) > DRIFT or moved_inside)
     if rebalance:
         tg["core"] = {**{t: 0 for t in cur}, want: int(math.floor(max(core_dollars, 0) / close[want]))}
     else:
         tg["core"] = dict(cur)
-    # risk: the targets add up to no more than 100% of equity plus one slot per sleeve in a trade
-    in_trade = sum(1 for k, b in tg.items() if k != "core" and sum(b.values()) > 0)
-    cap = equity * (1 + slot * in_trade) if funding == "on_top" else equity
-    tot = sum(q * close[t] for book in tg.values() for t, q in book.items())
-    if tot > cap + 1e-6:
-        over = tot - cap
-        cut = int(math.ceil(over / close[want]))
-        tg["core"][want] = max(tg["core"].get(want, 0) - cut, 0)
+    # risk: the targets add up to no more than 100% of equity plus one slot per sleeve trade on borrowed money
+    n_on_top = sum(1 for k, f in funded.items() if f == "on_top" and val[k] > 0)
+    cap = equity * (1 + slot * n_on_top)
+    if lim["pause"]:
+        cap = min(cap, equity + max(lim["borrowed_now"], 0.0))
+    tot = sum(val[k] for k in tg if k != "core") + sum(q * close[t] for t, q in tg["core"].items())
+    if tot > cap + 1e-6 and tg["core"].get(want, 0) > 0:
+        cut = min(int(math.ceil((tot - cap) / close[want])), tg["core"][want])
+        tg["core"][want] -= cut
         notes.append(f"targets were {tot:,.0f} > cap {cap:,.0f}: core {want} cut by {cut} shares")
-    return tg, notes
+    return tg, notes, funded
 
 
-def plan_orders(session: str, books: dict, tg: dict) -> list[dict]:
+def plan_orders(session: str, books: dict, tg: dict, funded: dict | None = None) -> list[dict]:
     """Orders that take each book from what it holds to its target. Opposite sides on one ticker are
     netted into one order (Alpaca rejects a buy and a sell of the same ticker as a possible wash trade)."""
     deltas: dict[str, dict[str, int]] = {}
@@ -231,7 +262,9 @@ def plan_orders(session: str, books: dict, tg: dict) -> list[dict]:
             side = "buy" if net > 0 else "sell"
             book = "+".join(sorted(g, key=lambda k: (k != "core", k)))
             orders.append({"session": session, "symbol": t, "side": side, "qty": abs(net), "books": book,
-                           "parts": g, "client_order_id": client_order_id(session, t, side, book)})
+                           "parts": g, "client_order_id": client_order_id(session, t, side, book),
+                           "funded": {k: (funded or {}).get(k) for k in g if k != "core" and (funded or {}).get(k)},
+                           "limit": ""})
     return sorted(orders, key=lambda o: (o["side"] != "sell", o["symbol"], o["books"]))
 
 
@@ -251,7 +284,7 @@ def send_orders(broker, orders: list[dict], dry: bool, log) -> list[dict]:
     rows = []
     for o in orders:
         row = {**{k: o[k] for k in ("session", "client_order_id", "symbol", "side", "qty", "books")},
-               "type": "market", "tif": "opg", "status": "", "broker_id": "", "note": ""}
+               "type": "market", "tif": "opg", "limit": o.get("limit", ""), "status": "", "broker_id": "", "note": ""}
         found = broker.order_by_client_id(o["client_order_id"]) if broker is not None else None
         if found is not None:
             row.update(status="skipped (id exists)", broker_id=found["id"], note=found["status"])
@@ -286,7 +319,7 @@ def apply_fill(sysd: dict, books: dict, o: dict, filled_qty: float, price: float
         b["shares"] = was + q
         if was == 0 and b["shares"] > 0:                       # sleeve entry filled
             sl = next(s for s in sysd["sleeves"] if s["name"] == book)
-            b.update(in_trade=True, entry_date=o["session"], entry_price=price,
+            b.update(in_trade=True, entry_date=o["session"], entry_price=price, funded=(o.get("funded") or {}).get(book),
                      stop_price=signals.stop_price(price, float(sl["stop"])), stop_order_id=None, stop_cid=None,
                      needs_stop=True)
             log.info(f"{book}: entry filled {b['shares']} {b['ticker']} at {price}; stop {b['stop_price']}")
@@ -295,7 +328,7 @@ def apply_fill(sysd: dict, books: dict, o: dict, filled_qty: float, price: float
             log.info(f"{book}: exit filled at {price}")
 
 
-def settle(broker, sysd: dict, state: dict, today: str, log, place: bool) -> list[str]:
+def settle(broker, sysd: dict, state: dict, today: str, log, place: bool, restop: bool = True) -> list[str]:
     """Reads the fills of orders sent for sessions up to today and updates the books; places stops for
     filled sleeve entries; checks each sleeve's stop (filled = the sleeve is flat, expected; gone without
     filling = place it again at the same price). Returns problems to alert on."""
@@ -334,6 +367,9 @@ def settle(broker, sysd: dict, state: dict, today: str, log, place: bool) -> lis
                 continue
             log.info(f"{name}: stop {b['stop_order_id']} is {st} without filling; placing it again at {b['stop_price']}")
             b["needs_stop"] = True
+        if b.get("needs_stop") and not restop:
+            log.info(f"{name}: no stop placed (sell all: the position goes at the next open)")
+            continue
         if b.get("needs_stop"):
             n = int(b.get("stop_tries", 0))
             cid = f"{b['entry_date']}-{b['ticker']}-stop-{slug(name)}" + (f"-r{n}" if n else "")
@@ -416,7 +452,9 @@ def data_calendar(days: pd.DatetimeIndex, extra_to: date) -> list[dict]:
 
 # ======================= the evening run =======================
 def run(dry: bool = False, as_of: date | None = None, offline: bool = False, broker=None, bars=None,
-        now: datetime | None = None) -> dict:
+        now: datetime | None = None, force: str | None = None) -> dict:
+    if force and not dry:
+        raise ValueError("--force is only for the dry run")
     log = Log(dry)
     cfg = S.load()
     started = datetime.now(NY)
@@ -494,7 +532,12 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
             state = {"books": empty_books(sysd), "pending": []}
             log.info("first run: no logs/state.json and an empty account, starting empty")
         state["stopped_today"] = []
-        probs = settle(broker, sysd, state, str(today), log, place=not dry)
+        pause = L.read_pause(PAUSE_FILE)
+        if force in ("pause", "sell-all"):
+            pause = {"mode": L.SELL_ALL if force == "sell-all" else "pause", "line": f"[forced] {force}"}
+            log.info(f"[forced] PAUSE file taken as: {pause['line']}")
+        probs = settle(broker, sysd, state, str(today), log, place=not dry,
+                       restop=not (pause and pause["mode"] == L.SELL_ALL))
         for p in probs:
             log.alert(p)
         exp = expected_positions(state["books"])
@@ -539,11 +582,79 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
 
         # ---- weights and risk
         equity = float(acct["equity"])
-        drop = equity < (1 - EQUITY_DROP) * float(acct["last_equity"])
+        last_eq = float(acct["last_equity"])
+        if force == "bad-day":
+            last_eq = equity / 0.94
+            log.info(f"[forced] bad-day stop: previous close's equity taken as {last_eq:,.0f} (a 6% drop)")
+        drop = equity < (1 - EQUITY_DROP) * last_eq
         if drop:
-            log.alert(f"equity {equity:,.0f} is more than 3% below the previous close's {acct['last_equity']:,.0f}: no new sleeve entries tonight")
-        tg, tnotes = targets(sysd, funding, state["books"], dec, close, equity,
-                             {t: r["wild"] for t, r in reg.items()}, drop)
+            log.alert(f"equity {equity:,.0f} is more than 3% below the previous close's {last_eq:,.0f}: no new sleeve entries tonight")
+
+        # ---- risk limits (Prompt 8b): pause, bad-day stop, borrowing stop
+        lim_state = {}
+        bd = L.bad_day(equity, last_eq)
+        if bd is not None:
+            line = f"bad-day stop {today}: equity {equity:,.0f} is {bd:.1%} below the previous close's {last_eq:,.0f}"
+            if pause is None:
+                if dry:
+                    log.info(f"[dry run] would make PAUSE: {line}")
+                else:
+                    L.write_pause(line, PAUSE_FILE)
+                pause = {"mode": "pause", "line": line}
+            log.alert(line + "; paused until you remove PAUSE")
+            lim_state["bad-day stop"] = f"tripped tonight: {bd:.1%} drop"
+        else:
+            lim_state["bad-day stop"] = f"armed (trips past a {L.BAD_DAY:.0%} drop)"
+        if pause is not None:
+            log.alert(f"paused ({pause['mode']}): {pause['line']}")
+        pause_name = "bad-day stop" if pause and pause["line"].lower().startswith("bad-day stop") else "pause"
+        lim_state["pause"] = "off" if pause is None else f"{pause['mode']}: {pause['line']}"
+        blim = L.borrow_limit()
+        if force == "borrow-stop":
+            state["high_equity"] = equity / (1 - blim - 0.01)
+            state["borrow_stop"] = {"on": False, "armed": True}
+            log.info(f"[forced] borrowing stop: high equity taken as {state['high_equity']:,.0f}")
+        bstop, bmsg = L.update_borrow_stop(state, equity, blim)
+        if bmsg:
+            log.alert(bmsg)
+        elif bstop:
+            log.info(f"borrowing stop still on ({state['borrow_stop']['distance']:.1%} below the high)")
+        lim_state["borrowing stop"] = (f"{'on' if bstop else 'off'}: {state['borrow_stop']['distance']:.1%} below the high "
+                                       f"{state['high_equity']:,.0f}; on past {blim:.1%}, off within {blim / 2:.1%}")
+        held_val = sum(q * close[t] for t, q in expected_positions(state["books"]).items())
+        borrowed_now = max(held_val - equity, 0.0)
+        res["limits"] = lim_state
+        res["limit_levels"] = {"bad_day": L.BAD_DAY, "borrow_stop": blim, "borrow_back": blim / 2,
+                               "high_equity": state["high_equity"], "distance": state["borrow_stop"]["distance"]}
+
+        wild = {t: r["wild"] for t, r in reg.items()}
+        steps = [("none", {})]
+        if bstop:
+            steps.append(("borrowing stop", {"borrow_stop": True}))
+        if pause is not None:
+            steps.append((pause_name, {**steps[-1][1], "pause": True, "pause_name": pause_name, "borrowed_now": borrowed_now}))
+            if pause["mode"] == L.SELL_ALL:
+                steps.append(("sell all", {**steps[-1][1], "sell_all": True}))
+        plans, changed, blocked = [], {}, {}
+        for name, lm in steps:
+            d2 = json.loads(json.dumps(dec))
+            tg, tnotes, funded = targets(sysd, funding, state["books"], d2, close, equity, wild, drop, lm)
+            plans.append((name, plan_orders(session, state["books"], tg, funded), tg, tnotes, d2, funded))
+        for (n0, o0, *_), (n1, o1, *_) in zip(plans, plans[1:]):
+            q0 = {o["client_order_id"]: o["qty"] for o in o0}
+            q1 = {o["client_order_id"]: o["qty"] for o in o1}
+            for cid, q in q1.items():
+                if q0.get(cid) != q:
+                    changed.setdefault(cid, []).append(n1)
+            for o in o0:
+                if o["client_order_id"] not in q1:
+                    blocked.setdefault(o["client_order_id"], (o, n1))
+        _, orders, tg, tnotes, dec, funded = plans[-1]
+        for o in orders:
+            o["limit"] = ",".join(changed.get(o["client_order_id"], []))
+        blocked_rows = [{**{k: o[k] for k in ("session", "client_order_id", "symbol", "side", "qty", "books")},
+                         "type": "market", "tif": "opg", "limit": n, "status": f"not sent ({n})", "broker_id": "", "note": ""}
+                        for cid, (o, n) in blocked.items() if cid not in {x["client_order_id"] for x in orders}]
         for n in tnotes:
             log.info(n)
         res["targets"] = tg
@@ -553,13 +664,12 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
                 tw[t] = tw.get(t, 0) + q * close[t] / equity
         res["target_weights"] = {t: round(w, 4) for t, w in tw.items() if w}
         res["decisions"] = dec
-        orders = plan_orders(session, state["books"], tg)
         check_risk(orders, state["books"], tg)
 
-        # ---- orders: cancel exiting sleeves' stops first, then everything market-on-open
+        # ---- orders: cancel the stops of exiting sleeves (sell all: every stop) first, then everything market-on-open
         for name, act in dec["sleeves"].items():
             b = state["books"].get(name, {})
-            if act in ("exit", "close") and b.get("stop_order_id"):
+            if act in ("exit", "close", "sell all") and b.get("stop_order_id"):
                 if dry:
                     log.info(f"[dry run] would cancel stop {b['stop_order_id']} of {name}")
                 else:
@@ -568,8 +678,10 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
                     b.update(stop_order_id=None, stop_cid=None)
         rows = send_orders(broker, orders, dry, log)
         res["orders"] = rows
-        for r in rows:
-            log.info(f"order {r['status']:22s} {r['side']:4s} {r['qty']:>6} {r['symbol']:5s} MOO opg  id={r['client_order_id']}")
+        res["blocked"] = blocked_rows
+        for r in rows + blocked_rows:
+            log.info(f"order {r['status']:22s} {r['side']:4s} {r['qty']:>6} {r['symbol']:5s} MOO opg  id={r['client_order_id']}"
+                     + (f"  limit={r['limit']}" if r["limit"] else ""))
         if not rows:
             log.info("orders: none tonight")
 
@@ -584,7 +696,7 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
                                [o for o in orders if o["client_order_id"] in sent_ids]
             state.update(as_of=str(today), next_session=session, equity=equity, updated_at=stamp)
             state.pop("stopped_today", None)
-            _append_csv(LOGS / "orders.csv", [{"run_at": stamp, **r} for r in rows])
+            _append_csv(LOGS / "orders.csv", [{"run_at": stamp, **r} for r in rows + blocked_rows])
             sf.write_text(json.dumps(state, indent=2, default=str))
         return res
     except Stop as e:
@@ -605,7 +717,8 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
                                             "core": (res.get("decisions") or {}).get("core", ""), "ai_call": res["ai_call"],
                                             "orders_sent": sum(r["status"] == "sent" for r in res["orders"]),
                                             "orders_skipped": sum(r["status"].startswith("skipped") for r in res["orders"]),
-                                            "alerts": len(log.alerts)}])
+                                            "alerts": len(log.alerts),
+                                            "limits": "; ".join(f"{k}: {v}" for k, v in (res.get("limits") or {}).items())}])
             (LOGS / "last_run.json").write_text(json.dumps(res, indent=2, default=str))
             try:
                 from . import live_report
@@ -619,13 +732,17 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--as-of", type=date.fromisoformat)
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--force", choices=["pause", "sell-all", "bad-day", "borrow-stop"],
+                    help="dry run: act as if this limit were on")
     ap.add_argument("--json", type=Path, help="dry run: also write the run's result here (outside logs/)")
     a = ap.parse_args(argv)
     if a.as_of and not a.dry_run:
         ap.error("only the dry run takes --as-of")
     if a.offline and not a.dry_run:
         ap.error("only the dry run takes --offline")
-    res = run(dry=a.dry_run, as_of=a.as_of, offline=a.offline)
+    if a.force and not a.dry_run:
+        ap.error("only the dry run takes --force")
+    res = run(dry=a.dry_run, as_of=a.as_of, offline=a.offline, force=a.force)
     if a.json:
         a.json.write_text(json.dumps(res, indent=2, default=str))
     print("result:", res["result"])
