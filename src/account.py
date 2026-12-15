@@ -39,8 +39,6 @@ from .data import load_bars
 ROOT = S.ROOT
 SYSTEM = ROOT / "config" / "system.yaml"
 DRIFT = 0.05
-WILD_VOL_BARS = 20
-WILD_MEDIAN_BARS = 252
 MARGIN_LIMIT = 2.0        # a margin account can hold 2x equity overnight
 
 FAMILY = {  # yaml family -> (signal, {yaml key: signal setting})
@@ -58,10 +56,7 @@ def sleeve_params(sl: dict) -> dict:
     return {v: sl[k] for k, v in m.items() if k in sl}
 
 
-def wild_days(close: pd.Series) -> pd.Series:
-    vol = close.pct_change().rolling(WILD_VOL_BARS, min_periods=WILD_VOL_BARS).std()
-    med = vol.rolling(WILD_MEDIAN_BARS, min_periods=WILD_MEDIAN_BARS).median()
-    return (vol > med).fillna(False)
+wild_days = signals.wild_days   # lives in src/signals.py
 
 
 @dataclass
@@ -113,8 +108,7 @@ market_filter: None = use system["market_filter"] if it's there and enabled; Fal
 
     cp = {"engine": core["engine"], "safe": core["safe"], "line_bars": int(core.get("line_days", 200))}
     B.guard(signals.trend_switch, {t: bars[t] for t in (core["engine"], core["safe"])}, cp, name="trend_switch")
-    w = signals.trend_switch(bars, **cp)
-    core_pick = np.where(w[core["engine"]].to_numpy() > 0, core["engine"], core["safe"]).astype(object)
+    core_pick = signals.core_holding(bars, **cp).to_numpy(object)
     mf = system.get("market_filter") if market_filter is None else (market_filter or None)
     if mf and mf.get("enabled", True):
         from .market import filter_inputs as _fi
@@ -136,7 +130,7 @@ market_filter: None = use system["market_filter"] if it's there and enabled; Fal
         sg = fn(bars, **p)
         sigs.append({"name": s["name"], "t": s["ticker"], "en": sg["enter"].to_numpy(), "ex": sg["exit"].to_numpy(),
                      "st": sg["stopped"].to_numpy(), "fill": sg["fill"].to_numpy(),
-                     "wild": wild_days(bars[s["ticker"]]["close"]).to_numpy(),
+                     "wild": signals.wild_days(bars[s["ticker"]]["close"]).to_numpy(),
                      "act": (np.ones(len(idx), bool) if active is None else
                              active[s["name"]].reindex(idx).fillna(False).astype(bool).to_numpy())})
     O = {t: df["open"].to_numpy(float) for t, df in bars.items()}
@@ -260,3 +254,39 @@ def report(res: AccountResult, funding, size_rule, interest, costs, max_gross) -
 
 def rpd(rep: dict) -> float:
     return rep["return_per_drawdown"]
+
+
+# ---------------- recheck: rerun the saved account and compare with results/account.json ----------------
+def recheck() -> dict:
+    """Reruns every run saved in results/account.json with the system saved there and compares each
+    number. Writes nothing to results/account.json (the locked test is not logged again)."""
+    cfg = S.load()
+    o = json.loads((ROOT / "results" / "account.json").read_text())
+    system = o["system"]
+    tr0, tr1, te0, te1 = cfg.train_start, cfg.train_end, cfg.test_start, cfg.test_end
+    bars = _bars_for(system, te1)
+    core_sys = {**system, "sleeves": []}
+    runs = {("final", "on_top", "train"): (system, tr0, tr1, None), ("final", "on_top", "test"): (system, te0, te1, None),
+            ("final", "inside", "train"): (system, tr0, tr1, "inside"), ("final", "inside", "test"): (system, te0, te1, "inside"),
+            ("core_alone", "train"): (core_sys, tr0, tr1, None), ("core_alone", "test"): (core_sys, te0, te1, None),
+            ("whole_run",): (system, tr0, te1, None), ("whole_run_core",): (core_sys, tr0, te1, None)}
+    keys = ("end_equity", "return_per_year", "max_drawdown", "return_per_drawdown", "sleeve_trades", "core_switches")
+    rows, same = [], True
+    for path, (sysd, a, b, fund) in runs.items():
+        saved = o
+        for p in path:
+            saved = saved[p]
+        now = run(sysd, a, b, funding=fund, bars=bars, market_filter=False).report
+        for k in keys:
+            ok = abs(float(now[k]) - float(saved[k])) <= 1e-9 * max(1.0, abs(float(saved[k])))
+            same &= ok
+            rows.append({"run": "/".join(path), "number": k, "saved": saved[k], "rerun": now[k], "same": ok})
+    return {"same": bool(same), "rows": rows}
+
+
+if __name__ == "__main__":
+    r = recheck()
+    for x in r["rows"]:
+        if x["number"] in ("end_equity", "return_per_drawdown"):
+            print(f"{x['run']:24s} {x['number']:20s} saved {x['saved']:>14.6f}  rerun {x['rerun']:>14.6f}  {'same' if x['same'] else 'DIFFERENT'}")
+    print("all numbers the same:", r["same"], f"({len(r['rows'])} checked)")

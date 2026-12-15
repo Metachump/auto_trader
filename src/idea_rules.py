@@ -14,8 +14,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from .labels import line
-from .signals import _sleeve_machine
+from .signals import line, _sleeve_machine
 
 
 def _sma(c, n):

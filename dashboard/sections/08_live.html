@@ -1,0 +1,25 @@
+<section class="panel" id="live_regime">
+  <h2>Live: today&#x27;s regime, 2026-12-15</h2>
+  <p class="sub">Each ticker against its 200-day line at today's close, and calm or wild (20-day volatility vs its 1-year median). offline dry run as of 2026-12-15, not traded (no broker connected yet).</p>
+  <table class='assets'><thead><tr><th style="text-align:left">Ticker</th><th>Close</th><th>200-day line</th><th>Line</th><th>Volatility</th></tr></thead><tbody><tr><th style="text-align:left">QQQ</th><td>626.53</td><td>685.50</td><td><b style='color:#a16207'>below</b></td><td><span style='color:#a16207'>wild</span></td></tr><tr><th style="text-align:left">GLD</th><td>339.13</td><td>395.45</td><td><b style='color:#a16207'>below</b></td><td><span style='color:#a16207'>wild</span></td></tr><tr><th style="text-align:left">USO</th><td>127.39</td><td>133.75</td><td><b style='color:#a16207'>below</b></td><td><span style='color:#1e3a5f'>calm</span></td></tr><tr><th style="text-align:left">BIL</th><td>91.53</td><td>90.21</td><td><b style='color:#0f766e'>above</b></td><td><span style='color:#1e3a5f'>calm</span></td></tr></tbody></table>
+</section>
+<section class="panel" id="live_books">
+  <h2>Live: the core&#x27;s holding, the AI call and each sleeve</h2>
+  <p class="sub">Tomorrow's call for each book. AI call: which Fed call covers the next session, or no active call; ai_layer off means seen, nothing changes.</p>
+  <table class='assets'><thead><tr><th style="text-align:left">Book</th><th>Tomorrow</th><th>Holds now</th><th>AI call</th><th>Stop</th></tr></thead><tbody><tr><th style="text-align:left">core</th><td>GLD</td><td>nothing</td><td style="white-space:normal">no active call</td><td></td></tr><tr><th style="text-align:left">USO dip-buy</th><td>no change</td><td>flat</td><td style="white-space:normal"></td><td></td></tr><tr><th style="text-align:left">QQQ breakout</th><td>no change</td><td>flat</td><td style="white-space:normal"></td><td></td></tr></tbody></table>
+</section>
+<section class="panel" id="live_pos">
+  <h2>Live: target weights and positions at Alpaca</h2>
+  <p class="sub">Targets for the next open vs what the paper account holds now. Equity $100,000, cash $100,000, buying power $200,000, margin multiplier 2.0, funding on_top.</p>
+  <table class='assets'><thead><tr><th style="text-align:left">Ticker</th><th>Target</th><th>Shares</th><th>Value</th><th>Weight</th><th>Unrealized</th></tr></thead><tbody><tr><th style="text-align:left">GLD</th><td>99.7%</td><td>0</td><td>$0</td><td>0.0%</td><td></td></tr></tbody></table>
+</section>
+<section class="panel" id="live_orders">
+  <h2>Live: orders queued for the next open, 2026-12-16</h2>
+  <p class="sub">Whole shares, rounded down; leftover cash stays cash. The client order id is the session, ticker, side and book.</p>
+  <table class='assets'><thead><tr><th style="text-align:left">Client order id</th><th>Side</th><th>Shares</th><th>Ticker</th><th>Type</th><th>Book</th><th>Status</th></tr></thead><tbody><tr><th style="text-align:left">2026-12-16-GLD-buy-core</th><td>buy</td><td>294</td><td>GLD</td><td>market-on-open (opg)</td><td>core</td><td>dry run (not sent)</td></tr></tbody></table>
+</section>
+<section class="panel" id="live_runs">
+  <h2>Live: the last 30 runs</h2>
+  <p class="sub">Newest first, from logs/runs.csv. Dry runs aren't logged; until Prompt 9, alerts are lines in logs/alerts.log.</p>
+  <table class='assets'><thead><tr><th style="text-align:left">Run at</th><th>Trading day</th><th>Mode</th><th>Result</th><th>Core</th><th>AI call</th><th>Orders sent</th><th>Alerts</th></tr></thead><tbody><tr><td colspan='8' style='text-align:left'>none</td></tr></tbody></table>
+</section>

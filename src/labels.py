@@ -38,19 +38,8 @@ DEFAULT = LabelSettings()
 
 
 # ---------- building blocks ----------
-def line(close: pd.Series, bars: int = DEFAULT.line_bars) -> pd.Series:
-    return close.rolling(bars, min_periods=bars).mean()
-
-
-def rsi(close: pd.Series, bars: int = 2) -> pd.Series:
-    """Wilder's RSI."""
-    d = close.diff()
-    up = d.clip(lower=0).ewm(alpha=1 / bars, adjust=False, min_periods=bars).mean()
-    dn = (-d.clip(upper=0)).ewm(alpha=1 / bars, adjust=False, min_periods=bars).mean()
-    rs = up / dn
-    out = 100 - 100 / (1 + rs)
-    out[(dn == 0) & up.notna()] = 100.0
-    return out
+# line and rsi live in src/signals.py (one copy for the backtest and the bot)
+from .signals import line, rsi  # noqa: E402,F401
 
 
 def uptrend(close: pd.Series, s: LabelSettings = DEFAULT) -> pd.Series:

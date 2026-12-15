@@ -1,0 +1,17 @@
+final/on_top/train       end_equity           saved  155742.621177  rerun  155742.621177  same
+final/on_top/train       return_per_drawdown  saved       0.585118  rerun       0.585118  same
+final/on_top/test        end_equity           saved  152029.719117  rerun  152029.719117  same
+final/on_top/test        return_per_drawdown  saved       2.037368  rerun       2.037368  same
+final/inside/train       end_equity           saved  151842.618360  rerun  151842.618360  same
+final/inside/train       return_per_drawdown  saved       0.552803  rerun       0.552803  same
+final/inside/test        end_equity           saved  149424.789355  rerun  149424.789355  same
+final/inside/test        return_per_drawdown  saved       2.278034  rerun       2.278034  same
+core_alone/train         end_equity           saved  146044.825803  rerun  146044.825803  same
+core_alone/train         return_per_drawdown  saved       0.473606  rerun       0.473606  same
+core_alone/test          end_equity           saved  149065.097954  rerun  149065.097954  same
+core_alone/test          return_per_drawdown  saved       2.200224  rerun       2.200224  same
+whole_run                end_equity           saved  238714.332509  rerun  238714.332509  same
+whole_run                return_per_drawdown  saved       0.729166  rerun       0.729166  same
+whole_run_core           end_equity           saved  219070.729892  rerun  219070.729892  same
+whole_run_core           return_per_drawdown  saved       0.623357  rerun       0.623357  same
+all numbers the same: True (48 checked)

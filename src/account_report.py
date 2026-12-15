@@ -275,7 +275,12 @@ dash.lineChart('acct_borrow_chart',{json.dumps(d_b)});dash.areaChart('acct_held_
 </section>
 <script>addEventListener('load',()=>dash.lineChart('overview_chart_c',{json.dumps(d_o)}));</script>
 """
-    (SEC / "00_overview.html").write_text(sec0, encoding="utf-8")
+    f0 = SEC / "00_overview.html"
+    old = f0.read_text(encoding="utf-8") if f0.exists() else ""
+    if "<!-- live:start -->" in old:                      # keep the bot's live block (Prompt 8)
+        a, b = old.index("<!-- live:start -->"), old.index("<!-- live:end -->") + len("<!-- live:end -->")
+        sec0 = old[a:b] + "\n" + sec0
+    f0.write_text(sec0, encoding="utf-8")
     return {"spy_end": float(sp.iloc[-1]), "spy_dd": mdd(sp), "acc_end": float(we.iloc[-1]), "acc_dd": mdd(we)}
 
 

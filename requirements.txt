@@ -6,3 +6,7 @@ plotly>=5.20
 pyyaml>=6.0
 pytest>=8.0
 pyarrow
+alpaca-py>=0.45
+python-dotenv>=1.0
+keyring>=25.0
+tzdata

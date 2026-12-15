@@ -7,9 +7,43 @@ An "events" signal returns a bool Series: True at a close means buy at the next 
 """
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
-from .labels import line
+
+# ======================= BUILDING BLOCKS =======================
+# Every rule the backtest and the bot use is built from these, here and only here.
+WILD_VOL_BARS = 20
+WILD_MEDIAN_BARS = 252
+
+
+def line(close: pd.Series, bars: int = 200) -> pd.Series:
+    """The line: simple moving average of the last `bars` closes (NaN until there are enough)."""
+    return close.rolling(bars, min_periods=bars).mean()
+
+
+def rsi(close: pd.Series, bars: int = 2) -> pd.Series:
+    """Wilder's RSI."""
+    d = close.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / bars, adjust=False, min_periods=bars).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / bars, adjust=False, min_periods=bars).mean()
+    rs = up / dn
+    out = 100 - 100 / (1 + rs)
+    out[(dn == 0) & up.notna()] = 100.0
+    return out
+
+
+def wild_days(close: pd.Series) -> pd.Series:
+    """Wild at a close: the 20-day volatility of daily returns is above its own median over the
+    252 days up to that close. Calm otherwise."""
+    vol = close.pct_change().rolling(WILD_VOL_BARS, min_periods=WILD_VOL_BARS).std()
+    med = vol.rolling(WILD_MEDIAN_BARS, min_periods=WILD_MEDIAN_BARS).median()
+    return (vol > med).fillna(False)
+
+
+def regime(close: pd.Series, line_bars: int = 200) -> pd.DataFrame:
+    """Per close: above (close above its line) and wild (see wild_days)."""
+    return pd.DataFrame({"above": close > line(close, line_bars), "wild": wild_days(close)}, index=close.index)
 
 
 def trend_switch(bars: dict[str, pd.DataFrame], engine: str, safe: str, line_bars: int = 200) -> pd.DataFrame:
@@ -20,6 +54,12 @@ def trend_switch(bars: dict[str, pd.DataFrame], engine: str, safe: str, line_bar
     w.loc[above, engine] = 1.0
     w.loc[~above, safe] = 1.0
     return w
+
+
+def core_holding(bars: dict[str, pd.DataFrame], engine: str, safe: str, line_bars: int = 200) -> pd.Series:
+    """The ticker the core holds at the next open, decided at each close (the trend switch)."""
+    w = trend_switch(bars, engine, safe, line_bars)
+    return pd.Series(np.where(w[engine].to_numpy() > 0, engine, safe), index=w.index, dtype=object)
 
 
 def _switch(engine_on: pd.Series, engine: str, safe: str) -> pd.DataFrame:
@@ -55,9 +95,8 @@ def cross_switch(bars: dict[str, pd.DataFrame], engine: str, safe: str, fast: in
 #   pos      what to hold going into the next open (1 or 0)
 from dataclasses import dataclass, asdict  # noqa: E402
 
-import numpy as np  # noqa: E402
 
-from .labels import rsi as _rsi  # noqa: E402
+_rsi = rsi
 
 
 @dataclass(frozen=True)
@@ -108,16 +147,31 @@ def _sleeve_machine(df: pd.DataFrame, entry: np.ndarray, exit_rule: np.ndarray, 
     return res
 
 
+def dip_buy_rules(bars: dict[str, pd.DataFrame], ticker: str, **params) -> dict:
+    """DIP-BUY rules at each close: entry, exit_rule, plus the stop and the most closes in a trade."""
+    s = DipBuySettings(**params)
+    c = bars[ticker]["close"]
+    entry = ((_rsi(c, s.rsi_bars) < s.rsi_below) & (c > line(c, s.line_bars))).to_numpy()
+    exit_rule = (c > c.rolling(s.exit_sma, min_periods=s.exit_sma).mean()).to_numpy()
+    return {"entry": entry, "exit_rule": exit_rule, "stop_pct": s.stop_pct, "max_closes": s.max_closes}
+
+
 def dip_buy(bars: dict[str, pd.DataFrame], ticker: str, **params) -> pd.DataFrame:
     """DIP-BUY (for SNAPS BACK tickers): buy at the next open after a close with RSI(2) below 10
     while above its line. Sell at the next open after a close above the 5-day SMA or after the
     10th close in the trade, whichever is first. Broker stop 8% below the entry price."""
-    s = DipBuySettings(**params)
-    df = bars[ticker]
-    c = df["close"]
-    entry = ((_rsi(c, s.rsi_bars) < s.rsi_below) & (c > line(c, s.line_bars))).to_numpy()
-    exit_rule = (c > c.rolling(s.exit_sma, min_periods=s.exit_sma).mean()).to_numpy()
-    return _sleeve_machine(df, entry, exit_rule, s.stop_pct, s.max_closes)
+    r = dip_buy_rules(bars, ticker, **params)
+    return _sleeve_machine(bars[ticker], r["entry"], r["exit_rule"], r["stop_pct"], r["max_closes"])
+
+
+def breakout_rules(bars: dict[str, pd.DataFrame], ticker: str, **params) -> dict:
+    """BREAKOUT rules at each close: entry, exit_rule, plus the stop (no closes limit)."""
+    s = BreakoutSettings(**params)
+    c = bars[ticker]["close"]
+    ln = line(c, s.line_bars)
+    entry = ((c >= c.rolling(s.high_bars, min_periods=s.high_bars).max()) & (c > ln)).to_numpy()
+    exit_rule = ((c <= c.rolling(s.low_bars, min_periods=s.low_bars).min()) | (c < ln)).to_numpy()
+    return {"entry": entry, "exit_rule": exit_rule, "stop_pct": s.stop_pct, "max_closes": None}
 
 
 def breakout(bars: dict[str, pd.DataFrame], ticker: str, **params) -> pd.DataFrame:
@@ -125,17 +179,60 @@ def breakout(bars: dict[str, pd.DataFrame], ticker: str, **params) -> pd.DataFra
     close of the last 50 days (counting that day) while above its line. Sell at the next open
     after a close that's the lowest close of the last 20 days (counting that day) or a close
     below its line. Broker stop 10% below the entry price."""
-    s = BreakoutSettings(**params)
-    df = bars[ticker]
-    c = df["close"]
-    ln = line(c, s.line_bars)
-    entry = ((c >= c.rolling(s.high_bars, min_periods=s.high_bars).max()) & (c > ln)).to_numpy()
-    exit_rule = ((c <= c.rolling(s.low_bars, min_periods=s.low_bars).min()) | (c < ln)).to_numpy()
-    return _sleeve_machine(df, entry, exit_rule, s.stop_pct, None)
+    r = breakout_rules(bars, ticker, **params)
+    return _sleeve_machine(bars[ticker], r["entry"], r["exit_rule"], r["stop_pct"], r["max_closes"])
 
 
-dip_buy.guard_deps = [_sleeve_machine]
-breakout.guard_deps = [_sleeve_machine]
+RULES = {dip_buy: dip_buy_rules, breakout: breakout_rules}
+
+
+def sleeve_tonight(rules: dict, d: int, in_trade: bool, closes_in_trade: int = 0) -> str:
+    """What a sleeve does at the next open, decided at close d. The same steps as _sleeve_machine
+    after its open: in a trade, exit after a close that meets the exit rule or the closes limit
+    (closes_in_trade counts the entry day); flat, enter after an entry close. A sleeve in a trade
+    ignores new entry signals. Returns "enter", "exit" or "no change"."""
+    if in_trade:
+        mc = rules["max_closes"]
+        if rules["exit_rule"][d] or (mc is not None and closes_in_trade >= mc):
+            return "exit"
+        return "no change"
+    return "enter" if rules["entry"][d] else "no change"
+
+
+def stop_price(fill: float, stop_pct: float) -> float:
+    """The broker stop for a sleeve entry: stop_pct below the fill price, rounded down to the cent."""
+    return float(np.floor(round(fill * (1 - stop_pct) * 100, 6)) / 100)
+
+
+# ---------------- AI call coverage (Prompt 7 calls, used live by the bot) ----------------
+def ai_call_starts(calls: list[dict], opens: list) -> list[tuple[int, dict]]:
+    """calls: dicts with saved_at (tz-aware, New York), action and days. opens: the session open
+    times in order (tz-aware). A call starts at the first open after it was saved."""
+    out = []
+    for c in calls:
+        i = next((k for k, o in enumerate(opens) if o > c["saved_at"]), None)
+        if i is not None:
+            out.append((i, c))
+    return out
+
+
+def ai_call_covering(calls: list[dict], opens: list, session: int) -> dict | None:
+    """The call that covers session number `session` (an index into opens), or None. A call covers
+    `days` sessions from its first open; a newer call (later saved_at) replaces an older one, so
+    only the newest call that has started counts, and it covers only its own days. A hold call
+    covers its sessions with "no change"."""
+    started = [(i, c) for i, c in ai_call_starts(calls, opens) if i <= session]
+    if not started:
+        return None
+    i, c = max(started, key=lambda x: x[1]["saved_at"])
+    days = int(c.get("days") or 0)
+    if c["action"] == "hold":
+        return c if session < i + max(days, 1) else None
+    return c if session < i + days else None
+
+
+dip_buy.guard_deps = [dip_buy_rules, _sleeve_machine]
+breakout.guard_deps = [breakout_rules, _sleeve_machine]
 
 
 # ---------------- bench: Claude's ideas that passed every gate (Prompt 4b) ----------------

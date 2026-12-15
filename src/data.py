@@ -69,3 +69,18 @@ def load_bars(tickers, first_day: date, last_day: date, refresh: bool = False) -
     for t, df in out.items():
         assert df.index.max() <= pd.Timestamp(last_day), f"{t}: a bar after the allowed last day was read"
     return {t: out[t] for t in tickers}
+
+
+def load_live_bars(tickers, first_day: date, last_day: date) -> dict[str, pd.DataFrame]:
+    """Fresh adjusted daily bars for the bot, straight from Yahoo, never cached, never past last_day."""
+    import yfinance as yf
+
+    tickers = list(dict.fromkeys(tickers))
+    raw = yf.download(tickers, start=str(first_day), end=str(last_day + timedelta(days=1)),
+                      auto_adjust=True, progress=False, threads=True, group_by="column")
+    out = {}
+    for t in tickers:
+        df = pd.DataFrame({c.lower(): raw[c][t] for c in ("Open", "High", "Low", "Close")}).dropna()
+        df.index = pd.to_datetime(df.index).tz_localize(None)
+        out[t] = df[df.index <= pd.Timestamp(last_day)].astype(float)
+    return out
