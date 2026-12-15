@@ -1,0 +1,142 @@
+"""The sleeve gates. One place, so Prompt 4 (this), 4b, 4c, /backtest and the quarterly
+re-pick all judge candidates the same way. Windows and minimums are settings.
+
+Gates, in order (a candidate stops at the first one it fails):
+  1 fits         its ticker has the family's label (on the training window, src/labels.py)
+  2 profitable   makes money after costs on training
+  3 trades       enough trades on training (dip-buy 15, breakout 6)
+  4 pf           profit factor of at least 1.3 on training
+  5 neighbors    every one-setting-at-a-time neighbor is profitable on training
+  6 locked test  run once, only for candidates that passed 1-5: profitable after costs and a
+                 max drawdown no deeper than 2x its training max drawdown
+Each candidate is tested on its own money: fully in the trade when it has one, flat and
+earning nothing when it doesn't, one trade at a time.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from datetime import date, datetime
+
+import pandas as pd
+
+from . import backtest as B
+from . import labels as L
+from . import settings as S
+from . import signals
+
+GATES = ["fits", "profitable", "trades", "pf", "neighbors", "locked test"]
+
+
+@dataclass(frozen=True)
+class Family:
+    name: str
+    fn: object
+    label: str                       # labels.py label it needs
+    neighbors: tuple                 # one-setting-at-a-time changes
+    min_trades: int
+
+
+FAMILIES = {
+    "dip_buy": Family("dip_buy", signals.dip_buy, "snaps_back",
+                      ({"rsi_below": 5}, {"rsi_below": 15}, {"exit_sma": 3}, {"exit_sma": 10}), 15),
+    "breakout": Family("breakout", signals.breakout, "keeps_going",
+                       ({"high_bars": 20}, {"high_bars": 100}, {"low_bars": 10}, {"low_bars": 50}), 6),
+}
+
+
+@dataclass(frozen=True)
+class GateSettings:
+    train_start: date
+    train_end: date
+    test_start: date
+    test_end: date
+    min_trades: dict = field(default_factory=lambda: {k: f.min_trades for k, f in FAMILIES.items()})
+    min_profit_factor: float = 1.3
+    test_max_dd_multiple: float = 2.0
+    label_settings: L.LabelSettings = L.DEFAULT
+
+    @classmethod
+    def from_settings(cls, cfg: S.Settings | None = None, **kw):
+        cfg = cfg or S.load()
+        return cls(cfg.train_start, cfg.train_end, cfg.test_start, cfg.test_end, **kw)
+
+
+def label_ticker(close: pd.Series, gs: GateSettings) -> dict:
+    s = gs.label_settings
+    kg = L.keeps_going(close, gs.train_start, gs.train_end, s)
+    sb = L.snaps_back(close, gs.train_start, gs.train_end, s)
+    return {"keeps_going": kg["label"], "snaps_back": sb["label"],
+            "keeps_edge": kg["edge"], "keeps_events": kg["events"], "snaps_edge": sb["edge"], "snaps_events": sb["events"]}
+
+
+def run_one(bars, ticker, family: str, params: dict | None, start, end, cost=None) -> dict:
+    f = FAMILIES[family]
+    res = B.run({ticker: bars[ticker]}, f.fn, kind="sleeve", ticker=ticker, params={"ticker": ticker, **(params or {})},
+                start=start, end=end, cost_rate=cost, name=family, cash_ticker="")
+    rep = {k: v for k, v in res.report.items() if k != "guard"}
+    rep["exposure"] = res.exposure
+    rep["stops"] = int((res.trades["how"] == "stop").sum()) if len(res.trades) else 0
+    return {"report": rep, "equity": res.equity, "trades": res.trades}
+
+
+def train_gates(bars_train, ticker: str, family: str, labels: dict, gs: GateSettings) -> dict:
+    """Gates 1-5 on the training window. Every candidate gets its training numbers."""
+    f = FAMILIES[family]
+    r = run_one(bars_train, ticker, family, None, gs.train_start, gs.train_end)
+    rep = r["report"]
+    out = {"ticker": ticker, "family": family, "label_needed": f.label, "train": rep, "gates": {}, "failed_at": None}
+    checks = [
+        ("fits", bool(labels.get(f.label))),
+        ("profitable", rep["total_return"] > 0),
+        ("trades", rep["trades"] >= gs.min_trades[family]),
+        ("pf", rep["profit_factor"] >= gs.min_profit_factor),
+    ]
+    for g, ok in checks:
+        out["gates"][g] = bool(ok)
+        if not ok:
+            out["failed_at"] = g
+            return out
+    nb = {}
+    for p in f.neighbors:
+        k = ", ".join(f"{a}={b}" for a, b in p.items())
+        nb[k] = run_one(bars_train, ticker, family, p, gs.train_start, gs.train_end)["report"]["total_return"]
+    out["neighbors"] = nb
+    out["gates"]["neighbors"] = all(v > 0 for v in nb.values())
+    if not out["gates"]["neighbors"]:
+        out["failed_at"] = "neighbors"
+    out["_train_equity"] = r["equity"]
+    return out
+
+
+def locked_gate(bars_full, cand: dict, gs: GateSettings, log_file=None) -> dict:
+    """Gate 6. Runs once per candidate (same ticker, family and code); a repeat is refused."""
+    log_file = log_file or (S.ROOT / "results" / "locked_test_log.json")
+    f = FAMILIES[cand["family"]]
+    rule = f"{cand['family']} ticker={cand['ticker']} code={B._code_hash(f.fn)} test={gs.test_start}..{gs.test_end}"
+    log = json.loads(log_file.read_text()) if log_file.exists() else []
+    if any(e["rule"] == rule for e in log):
+        raise RuntimeError(f"locked test already run for: {rule}")
+    r = run_one(bars_full, cand["ticker"], cand["family"], None, gs.test_start, gs.test_end)
+    rep = r["report"]
+    limit = gs.test_max_dd_multiple * cand["train"]["max_drawdown"]
+    ok = rep["total_return"] > 0 and rep["max_drawdown"] >= limit
+    log.append({"rule": rule, "ran_at": datetime.now().isoformat(timespec="seconds"),
+                "total_return": rep["total_return"], "max_drawdown": rep["max_drawdown"], "pass": bool(ok)})
+    log_file.write_text(json.dumps(log, indent=2))
+    cand["test"] = rep
+    cand["test_dd_limit"] = limit
+    cand["gates"]["locked test"] = bool(ok)
+    if not ok:
+        cand["failed_at"] = "locked test"
+    cand["_test_equity"] = r["equity"]
+    return cand
+
+
+def funnel(cands: list[dict]) -> list[dict]:
+    """How many are left after each gate."""
+    out, left = [{"gate": "candidates", "left": len(cands)}], cands
+    for g in GATES:
+        left = [c for c in left if c["gates"].get(g)]
+        out.append({"gate": g, "left": len(left)})
+    return out

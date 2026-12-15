@@ -41,3 +41,98 @@ def cross_switch(bars: dict[str, pd.DataFrame], engine: str, safe: str, fast: in
     """Hold the engine while its 50-bar average is above its 200-bar average, otherwise the safe asset."""
     c = bars[engine]["close"]
     return _switch(line(c, fast) > line(c, slow), engine, safe)
+
+
+# ======================= SLEEVES =======================
+# Sleeve signals are a small state machine run on one ticker's bars. Each day's row is
+# worked out from bars up to that day only (the entry price is that day's open, the stop
+# is checked against that day's low), so they go through the same look-ahead guard.
+# Columns returned, one row per bar:
+#   enter    buy at this bar's open (decided at the previous close)
+#   exit     sell at this bar's open (decided at the previous close)
+#   stopped  the broker stop was hit during this bar; fill = the fill price
+#   holding  in a trade at this bar's close
+#   pos      what to hold going into the next open (1 or 0)
+from dataclasses import dataclass, asdict  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+from .labels import rsi as _rsi  # noqa: E402
+
+
+@dataclass(frozen=True)
+class DipBuySettings:
+    rsi_bars: int = 2
+    rsi_below: float = 10.0
+    line_bars: int = 200
+    exit_sma: int = 5          # sell after a close above the 5-day simple moving average
+    max_closes: int = 10       # ...or after the 10th close in the trade
+    stop_pct: float = 0.08     # broker stop 8% below the entry price, from the entry day
+
+
+@dataclass(frozen=True)
+class BreakoutSettings:
+    high_bars: int = 50        # buy after the highest close of the last 50 days, counting that day
+    low_bars: int = 20         # sell after the lowest close of the last 20 days, counting that day
+    line_bars: int = 200       # ...or a close below the line
+    stop_pct: float = 0.10
+
+
+def _sleeve_machine(df: pd.DataFrame, entry: np.ndarray, exit_rule: np.ndarray, stop_pct: float,
+                    max_closes: int | None = None) -> pd.DataFrame:
+    o, lo = df["open"].to_numpy(float), df["low"].to_numpy(float)
+    n = len(df)
+    out = {k: np.zeros(n, bool) for k in ("enter", "exit", "stopped", "holding")}
+    fill, pos = np.full(n, np.nan), np.zeros(n)
+    in_trade = pend_in = pend_out = False
+    stop = np.nan
+    closes = 0
+    for d in range(n):
+        if pend_out:                                   # sell at this open
+            out["exit"][d], in_trade, pend_out = True, False, False
+        if pend_in:                                    # buy at this open
+            out["enter"][d], in_trade, pend_in = True, True, False
+            stop, closes = o[d] * (1 - stop_pct), 0
+        if in_trade and lo[d] <= stop:                 # broker stop, counts from the entry day
+            out["stopped"][d], fill[d], in_trade = True, min(o[d], stop), False
+        if in_trade:
+            closes += 1
+            if exit_rule[d] or (max_closes is not None and closes >= max_closes):
+                pend_out = True
+        elif entry[d]:
+            pend_in = True
+        out["holding"][d] = in_trade
+        pos[d] = 1.0 if (in_trade and not pend_out) or pend_in else 0.0
+    res = pd.DataFrame(out, index=df.index)
+    res["fill"], res["pos"] = fill, pos
+    return res
+
+
+def dip_buy(bars: dict[str, pd.DataFrame], ticker: str, **params) -> pd.DataFrame:
+    """DIP-BUY (for SNAPS BACK tickers): buy at the next open after a close with RSI(2) below 10
+    while above its line. Sell at the next open after a close above the 5-day SMA or after the
+    10th close in the trade, whichever is first. Broker stop 8% below the entry price."""
+    s = DipBuySettings(**params)
+    df = bars[ticker]
+    c = df["close"]
+    entry = ((_rsi(c, s.rsi_bars) < s.rsi_below) & (c > line(c, s.line_bars))).to_numpy()
+    exit_rule = (c > c.rolling(s.exit_sma, min_periods=s.exit_sma).mean()).to_numpy()
+    return _sleeve_machine(df, entry, exit_rule, s.stop_pct, s.max_closes)
+
+
+def breakout(bars: dict[str, pd.DataFrame], ticker: str, **params) -> pd.DataFrame:
+    """BREAKOUT (for KEEPS GOING tickers): buy at the next open after a close that's the highest
+    close of the last 50 days (counting that day) while above its line. Sell at the next open
+    after a close that's the lowest close of the last 20 days (counting that day) or a close
+    below its line. Broker stop 10% below the entry price."""
+    s = BreakoutSettings(**params)
+    df = bars[ticker]
+    c = df["close"]
+    ln = line(c, s.line_bars)
+    entry = ((c >= c.rolling(s.high_bars, min_periods=s.high_bars).max()) & (c > ln)).to_numpy()
+    exit_rule = ((c <= c.rolling(s.low_bars, min_periods=s.low_bars).min()) | (c < ln)).to_numpy()
+    return _sleeve_machine(df, entry, exit_rule, s.stop_pct, None)
+
+
+dip_buy.guard_deps = [_sleeve_machine]
+breakout.guard_deps = [_sleeve_machine]

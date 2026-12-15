@@ -10,5 +10,82 @@
     "ran_at": "2026-12-15T14:28:00",
     "total_return": 0.49032474993989017,
     "pass": true
+  },
+  {
+    "rule": "dip_buy ticker=QQQ code=971cc24d7b271f4c test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": 0.049991807303786606,
+    "max_drawdown": -0.07420564081987846,
+    "pass": true
+  },
+  {
+    "rule": "breakout ticker=QQQ code=491fc19cd9e935b4 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": 0.14386713516509597,
+    "max_drawdown": -0.11051297574833552,
+    "pass": true
+  },
+  {
+    "rule": "dip_buy ticker=XLK code=971cc24d7b271f4c test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": 0.11538614625901866,
+    "max_drawdown": -0.1016845363501584,
+    "pass": true
+  },
+  {
+    "rule": "breakout ticker=XLK code=491fc19cd9e935b4 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": 0.2018374282380846,
+    "max_drawdown": -0.15648360328066246,
+    "pass": true
+  },
+  {
+    "rule": "breakout ticker=XLF code=491fc19cd9e935b4 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": 0.05079167891138847,
+    "max_drawdown": -0.04796560737699751,
+    "pass": true
+  },
+  {
+    "rule": "dip_buy ticker=XLY code=971cc24d7b271f4c test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": 0.1852415346776255,
+    "max_drawdown": -0.05558302464857556,
+    "pass": true
+  },
+  {
+    "rule": "breakout ticker=XLY code=491fc19cd9e935b4 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": -0.09265299282886352,
+    "max_drawdown": -0.17173215099050843,
+    "pass": false
+  },
+  {
+    "rule": "dip_buy ticker=XLC code=971cc24d7b271f4c test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": -0.020046257965926184,
+    "max_drawdown": -0.05237782723225337,
+    "pass": false
+  },
+  {
+    "rule": "breakout ticker=XLC code=491fc19cd9e935b4 test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": -0.03398742543296451,
+    "max_drawdown": -0.17554412087650384,
+    "pass": false
+  },
+  {
+    "rule": "dip_buy ticker=GLD code=971cc24d7b271f4c test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": 0.07697006558785136,
+    "max_drawdown": -0.14117619563528727,
+    "pass": false
+  },
+  {
+    "rule": "dip_buy ticker=USO code=971cc24d7b271f4c test=2025-01-02..2026-10-23",
+    "ran_at": "2026-12-15T18:13:35",
+    "total_return": 0.04500025073413938,
+    "max_drawdown": -0.16182221248358675,
+    "pass": true
   }
 ]

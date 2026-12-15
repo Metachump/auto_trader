@@ -1,0 +1,1825 @@
+{
+  "settings": {
+    "train": [
+      "2022-01-03",
+      "2024-12-31"
+    ],
+    "test": [
+      "2025-01-02",
+      "2026-10-23"
+    ],
+    "min_trades": {
+      "dip_buy": 15,
+      "breakout": 6
+    },
+    "min_profit_factor": 1.3,
+    "test_max_dd_multiple": 2.0,
+    "cost_rate": 0.0005,
+    "dip_buy": {
+      "rsi_bars": 2,
+      "rsi_below": 10.0,
+      "line_bars": 200,
+      "exit_sma": 5,
+      "max_closes": 10,
+      "stop_pct": 0.08
+    },
+    "breakout": {
+      "high_bars": 50,
+      "low_bars": 20,
+      "line_bars": 200,
+      "stop_pct": 0.1
+    }
+  },
+  "guard": {
+    "dip_buy": "got through (30 days matched)",
+    "breakout": "got through (30 days matched)"
+  },
+  "labels": {
+    "SPY": {
+      "keeps_going": false,
+      "snaps_back": true,
+      "keeps_edge": -0.016483945342036455,
+      "keeps_events": 20,
+      "snaps_edge": 0.006942372134378134,
+      "snaps_events": 25
+    },
+    "QQQ": {
+      "keeps_going": true,
+      "snaps_back": true,
+      "keeps_edge": 0.0022826197862815395,
+      "keeps_events": 16,
+      "snaps_edge": 0.006618109886943915,
+      "snaps_events": 23
+    },
+    "IWM": {
+      "keeps_going": false,
+      "snaps_back": true,
+      "keeps_edge": -0.005094396241072119,
+      "keeps_events": 10,
+      "snaps_edge": 0.0010550233367359033,
+      "snaps_events": 17
+    },
+    "DIA": {
+      "keeps_going": false,
+      "snaps_back": true,
+      "keeps_edge": -0.0047448963380505894,
+      "keeps_events": 16,
+      "snaps_edge": 0.0031912262583753907,
+      "snaps_events": 31
+    },
+    "XLK": {
+      "keeps_going": true,
+      "snaps_back": true,
+      "keeps_edge": 0.0014503121250765607,
+      "keeps_events": 14,
+      "snaps_edge": 0.003702636219167615,
+      "snaps_events": 21
+    },
+    "XLF": {
+      "keeps_going": true,
+      "snaps_back": false,
+      "keeps_edge": 0.0033833191594586903,
+      "keeps_events": 15,
+      "snaps_edge": -0.008401650593461374,
+      "snaps_events": 23
+    },
+    "XLE": {
+      "keeps_going": false,
+      "snaps_back": true,
+      "keeps_edge": -0.006467822423032794,
+      "keeps_events": 15,
+      "snaps_edge": 0.0028817679417155,
+      "snaps_events": 30
+    },
+    "XLV": {
+      "keeps_going": true,
+      "snaps_back": true,
+      "keeps_edge": 0.001105158246352684,
+      "keeps_events": 14,
+      "snaps_edge": 5.4912384799433696e-05,
+      "snaps_events": 25
+    },
+    "XLI": {
+      "keeps_going": false,
+      "snaps_back": true,
+      "keeps_edge": -0.0077044880047888835,
+      "keeps_events": 17,
+      "snaps_edge": 0.0007911653401092532,
+      "snaps_events": 26
+    },
+    "XLY": {
+      "keeps_going": true,
+      "snaps_back": true,
+      "keeps_edge": 0.032937288812178285,
+      "keeps_events": 10,
+      "snaps_edge": 0.004565801607468193,
+      "snaps_events": 21
+    },
+    "XLP": {
+      "keeps_going": false,
+      "snaps_back": false,
+      "keeps_edge": -0.00643011203901811,
+      "keeps_events": 15,
+      "snaps_edge": -0.00040068032709282217,
+      "snaps_events": 25
+    },
+    "XLU": {
+      "keeps_going": false,
+      "snaps_back": false,
+      "keeps_edge": -0.013026802166102334,
+      "keeps_events": 14,
+      "snaps_edge": -0.01137760435707763,
+      "snaps_events": 21
+    },
+    "XLB": {
+      "keeps_going": false,
+      "snaps_back": false,
+      "keeps_edge": -0.0005705863954255795,
+      "keeps_events": 12,
+      "snaps_edge": -0.0016063308633683844,
+      "snaps_events": 28
+    },
+    "XLC": {
+      "keeps_going": true,
+      "snaps_back": true,
+      "keeps_edge": 0.009742770616157389,
+      "keeps_events": 16,
+      "snaps_edge": 0.012845245046883126,
+      "snaps_events": 20
+    },
+    "XLRE": {
+      "keeps_going": false,
+      "snaps_back": false,
+      "keeps_edge": -0.0023874890227156675,
+      "keeps_events": 10,
+      "snaps_edge": -0.0039672712066846395,
+      "snaps_events": 17
+    },
+    "TLT": {
+      "keeps_going": false,
+      "snaps_back": false,
+      "keeps_edge": 0.007072806251681746,
+      "keeps_events": 5,
+      "snaps_edge": -0.0016398806398584234,
+      "snaps_events": 9
+    },
+    "IEF": {
+      "keeps_going": true,
+      "snaps_back": true,
+      "keeps_edge": 0.00030914986282120326,
+      "keeps_events": 8,
+      "snaps_edge": 0.0003737114485653523,
+      "snaps_events": 15
+    },
+    "SHY": {
+      "keeps_going": true,
+      "snaps_back": true,
+      "keeps_edge": 0.0026438826067743063,
+      "keeps_events": 13,
+      "snaps_edge": 0.0011039343027805897,
+      "snaps_events": 14
+    },
+    "GLD": {
+      "keeps_going": false,
+      "snaps_back": true,
+      "keeps_edge": -0.0034197482161596703,
+      "keeps_events": 16,
+      "snaps_edge": 0.00015153246796782878,
+      "snaps_events": 26
+    },
+    "SLV": {
+      "keeps_going": false,
+      "snaps_back": false,
+      "keeps_edge": -0.00950426698883531,
+      "keeps_events": 12,
+      "snaps_edge": -0.010185006473530774,
+      "snaps_events": 23
+    },
+    "USO": {
+      "keeps_going": true,
+      "snaps_back": true,
+      "keeps_edge": 0.0018242129158975978,
+      "keeps_events": 12,
+      "snaps_edge": 0.005470870499262644,
+      "snaps_events": 17
+    },
+    "DBC": {
+      "keeps_going": true,
+      "snaps_back": true,
+      "keeps_edge": 0.012334672549673171,
+      "keeps_events": 10,
+      "snaps_edge": 0.008538542482976549,
+      "snaps_events": 16
+    }
+  },
+  "funnel": [
+    {
+      "gate": "candidates",
+      "left": 44
+    },
+    {
+      "gate": "fits",
+      "left": 25
+    },
+    {
+      "gate": "profitable",
+      "left": 20
+    },
+    {
+      "gate": "trades",
+      "left": 18
+    },
+    {
+      "gate": "pf",
+      "left": 14
+    },
+    {
+      "gate": "neighbors",
+      "left": 11
+    },
+    {
+      "gate": "locked test",
+      "left": 7
+    }
+  ],
+  "passed": [
+    "QQQ dip_buy",
+    "QQQ breakout",
+    "XLK dip_buy",
+    "XLK breakout",
+    "XLF breakout",
+    "XLY dip_buy",
+    "USO dip_buy"
+  ],
+  "candidates": [
+    {
+      "ticker": "SPY",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 100731.69200507876,
+        "total_return": 0.007316920050787656,
+        "return_per_year": 0.0024324931644796877,
+        "volatility": 0.05236810137695401,
+        "sharpe": 0.07269079959487953,
+        "max_drawdown": -0.11142388769587852,
+        "trades": 26,
+        "avg_trade": 0.00048726742104429854,
+        "median_trade": 0.006643980018685892,
+        "win_rate": 0.6153846153846154,
+        "profit_factor": 1.046377934168107,
+        "exposure": 0.10756972111553785,
+        "stops": 1
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": false
+      },
+      "failed_at": "pf"
+    },
+    {
+      "ticker": "SPY",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 121525.21687089783,
+        "total_return": 0.21525216870897834,
+        "return_per_year": 0.06712599014594,
+        "volatility": 0.0759752415527758,
+        "sharpe": 0.8943544466617982,
+        "max_drawdown": -0.09979934883531172,
+        "trades": 8,
+        "avg_trade": 0.026055107364064224,
+        "median_trade": 0.01651643388746567,
+        "win_rate": 0.625,
+        "profit_factor": 3.849528360652802,
+        "exposure": 0.42363877822045154,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "QQQ",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 113321.30501067278,
+        "total_return": 0.13321305010672768,
+        "return_per_year": 0.0425568022341658,
+        "volatility": 0.06431890883717768,
+        "sharpe": 0.6809814718318227,
+        "max_drawdown": -0.09204223952975354,
+        "trades": 23,
+        "avg_trade": 0.005709024146774667,
+        "median_trade": 0.010864654657346446,
+        "win_rate": 0.8260869565217391,
+        "profit_factor": 2.0745916561225353,
+        "exposure": 0.10358565737051793,
+        "stops": 1
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": true
+      },
+      "failed_at": null,
+      "neighbors": {
+        "rsi_below=5": 0.10711871601706302,
+        "rsi_below=15": 0.16198994012367107,
+        "exit_sma=3": 0.057113315850965574,
+        "exit_sma=10": 0.19420719404763154
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 104999.18073037866,
+        "total_return": 0.049991807303786606,
+        "return_per_year": 0.027322353334104044,
+        "volatility": 0.08878232980685029,
+        "sharpe": 0.34849548141631714,
+        "max_drawdown": -0.07420564081987846,
+        "trades": 20,
+        "avg_trade": 0.0026184659194020605,
+        "median_trade": 0.0030183412299733875,
+        "win_rate": 0.65,
+        "profit_factor": 1.4999412418561073,
+        "exposure": 0.15418502202643172,
+        "stops": 0
+      },
+      "test_dd_limit": -0.1840844790595071
+    },
+    {
+      "ticker": "QQQ",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 133206.71957393596,
+        "total_return": 0.3320671957393595,
+        "return_per_year": 0.10026992709028737,
+        "volatility": 0.10869369892314247,
+        "sharpe": 0.9347818616168413,
+        "max_drawdown": -0.10152884618404512,
+        "trades": 7,
+        "avg_trade": 0.044901643988516475,
+        "median_trade": 0.02492285608837347,
+        "win_rate": 0.5714285714285714,
+        "profit_factor": 5.43655701844013,
+        "exposure": 0.43824701195219123,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": true
+      },
+      "failed_at": null,
+      "neighbors": {
+        "high_bars=20": 0.30466130314964546,
+        "high_bars=100": 0.285660096535703,
+        "low_bars=10": 0.13532139086515005,
+        "low_bars=50": 0.13514502151219454
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 114386.7135165096,
+        "total_return": 0.14386713516509597,
+        "return_per_year": 0.07710168214656377,
+        "volatility": 0.10807267375876643,
+        "sharpe": 0.7430379173591289,
+        "max_drawdown": -0.11051297574833552,
+        "trades": 5,
+        "avg_trade": 0.03153056173777373,
+        "median_trade": -0.029810853274855106,
+        "win_rate": 0.4,
+        "profit_factor": 1.9961921120569124,
+        "exposure": 0.44493392070484583,
+        "stops": 0
+      },
+      "test_dd_limit": -0.20305769236809024
+    },
+    {
+      "ticker": "IWM",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 100499.13660537949,
+        "total_return": 0.004991366053795021,
+        "return_per_year": 0.0016606489439285887,
+        "volatility": 0.05633316801628493,
+        "sharpe": 0.057769727881904695,
+        "max_drawdown": -0.06263280857532638,
+        "trades": 16,
+        "avg_trade": 0.0006134053962175601,
+        "median_trade": 0.001383534936003707,
+        "win_rate": 0.625,
+        "profit_factor": 1.036609234581377,
+        "exposure": 0.08897742363877822,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": false
+      },
+      "failed_at": "pf"
+    },
+    {
+      "ticker": "IWM",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 99833.22351879513,
+        "total_return": -0.0016677648120486666,
+        "return_per_year": -0.000556104097299448,
+        "volatility": 0.11019116276809061,
+        "sharpe": 0.04989132037171192,
+        "max_drawdown": -0.1698597877564766,
+        "trades": 8,
+        "avg_trade": 0.0004899982218843713,
+        "median_trade": -0.009908625858189492,
+        "win_rate": 0.375,
+        "profit_factor": 0.9865719278939777,
+        "exposure": 0.2682602921646746,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "DIA",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 109509.52394774559,
+        "total_return": 0.09509523947745602,
+        "return_per_year": 0.03073644134792386,
+        "volatility": 0.052234577874586914,
+        "sharpe": 0.6063795998931131,
+        "max_drawdown": -0.07024463807859171,
+        "trades": 29,
+        "avg_trade": 0.0032606399377239415,
+        "median_trade": 0.0057202995501450336,
+        "win_rate": 0.6551724137931034,
+        "profit_factor": 1.6591788215572565,
+        "exposure": 0.14475431606905712,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": false
+      },
+      "failed_at": "neighbors",
+      "neighbors": {
+        "rsi_below=5": -0.02281097207188465,
+        "rsi_below=15": 0.05259981571963679,
+        "exit_sma=3": -0.009085209879804323,
+        "exit_sma=10": 0.1140724156014945
+      }
+    },
+    {
+      "ticker": "DIA",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 100840.13107557686,
+        "total_return": 0.008401310755768554,
+        "return_per_year": 0.0027919929780451103,
+        "volatility": 0.0715171000591828,
+        "sharpe": 0.07473840594855129,
+        "max_drawdown": -0.12484828864170594,
+        "trades": 9,
+        "avg_trade": 0.0019135489207762024,
+        "median_trade": -0.01634313560808776,
+        "win_rate": 0.4444444444444444,
+        "profit_factor": 1.0563681854509996,
+        "exposure": 0.3691899070385126,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLK",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 111304.6104459341,
+        "total_return": 0.11304610445934093,
+        "return_per_year": 0.036336628168962104,
+        "volatility": 0.07015740799481895,
+        "sharpe": 0.5444236535982172,
+        "max_drawdown": -0.09481384648844893,
+        "trades": 20,
+        "avg_trade": 0.005694094993074698,
+        "median_trade": 0.009007093175180277,
+        "win_rate": 0.65,
+        "profit_factor": 1.887960371351403,
+        "exposure": 0.09163346613545817,
+        "stops": 1
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": true
+      },
+      "failed_at": null,
+      "neighbors": {
+        "rsi_below=5": 0.05862546213360642,
+        "rsi_below=15": 0.2686681062129692,
+        "exit_sma=3": 0.04236258034321838,
+        "exit_sma=10": 0.10279561703032591
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 111538.61462590186,
+        "total_return": 0.11538614625901866,
+        "return_per_year": 0.06219892225381907,
+        "volatility": 0.11112389540533031,
+        "sharpe": 0.5994195004415985,
+        "max_drawdown": -0.1016845363501584,
+        "trades": 18,
+        "avg_trade": 0.006406201876522118,
+        "median_trade": 0.011387822297270315,
+        "win_rate": 0.7777777777777778,
+        "profit_factor": 1.9920444525976482,
+        "exposure": 0.1343612334801762,
+        "stops": 1
+      },
+      "test_dd_limit": -0.18962769297689785
+    },
+    {
+      "ticker": "XLK",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 124437.56281227112,
+        "total_return": 0.24437562812271119,
+        "return_per_year": 0.07558138994931984,
+        "volatility": 0.11617345441564483,
+        "sharpe": 0.6861463031556334,
+        "max_drawdown": -0.11380411792541689,
+        "trades": 9,
+        "avg_trade": 0.025650726113451643,
+        "median_trade": 0.011497651807751252,
+        "win_rate": 0.5555555555555556,
+        "profit_factor": 4.99767987568009,
+        "exposure": 0.4050464807436919,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": true
+      },
+      "failed_at": null,
+      "neighbors": {
+        "high_bars=20": 0.0646302114734052,
+        "high_bars=100": 0.19669603671431402,
+        "low_bars=10": 0.19393333095506726,
+        "low_bars=50": 0.2516697284167775
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 120183.74282380845,
+        "total_return": 0.2018374282380846,
+        "return_per_year": 0.10693087409482893,
+        "volatility": 0.17405806347882707,
+        "sharpe": 0.6724196455036938,
+        "max_drawdown": -0.15648360328066246,
+        "trades": 5,
+        "avg_trade": 0.0455543594316843,
+        "median_trade": -0.03339423190664181,
+        "win_rate": 0.4,
+        "profit_factor": 2.0079423392492837,
+        "exposure": 0.5374449339207048,
+        "stops": 0
+      },
+      "test_dd_limit": -0.22760823585083378
+    },
+    {
+      "ticker": "XLF",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 90820.5613289693,
+        "total_return": -0.09179438671030704,
+        "return_per_year": -0.03157816401441549,
+        "volatility": 0.05767513096628815,
+        "sharpe": -0.5281906961129642,
+        "max_drawdown": -0.14766454721339284,
+        "trades": 22,
+        "avg_trade": -0.0040606527487744805,
+        "median_trade": 0.0008259958763491939,
+        "win_rate": 0.5454545454545454,
+        "profit_factor": 0.5899208697945613,
+        "exposure": 0.11288180610889774,
+        "stops": 1
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLF",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 106911.70925030494,
+        "total_return": 0.06911709250304932,
+        "return_per_year": 0.022522525604202093,
+        "volatility": 0.09259619279686025,
+        "sharpe": 0.28694664273803344,
+        "max_drawdown": -0.15592487857387805,
+        "trades": 9,
+        "avg_trade": 0.01022770393569826,
+        "median_trade": -0.017299082078727067,
+        "win_rate": 0.3333333333333333,
+        "profit_factor": 1.3341501914234253,
+        "exposure": 0.4050464807436919,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": true
+      },
+      "failed_at": null,
+      "neighbors": {
+        "high_bars=20": 0.14300105280700226,
+        "high_bars=100": 0.05596716165433824,
+        "low_bars=10": 0.0885939380177827,
+        "low_bars=50": 0.19293619773822757
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 105079.16789113884,
+        "total_return": 0.05079167891138847,
+        "return_per_year": 0.02775472366095788,
+        "volatility": 0.08022144169975266,
+        "sharpe": 0.3820689795000801,
+        "max_drawdown": -0.04796560737699751,
+        "trades": 6,
+        "avg_trade": 0.008689880966923906,
+        "median_trade": 0.0006479315416823386,
+        "win_rate": 0.5,
+        "profit_factor": 3.0236668356613037,
+        "exposure": 0.40308370044052866,
+        "stops": 0
+      },
+      "test_dd_limit": -0.3118497571477561
+    },
+    {
+      "ticker": "XLE",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 90045.12588192406,
+        "total_return": -0.0995487411807594,
+        "return_per_year": -0.03434157827683615,
+        "volatility": 0.11542469339615012,
+        "sharpe": -0.24513904730138283,
+        "max_drawdown": -0.23329532416150656,
+        "trades": 30,
+        "avg_trade": -0.0026047352492896566,
+        "median_trade": 0.006353631813754796,
+        "win_rate": 0.5666666666666667,
+        "profit_factor": 0.8079049193993688,
+        "exposure": 0.1341301460823373,
+        "stops": 5
+      },
+      "gates": {
+        "fits": true,
+        "profitable": false
+      },
+      "failed_at": "profitable"
+    },
+    {
+      "ticker": "XLE",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 122543.83482519607,
+        "total_return": 0.22543834825196063,
+        "return_per_year": 0.07009855047378588,
+        "volatility": 0.1648955891442259,
+        "sharpe": 0.4944262457266982,
+        "max_drawdown": -0.22858236136771304,
+        "trades": 9,
+        "avg_trade": 0.026997089411145543,
+        "median_trade": -0.010936045335062546,
+        "win_rate": 0.4444444444444444,
+        "profit_factor": 1.8737734501039691,
+        "exposure": 0.3904382470119522,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLV",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 101783.07380007034,
+        "total_return": 0.01783073800070345,
+        "return_per_year": 0.005907247294265838,
+        "volatility": 0.042903653976682825,
+        "sharpe": 0.15883515646912555,
+        "max_drawdown": -0.051480525201585525,
+        "trades": 24,
+        "avg_trade": 0.0007753430778065359,
+        "median_trade": 0.0014978166871413682,
+        "win_rate": 0.625,
+        "profit_factor": 1.2403003595007536,
+        "exposure": 0.11288180610889774,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": false
+      },
+      "failed_at": "pf"
+    },
+    {
+      "ticker": "XLV",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 104480.16041949019,
+        "total_return": 0.04480160419490198,
+        "return_per_year": 0.014712856668907648,
+        "volatility": 0.07396171976721486,
+        "sharpe": 0.23476168830216973,
+        "max_drawdown": -0.10411254329923125,
+        "trades": 9,
+        "avg_trade": 0.005653897265781662,
+        "median_trade": -0.012109076146079317,
+        "win_rate": 0.4444444444444444,
+        "profit_factor": 1.4566578989296757,
+        "exposure": 0.3612217795484728,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": false
+      },
+      "failed_at": "neighbors",
+      "neighbors": {
+        "high_bars=20": 0.1028455880177479,
+        "high_bars=100": -0.010272821993153824,
+        "low_bars=10": 0.008748018269797653,
+        "low_bars=50": -0.0026130490398966755
+      }
+    },
+    {
+      "ticker": "XLI",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 102118.37778278273,
+        "total_return": 0.02118377782782721,
+        "return_per_year": 0.007010371499253543,
+        "volatility": 0.05979615617928227,
+        "sharpe": 0.14682469673576456,
+        "max_drawdown": -0.06224930500711867,
+        "trades": 23,
+        "avg_trade": 0.0010562770291162081,
+        "median_trade": 0.004781947311500982,
+        "win_rate": 0.6086956521739131,
+        "profit_factor": 1.1403482461713832,
+        "exposure": 0.13147410358565736,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": false
+      },
+      "failed_at": "pf"
+    },
+    {
+      "ticker": "XLI",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 99134.8990277185,
+        "total_return": -0.008651009722815073,
+        "return_per_year": -0.0028913669344403647,
+        "volatility": 0.09083359866183649,
+        "sharpe": 0.013438240498894246,
+        "max_drawdown": -0.14339177379620105,
+        "trades": 11,
+        "avg_trade": 0.0002742454997057856,
+        "median_trade": -0.01929929336909201,
+        "win_rate": 0.45454545454545453,
+        "profit_factor": 0.9616473403411695,
+        "exposure": 0.41832669322709165,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLY",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 107168.48411746864,
+        "total_return": 0.07168484117468643,
+        "return_per_year": 0.023340297895230178,
+        "volatility": 0.05595640636733526,
+        "sharpe": 0.44086779905935986,
+        "max_drawdown": -0.09904517557762638,
+        "trades": 20,
+        "avg_trade": 0.003803422403249903,
+        "median_trade": 0.007338664984495169,
+        "win_rate": 0.7,
+        "profit_factor": 1.5153972808967642,
+        "exposure": 0.0796812749003984,
+        "stops": 1
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": true
+      },
+      "failed_at": null,
+      "neighbors": {
+        "rsi_below=5": 0.004006174013105213,
+        "rsi_below=15": 0.037339676788028076,
+        "exit_sma=3": 0.03631615158030432,
+        "exit_sma=10": 0.06378202660053556
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 118524.15346776255,
+        "total_return": 0.1852415346776255,
+        "return_per_year": 0.0984583516136861,
+        "volatility": 0.07417274986820506,
+        "sharpe": 1.305956359220529,
+        "max_drawdown": -0.05558302464857556,
+        "trades": 17,
+        "avg_trade": 0.010181451995067226,
+        "median_trade": 0.016270674926047796,
+        "win_rate": 0.8235294117647058,
+        "profit_factor": 4.299144217871172,
+        "exposure": 0.11013215859030837,
+        "stops": 0
+      },
+      "test_dd_limit": -0.19809035115525275
+    },
+    {
+      "ticker": "XLY",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 124090.48057146982,
+        "total_return": 0.24090480571469808,
+        "return_per_year": 0.0745806802485276,
+        "volatility": 0.10125336386272198,
+        "sharpe": 0.7621567461335286,
+        "max_drawdown": -0.08130600383582498,
+        "trades": 7,
+        "avg_trade": 0.03277595566444929,
+        "median_trade": 0.008743414762555666,
+        "win_rate": 0.7142857142857143,
+        "profit_factor": 7.98243417054028,
+        "exposure": 0.300132802124834,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": false
+      },
+      "failed_at": "locked test",
+      "neighbors": {
+        "high_bars=20": 0.10448585012954736,
+        "high_bars=100": 0.14733951909688892,
+        "low_bars=10": 0.3320960127573298,
+        "low_bars=50": 0.1578531199961244
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 90734.70071711365,
+        "total_return": -0.09265299282886352,
+        "return_per_year": -0.05230895869506025,
+        "volatility": 0.09887487244234838,
+        "sharpe": -0.4951337992290247,
+        "max_drawdown": -0.17173215099050843,
+        "trades": 6,
+        "avg_trade": -0.015580801643678317,
+        "median_trade": -0.029084879613933978,
+        "win_rate": 0.3333333333333333,
+        "profit_factor": 0.3735487980415572,
+        "exposure": 0.3634361233480176,
+        "stops": 0
+      },
+      "test_dd_limit": -0.16261200767164996
+    },
+    {
+      "ticker": "XLP",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 94221.8319953032,
+        "total_return": -0.05778168004696793,
+        "return_per_year": -0.019639480196787407,
+        "volatility": 0.047835101222814785,
+        "sharpe": -0.39135422836546896,
+        "max_drawdown": -0.06807922356161811,
+        "trades": 25,
+        "avg_trade": -0.0023172075801735255,
+        "median_trade": -0.0009994512226130128,
+        "win_rate": 0.48,
+        "profit_factor": 0.5651582989144481,
+        "exposure": 0.1248339973439575,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLP",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 101765.05331441887,
+        "total_return": 0.01765053314418874,
+        "return_per_year": 0.005847892723123804,
+        "volatility": 0.06706076890086299,
+        "sharpe": 0.1205936954656933,
+        "max_drawdown": -0.08068574109635307,
+        "trades": 10,
+        "avg_trade": 0.002179878434029689,
+        "median_trade": -0.0018164697638218732,
+        "win_rate": 0.4,
+        "profit_factor": 1.1534896331676823,
+        "exposure": 0.37184594953519257,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLU",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 79955.06710993087,
+        "total_return": -0.20044932890069134,
+        "return_per_year": -0.07184027868086629,
+        "volatility": 0.06612692868991506,
+        "sharpe": -1.095409413179257,
+        "max_drawdown": -0.22025992666197702,
+        "trades": 18,
+        "avg_trade": -0.011881793439803858,
+        "median_trade": -0.0021010608871241624,
+        "win_rate": 0.4444444444444444,
+        "profit_factor": 0.2554192971389698,
+        "exposure": 0.11155378486055777,
+        "stops": 2
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLU",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 92558.81552319753,
+        "total_return": -0.07441184476802476,
+        "return_per_year": -0.02544022289792569,
+        "volatility": 0.08505350724382302,
+        "sharpe": -0.2608252353588628,
+        "max_drawdown": -0.19153023853889584,
+        "trades": 9,
+        "avg_trade": -0.007628069184322463,
+        "median_trade": -0.021299526188274805,
+        "win_rate": 0.3333333333333333,
+        "profit_factor": 0.6417275909380599,
+        "exposure": 0.2788844621513944,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLB",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 85364.06556421868,
+        "total_return": -0.14635934435781328,
+        "return_per_year": -0.05136985271131089,
+        "volatility": 0.06357914988413693,
+        "sharpe": -0.7985195113085487,
+        "max_drawdown": -0.16239678190574125,
+        "trades": 27,
+        "avg_trade": -0.005492773405824769,
+        "median_trade": -0.0006171304488803226,
+        "win_rate": 0.48148148148148145,
+        "profit_factor": 0.49570354007283157,
+        "exposure": 0.1407702523240372,
+        "stops": 2
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLB",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 98445.69417298412,
+        "total_return": -0.015543058270158783,
+        "return_per_year": -0.005206911725018415,
+        "volatility": 0.08436932561484244,
+        "sharpe": -0.01970599064913682,
+        "max_drawdown": -0.1239520832923835,
+        "trades": 8,
+        "avg_trade": -0.0012406724902367262,
+        "median_trade": -0.003457637369068369,
+        "win_rate": 0.5,
+        "profit_factor": 0.8938715331209118,
+        "exposure": 0.3041168658698539,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLC",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 121624.32068113946,
+        "total_return": 0.21624320681139464,
+        "return_per_year": 0.06741592557208231,
+        "volatility": 0.06405071784399106,
+        "sharpe": 1.0516378456887658,
+        "max_drawdown": -0.04150273410221739,
+        "trades": 21,
+        "avg_trade": 0.009456409690152864,
+        "median_trade": 0.006367107046291851,
+        "win_rate": 0.7142857142857143,
+        "profit_factor": 7.227481429788186,
+        "exposure": 0.09163346613545817,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": false
+      },
+      "failed_at": "locked test",
+      "neighbors": {
+        "rsi_below=5": 0.12062632829996356,
+        "rsi_below=15": 0.2135144309946373,
+        "exit_sma=3": 0.139501544400076,
+        "exit_sma=10": 0.2434451100061914
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 97995.37420340738,
+        "total_return": -0.020046257965926184,
+        "return_per_year": -0.011127160740256992,
+        "volatility": 0.0596448998549742,
+        "sharpe": -0.1581649675395919,
+        "max_drawdown": -0.05237782723225337,
+        "trades": 18,
+        "avg_trade": -0.001010120869034608,
+        "median_trade": 0.003484158578509031,
+        "win_rate": 0.6111111111111112,
+        "profit_factor": 0.8227096847807673,
+        "exposure": 0.13876651982378854,
+        "stops": 0
+      },
+      "test_dd_limit": -0.08300546820443477
+    },
+    {
+      "ticker": "XLC",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 124517.39288642867,
+        "total_return": 0.24517392886428668,
+        "return_per_year": 0.07581129320844093,
+        "volatility": 0.11414082320541685,
+        "sharpe": 0.697946245019841,
+        "max_drawdown": -0.147703193773826,
+        "trades": 8,
+        "avg_trade": 0.030199452130000463,
+        "median_trade": 0.003269152369216907,
+        "win_rate": 0.5,
+        "profit_factor": 3.1320697573603873,
+        "exposure": 0.4435590969455511,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": false
+      },
+      "failed_at": "locked test",
+      "neighbors": {
+        "high_bars=20": 0.3090707932938719,
+        "high_bars=100": 0.16285757864930428,
+        "low_bars=10": 0.32727562644149155,
+        "low_bars=50": 0.4216160075627131
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 96601.25745670355,
+        "total_return": -0.03398742543296451,
+        "return_per_year": -0.018925683221273082,
+        "volatility": 0.08070894260234326,
+        "sharpe": -0.19700851832440125,
+        "max_drawdown": -0.17554412087650384,
+        "trades": 7,
+        "avg_trade": -0.0030971809709424286,
+        "median_trade": -0.02216143015423836,
+        "win_rate": 0.14285714285714285,
+        "profit_factor": 0.807929980175181,
+        "exposure": 0.44713656387665196,
+        "stops": 0
+      },
+      "test_dd_limit": -0.295406387547652
+    },
+    {
+      "ticker": "XLRE",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 94505.19150736264,
+        "total_return": -0.0549480849263736,
+        "return_per_year": -0.018657920238170922,
+        "volatility": 0.05132796740843814,
+        "sharpe": -0.34173068737877493,
+        "max_drawdown": -0.07990134138205573,
+        "trades": 13,
+        "avg_trade": -0.004018381525451171,
+        "median_trade": 0.0062379691841954535,
+        "win_rate": 0.6923076923076923,
+        "profit_factor": 0.6098948658773286,
+        "exposure": 0.07436918990703852,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "XLRE",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 105458.43328984996,
+        "total_return": 0.05458433289849962,
+        "return_per_year": 0.017869302204742255,
+        "volatility": 0.07455774143581742,
+        "sharpe": 0.2750263332422134,
+        "max_drawdown": -0.09520371498512636,
+        "trades": 8,
+        "avg_trade": 0.007919913034687568,
+        "median_trade": -0.006455361956634676,
+        "win_rate": 0.25,
+        "profit_factor": 1.4484664850189788,
+        "exposure": 0.22576361221779548,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "TLT",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 97339.1876481876,
+        "total_return": -0.026608123518124027,
+        "return_per_year": -0.008947192031517504,
+        "volatility": 0.028231967471342847,
+        "sharpe": -0.3046368050511563,
+        "max_drawdown": -0.04333484641000185,
+        "trades": 8,
+        "avg_trade": -0.003228014639540495,
+        "median_trade": 0.0038080671165584487,
+        "win_rate": 0.75,
+        "profit_factor": 0.5374802858559258,
+        "exposure": 0.05444887118193891,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "TLT",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 89861.42681028521,
+        "total_return": -0.10138573189714795,
+        "return_per_year": -0.03499854830157956,
+        "volatility": 0.04856056587329392,
+        "sharpe": -0.7102978546424502,
+        "max_drawdown": -0.11667915885691171,
+        "trades": 4,
+        "avg_trade": -0.026158885996512875,
+        "median_trade": -0.03490990374280222,
+        "win_rate": 0.25,
+        "profit_factor": 0.07072380367391683,
+        "exposure": 0.11155378486055777,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "IEF",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 100155.03555618391,
+        "total_return": 0.001550355561839023,
+        "return_per_year": 0.0005164005007571859,
+        "volatility": 0.016120677243429832,
+        "sharpe": 0.04011759856109528,
+        "max_drawdown": -0.025801596721811704,
+        "trades": 14,
+        "avg_trade": 0.0001262458463884539,
+        "median_trade": 0.0006911480853522233,
+        "win_rate": 0.5714285714285714,
+        "profit_factor": 1.0558492382691005,
+        "exposure": 0.07436918990703852,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": false
+      },
+      "failed_at": "trades"
+    },
+    {
+      "ticker": "IEF",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 96184.54599298921,
+        "total_return": -0.03815454007010788,
+        "return_per_year": -0.012880530772637067,
+        "volatility": 0.03484182001770399,
+        "sharpe": -0.3551695775022711,
+        "max_drawdown": -0.08672035825256796,
+        "trades": 8,
+        "avg_trade": -0.004672249466433159,
+        "median_trade": -0.008563016921384371,
+        "win_rate": 0.25,
+        "profit_factor": 0.5142604736369472,
+        "exposure": 0.21248339973439576,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": false
+      },
+      "failed_at": "profitable"
+    },
+    {
+      "ticker": "SHY",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 99430.00602051259,
+        "total_return": -0.005699939794874043,
+        "return_per_year": -0.0019031675281135918,
+        "volatility": 0.004034636042582991,
+        "sharpe": -0.4707669882017511,
+        "max_drawdown": -0.007729395930686778,
+        "trades": 13,
+        "avg_trade": -0.00043859871376380685,
+        "median_trade": -0.00014154618048773813,
+        "win_rate": 0.3076923076923077,
+        "profit_factor": 0.3947738738251952,
+        "exposure": 0.049136786188579015,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": false
+      },
+      "failed_at": "profitable"
+    },
+    {
+      "ticker": "SHY",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 104571.59959605034,
+        "total_return": 0.04571599596050335,
+        "return_per_year": 0.015008722384126205,
+        "volatility": 0.014311345033758884,
+        "sharpe": 1.0494921603561078,
+        "max_drawdown": -0.017137470077398298,
+        "trades": 5,
+        "avg_trade": 0.009070625536083194,
+        "median_trade": 0.0046258018848224,
+        "win_rate": 0.6,
+        "profit_factor": 6.4148448308862935,
+        "exposure": 0.36786188579017265,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": false
+      },
+      "failed_at": "trades"
+    },
+    {
+      "ticker": "GLD",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 104065.25659025415,
+        "total_return": 0.040652565902541626,
+        "return_per_year": 0.013368197304861607,
+        "volatility": 0.04223198735619227,
+        "sharpe": 0.3359502547640378,
+        "max_drawdown": -0.059958596179184864,
+        "trades": 22,
+        "avg_trade": 0.0019014158633940486,
+        "median_trade": 0.004829079760659532,
+        "win_rate": 0.6363636363636364,
+        "profit_factor": 1.4012152225297094,
+        "exposure": 0.1248339973439575,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": false
+      },
+      "failed_at": "locked test",
+      "neighbors": {
+        "rsi_below=5": 0.046861862419247835,
+        "rsi_below=15": 0.051706105489269794,
+        "exit_sma=3": 0.08988051808678343,
+        "exit_sma=10": 0.05080660792579317
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 107697.00655878514,
+        "total_return": 0.07697006558785136,
+        "return_per_year": 0.041825111035219464,
+        "volatility": 0.09603649113010754,
+        "sharpe": 0.47577736042289337,
+        "max_drawdown": -0.14117619563528727,
+        "trades": 13,
+        "avg_trade": 0.006381815973759425,
+        "median_trade": 0.017666283845989547,
+        "win_rate": 0.7692307692307693,
+        "profit_factor": 1.468432546365244,
+        "exposure": 0.09030837004405286,
+        "stops": 1
+      },
+      "test_dd_limit": -0.11991719235836973
+    },
+    {
+      "ticker": "GLD",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 114950.7978255736,
+        "total_return": 0.14950797825573603,
+        "return_per_year": 0.04752901789567754,
+        "volatility": 0.10102401714155274,
+        "sharpe": 0.5108377101760512,
+        "max_drawdown": -0.11023886757236123,
+        "trades": 10,
+        "avg_trade": 0.014629054223960283,
+        "median_trade": 0.0013601082794894273,
+        "win_rate": 0.6,
+        "profit_factor": 3.487332448778664,
+        "exposure": 0.4302788844621514,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "SLV",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 89997.75563530902,
+        "total_return": -0.10002244364690982,
+        "return_per_year": -0.03451090473338159,
+        "volatility": 0.09152960080265289,
+        "sharpe": -0.3383630527188471,
+        "max_drawdown": -0.14407798582614773,
+        "trades": 21,
+        "avg_trade": -0.004615874210252977,
+        "median_trade": -0.002435566361351549,
+        "win_rate": 0.47619047619047616,
+        "profit_factor": 0.6013419445353306,
+        "exposure": 0.1341301460823373,
+        "stops": 1
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "SLV",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 88643.24230931088,
+        "total_return": -0.11356757690689123,
+        "return_per_year": -0.039378007835170536,
+        "volatility": 0.16394135655133124,
+        "sharpe": -0.1633948296625483,
+        "max_drawdown": -0.1451762322707003,
+        "trades": 9,
+        "avg_trade": -0.012572791855734781,
+        "median_trade": -0.026783431303729014,
+        "win_rate": 0.2222222222222222,
+        "profit_factor": 0.4063251907606,
+        "exposure": 0.27224435590969454,
+        "stops": 0
+      },
+      "gates": {
+        "fits": false
+      },
+      "failed_at": "fits"
+    },
+    {
+      "ticker": "USO",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 119068.23216579296,
+        "total_return": 0.19068232165792964,
+        "return_per_year": 0.059886935157294374,
+        "volatility": 0.0942572395237637,
+        "sharpe": 0.6653209282390595,
+        "max_drawdown": -0.13079318318983446,
+        "trades": 17,
+        "avg_trade": 0.01084141706539869,
+        "median_trade": 0.00656976044728847,
+        "win_rate": 0.7647058823529411,
+        "profit_factor": 2.554210800008506,
+        "exposure": 0.0650730411686587,
+        "stops": 1
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": true,
+        "locked test": true
+      },
+      "failed_at": null,
+      "neighbors": {
+        "rsi_below=5": 0.06711826657430131,
+        "rsi_below=15": 0.48753744911107,
+        "exit_sma=3": 0.054242513906251455,
+        "exit_sma=10": 0.19219321594469574
+      },
+      "test": {
+        "start": "2024-12-31",
+        "end": "2026-10-23",
+        "start_equity": 100000.0,
+        "end_equity": 104500.02507341394,
+        "total_return": 0.04500025073413938,
+        "return_per_year": 0.02462083272894411,
+        "volatility": 0.11107675878635005,
+        "sharpe": 0.27459737331203743,
+        "max_drawdown": -0.16182221248358675,
+        "trades": 10,
+        "avg_trade": 0.00560704260783627,
+        "median_trade": 0.02251079962671247,
+        "win_rate": 0.6,
+        "profit_factor": 1.2487151348485568,
+        "exposure": 0.1145374449339207,
+        "stops": 1
+      },
+      "test_dd_limit": -0.2615863663796689
+    },
+    {
+      "ticker": "USO",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 99789.18146392626,
+        "total_return": -0.0021081853607374246,
+        "return_per_year": -0.0007030625097771415,
+        "volatility": 0.19861108634087923,
+        "sharpe": 0.09649700399500932,
+        "max_drawdown": -0.3178500828920521,
+        "trades": 10,
+        "avg_trade": 0.005354607439893481,
+        "median_trade": -0.04232856417295101,
+        "win_rate": 0.3,
+        "profit_factor": 0.9946779938797878,
+        "exposure": 0.29880478087649404,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": false
+      },
+      "failed_at": "profitable"
+    },
+    {
+      "ticker": "DBC",
+      "family": "dip_buy",
+      "label_needed": "snaps_back",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 98573.54520784554,
+        "total_return": -0.014264547921544635,
+        "return_per_year": -0.004776551605383261,
+        "volatility": 0.07383172037697935,
+        "sharpe": -0.02751665648155739,
+        "max_drawdown": -0.14079548213694537,
+        "trades": 16,
+        "avg_trade": -0.00036721772407917247,
+        "median_trade": 0.005919590441062098,
+        "win_rate": 0.6875,
+        "profit_factor": 0.928930627183668,
+        "exposure": 0.08233731739707835,
+        "stops": 1
+      },
+      "gates": {
+        "fits": true,
+        "profitable": false
+      },
+      "failed_at": "profitable"
+    },
+    {
+      "ticker": "DBC",
+      "family": "breakout",
+      "label_needed": "keeps_going",
+      "train": {
+        "start": "2021-12-31",
+        "end": "2024-12-31",
+        "start_equity": 100000.0,
+        "end_equity": 112959.95952625365,
+        "total_return": 0.1295995952625364,
+        "return_per_year": 0.04144774822435293,
+        "volatility": 0.1160991822082409,
+        "sharpe": 0.40865709339199013,
+        "max_drawdown": -0.16626774784337595,
+        "trades": 8,
+        "avg_trade": 0.01917480451960773,
+        "median_trade": -0.009980709669316483,
+        "win_rate": 0.125,
+        "profit_factor": 1.9573621743352687,
+        "exposure": 0.2536520584329349,
+        "stops": 0
+      },
+      "gates": {
+        "fits": true,
+        "profitable": true,
+        "trades": true,
+        "pf": true,
+        "neighbors": false
+      },
+      "failed_at": "neighbors",
+      "neighbors": {
+        "high_bars=20": -0.26696567002919813,
+        "high_bars=100": 0.11299083983603664,
+        "low_bars=10": 0.05385480761314554,
+        "low_bars=50": 0.1742289807657309
+      }
+    }
+  ]
+}

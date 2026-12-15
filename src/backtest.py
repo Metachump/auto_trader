@@ -45,7 +45,9 @@ class Result:
 
 # ---------------- look-ahead guard ----------------
 def _code_hash(fn) -> str:
-    return hashlib.sha256(inspect.getsource(fn).encode()).hexdigest()[:16]
+    """Hash of the signal's code plus any helpers it lists in `guard_deps`."""
+    src = inspect.getsource(fn) + "".join(inspect.getsource(d) for d in getattr(fn, "guard_deps", []))
+    return hashlib.sha256(src.encode()).hexdigest()[:16]
 
 
 def _registry() -> dict:
@@ -124,7 +126,9 @@ def run(bars: dict[str, pd.DataFrame], signal, *, kind: str = "position", params
         keep = idx[lo:hi]
         bars = {t: df.loc[keep] for t, df in bars.items()}
         sig = sig.loc[keep]
-    if kind == "events":
+    if kind == "sleeve":
+        res = _run_sleeve(bars, sig, ticker or next(iter(bars)), c, money)
+    elif kind == "events":
         res = _run_events(bars, sig, ticker or next(iter(bars)), hold_bars, c, money)
     else:
         res = _run_positions(bars, sig, c, money, cash_ticker if cash_ticker in bars else None)
@@ -228,6 +232,43 @@ def _run_positions(bars, w, c, money, cash_ticker) -> Result:
     return res
 
 
+def _run_sleeve(bars, sig, ticker, c, money) -> Result:
+    """One ticker on its own money: fully in when the signal has a trade, flat earning nothing
+    otherwise, one trade at a time. A trade already open before the window starts is skipped;
+    a trade still open at the window's end is closed at the last close (with the sell cost)."""
+    df = bars[ticker]
+    o, cl = df["open"].to_numpy(float), df["close"].to_numpy(float)
+    en, ex, st, fl = (sig[k].to_numpy() for k in ("enter", "exit", "stopped", "fill"))
+    n = len(df)
+    cash, sh, eq, trades = money, 0.0, np.empty(n), []
+    tr = None
+    for d in range(n):
+        if d >= 1 and ex[d] and sh > 0:
+            cash += sh * o[d] * (1 - c); trades.append({**tr, "exit_date": df.index[d], "exit_price": o[d], "how": "exit",
+                                                        "pnl": sh * o[d] * (1 - c) - tr["spent"]}); sh = 0.0
+        if d >= 1 and en[d] and sh == 0:
+            tr = {"ticker": ticker, "entry_date": df.index[d], "entry_price": o[d], "spent": cash}
+            sh, cash = cash / (1 + c) / o[d], 0.0
+        if st[d] and sh > 0:
+            cash += sh * fl[d] * (1 - c); trades.append({**tr, "exit_date": df.index[d], "exit_price": fl[d], "how": "stop",
+                                                         "pnl": sh * fl[d] * (1 - c) - tr["spent"]}); sh = 0.0
+        eq[d] = cash + sh * cl[d]
+    if sh > 0:
+        cash += sh * cl[-1] * (1 - c)
+        trades.append({**tr, "exit_date": df.index[-1], "exit_price": cl[-1], "how": "window end",
+                       "pnl": sh * cl[-1] * (1 - c) - tr["spent"]})
+        eq[-1] = cash
+    t = pd.DataFrame(trades)
+    if len(t):
+        t["ret"] = t["pnl"] / t["spent"]
+    res = Result(pd.Series(eq, index=df.index, name="equity"), t)
+    held = np.zeros(n, bool)
+    for r in trades:
+        held[(df.index >= r["entry_date"]) & (df.index < r["exit_date"])] = True
+    res.exposure = float(held[1:].mean()) if n > 1 else 0.0
+    return res
+
+
 def report(equity: pd.Series, trades: pd.DataFrame) -> dict:
     r = equity.pct_change().dropna()
     years = max((equity.index[-1] - equity.index[0]).days / 365.25, 1e-9)
@@ -246,4 +287,13 @@ def report(equity: pd.Series, trades: pd.DataFrame) -> dict:
         "trades": int(len(tr)), "avg_trade": float(tr.mean()) if len(tr) else float("nan"),
         "median_trade": float(tr.median()) if len(tr) else float("nan"),
         "win_rate": float((tr > 0).mean()) if len(tr) else float("nan"),
+        "profit_factor": _profit_factor(closed),
     }
+
+
+def _profit_factor(trades: pd.DataFrame) -> float:
+    if not len(trades):
+        return float("nan")
+    p = trades["pnl"] if "pnl" in trades else trades["ret"]
+    gain, loss = float(p[p > 0].sum()), float(-p[p < 0].sum())
+    return gain / loss if loss > 0 else (float("inf") if gain > 0 else float("nan"))

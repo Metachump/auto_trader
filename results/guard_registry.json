@@ -18,5 +18,15 @@
     "code_hash": "cc723047a4e0bf94",
     "passed_at": "2026-12-15T03:22:54",
     "days_checked": 30
+  },
+  "dip_buy": {
+    "code_hash": "971cc24d7b271f4c",
+    "passed_at": "2026-12-15T18:13:34",
+    "days_checked": 30
+  },
+  "breakout": {
+    "code_hash": "491fc19cd9e935b4",
+    "passed_at": "2026-12-15T18:13:34",
+    "days_checked": 30
   }
 }
