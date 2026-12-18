@@ -452,7 +452,7 @@ def data_calendar(days: pd.DatetimeIndex, extra_to: date) -> list[dict]:
 
 # ======================= the evening run =======================
 def run(dry: bool = False, as_of: date | None = None, offline: bool = False, broker=None, bars=None,
-        now: datetime | None = None, force: str | None = None) -> dict:
+        now: datetime | None = None, force: str | None = None, today_fill="alpaca") -> dict:
     if force and not dry:
         raise ValueError("--force is only for the dry run")
     log = Log(dry)
@@ -482,6 +482,8 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
         for n in notes:
             log.info(n); res["notes"].append(n)
         ticks = tickers_for(sysd)
+        if today_fill == "alpaca":
+            from .data import alpaca_today_bars as today_fill
         if bars is None:
             from .data import load_live_bars
             bars = load_live_bars(ticks, cfg.data_start, today)
@@ -556,6 +558,20 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
 
         # ---- data
         stale = {t: str(df.index[-1].date()) for t, df in bars.items() if df.index[-1].date() != today}
+        if stale and not offline and today_fill is not None:
+            try:
+                got = today_fill(list(stale), today)
+            except Exception as e:                                  # noqa: BLE001
+                got = {}
+                log.info(f"data: Alpaca's daily bars could not be read ({str(e)[:160]})")
+            for t, row in got.items():
+                if bars[t].index[-1].date() < today:
+                    bars[t] = pd.concat([bars[t], row])
+            if got:
+                log.info(f"data: Yahoo had no {today} bar for {sorted(got)}; used Alpaca's consolidated daily bar for that day: "
+                         + ", ".join(f"{t} close {r['close'].iloc[-1]:,.2f}" for t, r in sorted(got.items())))
+                res["notes"].append(f"{today} bar from Alpaca for {sorted(got)}")
+            stale = {t: str(df.index[-1].date()) for t, df in bars.items() if df.index[-1].date() != today}
         if stale:
             msg = f"data: last bar isn't {today} for {stale}"
             log.alert(msg)

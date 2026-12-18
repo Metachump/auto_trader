@@ -84,3 +84,36 @@ def load_live_bars(tickers, first_day: date, last_day: date) -> dict[str, pd.Dat
         df.index = pd.to_datetime(df.index).tz_localize(None)
         out[t] = df[df.index <= pd.Timestamp(last_day)].astype(float)
     return out
+
+
+def alpaca_today_bars(tickers, day: date) -> dict[str, pd.DataFrame]:
+    """Today's daily bar from Alpaca's consolidated (SIP) feed, raw prices, for tickers whose Yahoo bar
+    for `day` is missing. A same-day bar has no adjustment yet, so it lines up with Yahoo's adjusted
+    history. Free Alpaca data allows SIP bars that ended more than 15 minutes ago."""
+    from datetime import datetime, time as _t
+    from zoneinfo import ZoneInfo
+    from alpaca.data.historical import StockHistoricalDataClient
+    from alpaca.data.requests import StockBarsRequest
+    from alpaca.data.timeframe import TimeFrame
+    from alpaca.data.enums import Adjustment, DataFeed
+    from .keys import load
+
+    ny = ZoneInfo("America/New_York")
+    v, _ = load()
+    c = StockHistoricalDataClient(v["ALPACA_API_KEY"], v["ALPACA_SECRET_KEY"])
+    end = min(datetime.now(ny) - timedelta(minutes=16), datetime.combine(day, _t(23, 59), ny))
+    req = StockBarsRequest(symbol_or_symbols=list(tickers), timeframe=TimeFrame.Day,
+                           start=datetime.combine(day, _t(0, 0), ny), end=end,
+                           feed=DataFeed.SIP, adjustment=Adjustment.RAW)
+    df = c.get_stock_bars(req).df
+    out = {}
+    if df is None or df.empty:
+        return out
+    df = df.reset_index()
+    for t, g in df.groupby("symbol"):
+        g = g[pd.to_datetime(g["timestamp"]).dt.tz_convert(ny).dt.date == day]
+        if len(g):
+            r = g.iloc[-1]
+            out[t] = pd.DataFrame({"open": [float(r["open"])], "high": [float(r["high"])], "low": [float(r["low"])],
+                                   "close": [float(r["close"])]}, index=pd.DatetimeIndex([pd.Timestamp(day)]))
+    return out
