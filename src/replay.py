@@ -404,13 +404,29 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m src.replay")
     ap.add_argument("--cached", action="store_true", help="use the fills and history the last full run saved")
     a = ap.parse_args(argv)
+    r = rerun(a.cached)
+    if r is None:
+        print("logs/runs.csv has no paper run yet"); return 1
+    print(f"{r['days']} trading day(s), {r['start_close']} close to {r['end']}"
+          + (f" (fewer than {MIN_DAYS})" if r["days"] < MIN_DAYS else ""))
+    for e in r["equity"]:
+        print(f"  {e['date']}  paper {_m(e['paper_equity'])}  backtest {_m(e['backtest_equity'])}  gap {_m(e['gap'])}")
+    for t in r["trades"]:
+        print(f"  {t['date']} {t['ticker']:4s} {t['side']:4s} {t['group']:8s} {_m(t['gap_usd']):>10s}  {t['why']}")
+    print("by group:", ", ".join(f"{g} {_m(v)}" for g, v in r["by_group"].items()))
+    print(fingerprint(r))
+    return 0
+
+
+def rerun(cached: bool = False) -> dict | None:
+    """The whole replay (writes results/replay*.csv, reports/replay.md, section 11). None before the first paper run."""
     system = A.load_system()
     runs, orders = _csv(LOGS / "runs.csv"), _csv(LOGS / "orders.csv")
     pr = paper_runs(runs)
     if not pr:
-        print("logs/runs.csv has no paper run yet"); return 1
+        return None
     end = last_completed_day(datetime.now(NY))
-    if a.cached:
+    if cached:
         pfills = _csv(CACHE_FILLS)
         hist = {r["date"]: float(r["equity"]) for r in _csv(CACHE_PAPER)}
     else:
@@ -431,15 +447,8 @@ def main(argv=None) -> int:
     bars = live_bars(system, end)
     r = compare(system, bars, runs, orders, pfills, hist, alerts, funding, end)
     write(r)
-    print(f"{r['days']} trading day(s), {r['start_close']} close to {r['end']}"
-          + (f" (fewer than {MIN_DAYS})" if r["days"] < MIN_DAYS else ""))
-    for e in r["equity"]:
-        print(f"  {e['date']}  paper {_m(e['paper_equity'])}  backtest {_m(e['backtest_equity'])}  gap {_m(e['gap'])}")
-    for t in r["trades"]:
-        print(f"  {t['date']} {t['ticker']:4s} {t['side']:4s} {t['group']:8s} {_m(t['gap_usd']):>10s}  {t['why']}")
-    print("by group:", ", ".join(f"{g} {_m(v)}" for g, v in r["by_group"].items()))
-    print(fingerprint(r))
-    return 0
+    r["paper_fills"] = pfills
+    return r
 
 
 if __name__ == "__main__":

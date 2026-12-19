@@ -579,6 +579,28 @@ dash.lineChart('acct_borrow_chart',{"x": ["2021-12-31", "2022-01-03", "2022-01-0
 </section>
 <script>addEventListener('load',()=>{dash.barChart('kill_chart',{"labels": ["USO dip-buy", "QQQ breakout", "core (account)"], "values": [-0.0, -0.0, -0.0], "tips": ["USO dip-buy: 0.0% live drawdown vs kill line -32.4% (2x worst tested -16.2%)", "QQQ breakout: 0.0% live drawdown vs kill line -22.1% (2x worst tested -11.1%)", "account: 0.0% since 2026-12-17 vs core line -42.6%"], "colors": ["#0f766e", "#0f766e", "#a16207"]});});</script>
 
+<!-- 13_reviews.html -->
+<section class="panel" id="rev_week">
+  <h2>This week's review</h2>
+  <p class="sub">From reports/weekly, written by the Saturday review. Week ending 2026-12-18.</p>
+  <table class='assets' style='width:100%'><tbody><tr><th style='text-align:left;width:30%'>Week</th><td style='text-align:left;white-space:normal'>2026-12-14 to 2026-12-18</td></tr><tr><th style='text-align:left;width:30%'>Return</th><td style='text-align:left;white-space:normal'>nothing to compare yet</td></tr><tr><th style='text-align:left;width:30%'>Trades</th><td style='text-align:left;white-space:normal'>none</td></tr><tr><th style='text-align:left;width:30%'>Gaps</th><td style='text-align:left;white-space:normal'>nothing to compare yet</td></tr><tr><th style='text-align:left;width:30%'>Errors and warnings</th><td style='text-align:left;white-space:normal'>none</td></tr><tr><th style='text-align:left;width:30%'>Missed runs</th><td style='text-align:left;white-space:normal'>none</td></tr></tbody></table>
+</section>
+<section class="panel" id="rev_status">
+  <h2>Each live sleeve's status</h2>
+  <p class="sub">keep, watch, review or out, by config/review_rules.yaml.</p>
+  <table class='assets' style='width:100%'><thead><tr><th style='text-align:left'>Sleeve</th><th>Status</th><th style='text-align:left'>Why</th></tr></thead><tbody><tr><td style='text-align:left'>USO dip-buy</td><td><b>watch</b></td><td style='text-align:left;white-space:normal'>0 live trades (under 5)</td></tr><tr><td style='text-align:left'>QQQ breakout</td><td><b>watch</b></td><td style='text-align:left;white-space:normal'>0 live trades (under 5)</td></tr></tbody></table>
+</section>
+<section class="panel" id="rev_quarter">
+  <h2>Latest quarterly proposal</h2>
+  <p class="sub">Swaps from the re-pick, checked by src/rotate.py as a dry run. Nothing changes until you say yes.</p>
+  <table class='assets' style='width:100%'><thead><tr><th>Quarter</th><th style='text-align:left'>Retire</th><th style='text-align:left'>Add</th><th>Checks</th><th>Approved</th><th style='text-align:left'>Command</th></tr></thead><tbody><tr><td colspan='6' style='text-align:left'>No quarterly review yet. First due 2027-01-02.</td></tr></tbody></table>
+</section>
+<section class="panel" id="rev_due">
+  <h2>When each part is next due</h2>
+  <p class="sub">The review runs every Saturday at 9:00 am and does whichever parts are due.</p>
+  <table class='assets' style='width:100%'><thead><tr><th style='text-align:left'>Part</th><th>Last done</th><th>Next due</th><th style='text-align:left'>Report</th></tr></thead><tbody><tr><th style='text-align:left'>weekly</th><td>2026-12-18</td><td>2026-12-19</td><td style='text-align:left'>reports/weekly/2026-12-19.md</td></tr><tr><th style='text-align:left'>monthly</th><td>never</td><td>2027-01-02</td><td style='text-align:left'>reports/monthly/2026-12.md</td></tr><tr><th style='text-align:left'>quarterly</th><td>never</td><td>2027-01-02</td><td style='text-align:left'>reports/quarterly/2026-Q4.md</td></tr></tbody></table>
+</section>
+
 </main>
 <div id="ring"></div><canvas id="ink"></canvas><div class="tip" id="tip"></div>
 <script>

@@ -33,3 +33,6 @@ Thumbs.db
 
 # The bot's pause switch (local to the machine that runs the bot)
 PAUSE
+
+# The review state (local to the machine that runs the reviews, like logs/)
+reviews/state.json
