@@ -278,6 +278,23 @@ def check_risk(orders: list[dict], books: dict, tg: dict) -> None:
                 raise Stop(f"risk: {book} {o['symbol']} would be {have + dq} shares, over 105% of target {want}")
 
 
+def fit_qty(o: dict, e: Exception) -> int | None:
+    """After Alpaca rejects a buy for buying power: the share count that fits, cut only from the core part.
+    Alpaca's error carries buying_power and cost_basis (its own price estimate x qty). Keeps 0.2% spare.
+    None if the numbers aren't there, the order has no core buy part, or nothing would be left."""
+    import re
+    t = str(e)
+    bp = re.search(r'"buying_power"\s*:\s*"?([0-9.]+)', t)
+    cb = re.search(r'"cost_basis"\s*:\s*"?([0-9.]+)', t)
+    core = o.get("parts", {}).get("core", 0)
+    if not (bp and cb) or core <= 0 or not o["qty"]:
+        return None
+    per = float(cb.group(1)) / o["qty"]
+    fit = int(math.floor(float(bp.group(1)) * 0.998 / per))
+    fit = max(fit, o["qty"] - core)                  # never cut a sleeve's part
+    return fit if 0 < fit < o["qty"] else None
+
+
 def send_orders(broker, orders: list[dict], dry: bool, log) -> list[dict]:
     """Sends every order as market-on-open with its client_order_id. An order whose id already exists
     is skipped, so a rerun can't place it twice. Returns one result row per order."""
@@ -297,8 +314,21 @@ def send_orders(broker, orders: list[dict], dry: bool, log) -> list[dict]:
             except Exception as e:                                   # noqa: BLE001
                 from .broker import is_buying_power_error
                 row.update(status="rejected", note=str(e)[:200])
-                log.alert(("buy rejected for buying power: " if o["side"] == "buy" and is_buying_power_error(e) else "order rejected: ")
+                bp_err = o["side"] == "buy" and is_buying_power_error(e)
+                log.alert(("buy rejected for buying power: " if bp_err else "order rejected: ")
                           + f"{o['client_order_id']} {e}")
+                fit = fit_qty(o, e) if bp_err else None
+                if fit:
+                    cut = o["qty"] - fit
+                    o["parts"]["core"] -= cut
+                    o["qty"] = fit
+                    try:
+                        r = broker.submit_opg(o["symbol"], o["qty"], o["side"], o["client_order_id"])
+                        row.update(qty=fit, status="sent", broker_id=r["id"], note=f"{r['status']} (resized: core cut by {cut})")
+                        log.alert(f"resent {o['client_order_id']} as {fit} shares (core cut by {cut} to fit buying power)")
+                    except Exception as e2:                          # noqa: BLE001
+                        row.update(qty=fit, status="rejected", note=f"resize to {fit} also rejected: {str(e2)[:150]}")
+                        log.alert(f"resized order also rejected: {o['client_order_id']} {e2}")
         rows.append(row)
     return rows
 

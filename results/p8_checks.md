@@ -11,3 +11,8 @@
   placed (accepted), seen in open orders, canceled.
 
 FINGERPRINT P8: paper=yes, signals test=pass, double-order test=pass, AI call test=pass, dry run orders=1, test order=placed and canceled
+
+## 2026-12-18 first fill and the buying-power fix
+- Morning check: 2026-12-18-GLD-buy-core expired after filling 147 of 294 (Alpaca paper fills part of an opening-auction order at times; the rest expires).
+- Evening run: target core 300 GLD, so buy 153 for 2026-12-21. Rejected: Alpaca priced it at 51,255.01 (335.00 a share) against 51,009.31 buying power. The bot sizes at the close and Alpaca checks with its own, higher price.
+- Fix (code only, no rule change): a core buy rejected for buying power is cut to floor(buying power x 0.998 / Alpaca's price) and sent once more under the same id. Sleeve parts are never cut. tests/test_resize.py.
