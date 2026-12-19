@@ -1,0 +1,10 @@
+{
+  "statement_date": "2026-12-09",
+  "saved_at": "2026-12-18T21:45:03-05:00",
+  "action": "hold",
+  "days": 0,
+  "reason": "The Fed moved to a unanimous hike after two dissenters previously wanted one, with strong growth and elevated inflation, which is a hawkish but already-signaled outcome that gives no clear case to override the core's existing GLD position.",
+  "model": "Claude Sonnet 5.5 (pplx_asi_sonnet), reasoning effort low, one fresh sandboxed subagent per call",
+  "pass": "hidden",
+  "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+}

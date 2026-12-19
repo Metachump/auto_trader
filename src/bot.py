@@ -95,6 +95,23 @@ def expected_positions(books: dict) -> dict[str, float]:
 
 
 # ======================= the AI call =======================
+def sync_calls() -> str:
+    """The Fed check runs in the cloud and pushes calls/fed to GitHub. Before reading calls, a real run
+    takes calls/fed (and only calls/fed) from origin/main. Never touches code or config. Best effort."""
+    import subprocess
+    if not (ROOT / ".git").exists():
+        return "calls sync: not a git checkout, using local calls/fed"
+    try:
+        for cmd in (["git", "fetch", "-q", "origin", "main"], ["git", "checkout", "origin/main", "--", "calls/fed"]):
+            r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=60)
+            if r.returncode:
+                return f"calls sync: {' '.join(cmd[:2])} failed ({(r.stderr or r.stdout).strip()[:120]}), using local calls/fed"
+        n = len(list(CALLS.glob("*.json")))
+        return f"calls sync: calls/fed taken from GitHub ({n} call{'s' if n != 1 else ''})"
+    except Exception as e:                                          # noqa: BLE001
+        return f"calls sync: {type(e).__name__}, using local calls/fed"
+
+
 def load_calls(folder: Path = CALLS) -> list[dict]:
     """calls/fed/<statement date>.json with saved_at (New York time), action and days."""
     out = []
@@ -617,6 +634,8 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
         # ---- AI call (covers the next session?)
         opens = [days[d]["open"] for d in sorted(days)]
         sess_i = sorted(days).index(nxt)
+        if not dry:
+            log.info(sync_calls())
         try:
             calls = load_calls()
         except Exception as e:                                      # noqa: BLE001

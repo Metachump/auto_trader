@@ -67,7 +67,7 @@ body.present .panel.current{display:block;position:fixed;left:0;top:0;width:1100
 <!-- 00_settings.html -->
 <section class="panel" id="home">
   <h2>auto_trader</h2>
-  <p class="sub">Built Tuesday, December 15, 2026. Settings read from CLAUDE.md.</p>
+  <p class="sub">Built Friday, December 18, 2026. Settings read from CLAUDE.md.</p>
   <table class="kv"><tr><th>Bar size</th><td>daily. A &quot;day&quot; in these rules means one bar, so with hourly bars the 200-day line is the 200-bar line.</td></tr><tr><th>Data</th><td>from 2020-07-01 through 2026-10-23, from Yahoo Finance through the yfinance library, adjusted for splits and dividends. yfinance treats the end date as exclusive, so pass the day after.</td></tr><tr><th>Training</th><td>2022-01-03 to 2024-12-31. Locked test: 2025-01-02 to 2026-10-23.</td></tr><tr><th>Study tickers</th><td>SPY QQQ IWM DIA XLK XLF XLE XLV XLI XLY XLP XLU XLB XLC XLRE TLT IEF SHY BIL GLD SLV USO DBC BTC-USD.</td></tr><tr><th>Market ticker</th><td>SPY. Its uptrend and downtrend days stand for the whole market.</td></tr><tr><th>Engine candidates</th><td>SPY QQQ IWM DIA LRCX ORCL PFE UAL UNH.</td></tr><tr><th>Safe candidates</th><td>BIL SHY IEF TLT GLD.</td></tr><tr><th>Cash ticker</th><td>BIL. Idle money sits in it, and every safe candidate has to beat it.</td></tr><tr><th>Studied but never traded</th><td>BTC-USD.</td></tr><tr><th>Sleeve tickers</th><td>every study ticker except the cash ticker and the ones never traded.</td></tr><tr><th>Cost</th><td>0.05% of the traded value on every buy and every sell.</td></tr><tr><th>Starting money</th><td>$100,000.</td></tr><tr><th>Rule</th><td>Long only. Sleeve trades can be bought on top of the core with borrowed money, as config/system.yaml sets out, and borrowed money pays the margin rate in that file.</td></tr><tr><th>Rule</th><td>config/system.yaml only changes when a prompt says to write it, when the kill check switches a sleeve off, or when I say yes.</td></tr><tr><th>Rule</th><td>No rule changes because of recent results. A change goes back through the full test process first.</td></tr><tr><th>Rule</th><td>Scheduled reviews can fix code. They never change rules.</td></tr><tr><th>Rule</th><td>Every idea that gets tested is counted, including the ones that fail.</td></tr></table>
 </section>
 
@@ -513,6 +513,23 @@ dash.lineChart('acct_borrow_chart',{"x": ["2021-12-31", "2022-01-03", "2022-01-0
   <h2>Live: the last 30 runs</h2>
   <p class="sub">Newest first, from logs/runs.csv. Dry runs aren't logged; until Prompt 9, alerts are lines in logs/alerts.log.</p>
   <table class='assets'><thead><tr><th style="text-align:left">Run at</th><th>Trading day</th><th>Mode</th><th>Result</th><th>Core</th><th>AI call</th><th>Orders sent</th><th>Alerts</th></tr></thead><tbody><tr><td colspan='8' style='text-align:left'>none</td></tr></tbody></table>
+</section>
+
+<!-- 10_fed.html -->
+<section class="panel" id="fed_newest">
+  <h2>Fed check: the newest call</h2>
+  <p class="sub">Nothing in calls/fed yet.</p>
+  <p>No call saved yet. ai_layer is off.</p>
+</section>
+<section class="panel" id="fed_calls">
+  <h2>Fed check: every call</h2>
+  <p class="sub">0 calls in calls/fed, one per statement, never overwritten. Missed: 2026-12-09.</p>
+  <div style="max-height:420px;overflow:auto"><table class='assets' style='width:100%'><thead><tr><th>Statement</th><th>Saved (NY)</th><th>Action</th><th>Days</th><th style='text-align:left'>Reason</th><th>Model</th></tr></thead><tbody><tr><td colspan='6' style='text-align:left'>none yet</td></tr></tbody></table></div>
+</section>
+<section class="panel" id="fed_practice">
+  <h2>Fed check: practice calls</h2>
+  <p class="sub">1 in calls/practice. The bot never reads these.</p>
+  <div style="max-height:420px;overflow:auto"><table class='assets' style='width:100%'><thead><tr><th>Statement</th><th>Saved (NY)</th><th>Action</th><th>Days</th><th style='text-align:left'>Reason</th><th>Model</th></tr></thead><tbody><tr><td>2026-12-09</td><td>2026-12-18 21:45</td><td>hold</td><td>0</td><td style='text-align:left;white-space:normal'>The Fed moved to a unanimous hike after two dissenters previously wanted one, with strong growth and elevated inflation, which is a hawkish but already-signaled outcome that gives no clear case to override the core&#x27;s existing GLD position.</td><td>Claude Sonnet 5.5</td></tr></tbody></table></div>
 </section>
 
 </main>
