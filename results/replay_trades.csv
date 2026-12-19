@@ -1,0 +1,5 @@
+date,ticker,side,backtest_shares,backtest_fill,paper_shares,paper_fill,diff_pct,gap_usd,group,why
+2026-12-18,GLD,buy,299.98,333.3,147.0,333.27,-0.009,4.41,fills,the auction filled at 333.27 against the data's open of 333.30
+2026-12-18,GLD,buy,,,,,,-101.43,fills,the opening auction filled only 147 of the 294 shares ordered; the other 147 expired
+2026-12-18,GLD,buy,,,,,,-4.13,fills,the bot sized 294 shares at the close; the backtest bought 300.0 at the open
+2026-12-18,,,,,,,,17.22,rounding,leftover cash and the rest: the backtest charges 0.05% a fill and earns BIL on idle cash; the paper account does neither

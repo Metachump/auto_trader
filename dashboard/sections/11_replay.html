@@ -1,0 +1,18 @@
+<section class="panel" id="replay_eq">
+  <h2>Paper against backtest: daily equity</h2>
+  <p class="sub"><span style='color:#0f766e;font-weight:700'>paper</span> and <span style='color:#1e3a5f;font-weight:700'>backtest</span> from the 2026-12-17 close to 2026-12-18, $100,000 each. Tracking gap -0.08% of equity. Only 1 trading day so far.</p>
+  <div class="chart" id="replay_eq_chart"></div>
+</section>
+<section class="panel" id="replay_trades">
+  <h2>Paper against backtest: every trade and its gap</h2>
+  <p class="sub">1 of 1 trades on both sides. Gap $ is the effect on paper equity at the last close.</p>
+  <div style="max-height:520px;overflow:auto"><table class='assets' style='width:100%'><thead><tr><th>Date</th><th>Ticker</th><th>Side</th>
+  <th>Backtest shares</th><th>Backtest fill</th><th>Paper shares</th><th>Paper fill</th><th>Diff %</th><th>Gap $</th><th>Group</th>
+  <th style='text-align:left'>Why</th></tr></thead><tbody><tr><td>2026-12-18</td><td>GLD</td><td>buy</td><td>299.98</td><td>333.30</td><td>147</td><td>333.27</td><td>-0.009</td><td>4.41</td><td>fills</td><td style='text-align:left;white-space:normal'>the auction filled at 333.27 against the data&#x27;s open of 333.30</td></tr><tr><td>2026-12-18</td><td>GLD</td><td>buy</td><td></td><td></td><td></td><td></td><td></td><td>-101.43</td><td>fills</td><td style='text-align:left;white-space:normal'>the opening auction filled only 147 of the 294 shares ordered; the other 147 expired</td></tr><tr><td>2026-12-18</td><td>GLD</td><td>buy</td><td></td><td></td><td></td><td></td><td></td><td>-4.13</td><td>fills</td><td style='text-align:left;white-space:normal'>the bot sized 294 shares at the close; the backtest bought 300.0 at the open</td></tr><tr><td>2026-12-18</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>17.22</td><td>rounding</td><td style='text-align:left;white-space:normal'>leftover cash and the rest: the backtest charges 0.05% a fill and earns BIL on idle cash; the paper account does neither</td></tr></tbody></table></div>
+</section>
+<section class="panel" id="replay_groups">
+  <h2>Paper against backtest: total gap by group</h2>
+  <p class="sub">Every gap in one group. Rules gaps are bugs to fix: 0.</p>
+  <table class='assets'><thead><tr><th style='text-align:left'>Group</th><th>Gap $</th></tr></thead><tbody><tr><th style='text-align:left'>fills</th><td>-101.15</td></tr><tr><th style='text-align:left'>timing</th><td>0.00</td></tr><tr><th style='text-align:left'>data</th><td>0.00</td></tr><tr><th style='text-align:left'>rounding</th><td>17.22</td></tr><tr><th style='text-align:left'>limits</th><td>0.00</td></tr><tr><th style='text-align:left'>rules</th><td>0.00</td></tr><tr><th style='text-align:left'>total</th><td><b>-83.93</b></td></tr></tbody></table>
+</section>
+<script>addEventListener('load',()=>{dash.lineChart('replay_eq_chart',{"x": ["2026-12-17", "2026-12-18"], "series": [{"name": "paper", "values": [100000.0, 100105.84], "color": "#0f766e"}, {"name": "backtest", "values": [100000.0, 100189.77], "color": "#1e3a5f"}]});});</script>

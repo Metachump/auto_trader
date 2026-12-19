@@ -80,7 +80,7 @@ def _bars_for(system, last_day):
 
 def run(system: dict, start, end, funding: str | None = None, size_rule: bool | None = None, bars=None,
         market_filter: dict | None | bool = None, filter_inputs=None, active: dict | None = None,
-        core_override=None) -> AccountResult:
+        core_override=None, fills: list | None = None) -> AccountResult:
     """core_override: a Series of tickers on the trading days (None/NaN = no override). Where it's set
     at a close, the core holds that ticker at the next open instead of what the trend switch says
     (the Fed-call layer, Prompt 7).
@@ -145,6 +145,10 @@ market_filter: None = use system["market_filter"] if it's there and enabled; Fal
     interest = costs = 0.0
     max_gross = 0.0
 
+    def log(d, t, side, sh, px, book):                     # fills: optional list, every trade (Prompt 11)
+        if fills is not None and sh > 1e-12:
+            fills.append({"date": idx[d], "ticker": t, "side": side, "shares": float(sh), "price": float(px), "book": book})
+
     def sleeve_val(d, at):
         return sum(sh * at[g["t"]][d] for sh, g in zip(sl_sh, sigs))
 
@@ -159,6 +163,7 @@ market_filter: None = use system["market_filter"] if it's there and enabled; Fal
             moved = False
             for k, g in enumerate(sigs):                   # sleeves dropped from the roster sell at the open
                 if not g["act"][d] and sl_sh[k] > 0:
+                    log(d, g["t"], "sell", sl_sh[k], O[g["t"]][d], g["name"])
                     got = sl_sh[k] * O[g["t"]][d] * (1 - c); costs += sl_sh[k] * O[g["t"]][d] * c
                     cash += got
                     trades.append({**sl_tr[k], "exit_date": idx[d], "exit_price": O[g["t"]][d], "how": "dropped",
@@ -166,6 +171,7 @@ market_filter: None = use system["market_filter"] if it's there and enabled; Fal
                     sl_sh[k], sl_tr[k], moved = 0.0, None, True
             for k, g in enumerate(sigs):                   # sleeve exits at the open
                 if g["ex"][d] and sl_sh[k] > 0:
+                    log(d, g["t"], "sell", sl_sh[k], O[g["t"]][d], g["name"])
                     got = sl_sh[k] * O[g["t"]][d] * (1 - c); costs += sl_sh[k] * O[g["t"]][d] * c
                     cash += got
                     trades.append({**sl_tr[k], "exit_date": idx[d], "exit_price": O[g["t"]][d], "how": "exit",
@@ -177,6 +183,7 @@ market_filter: None = use system["market_filter"] if it's there and enabled; Fal
                     spend = slot * eq_prev * (0.5 if half else 1.0)
                     sl_sh[k] = spend / (1 + c) / O[g["t"]][d]; costs += spend - spend / (1 + c)
                     cash -= spend
+                    log(d, g["t"], "buy", sl_sh[k], O[g["t"]][d], g["name"])
                     sl_tr[k] = {"sleeve": g["name"], "ticker": g["t"], "signal_date": idx[d - 1], "entry_date": idx[d],
                                 "entry_price": O[g["t"]][d], "spent": spend, "half_slot": half}
                     moved = True
@@ -184,6 +191,7 @@ market_filter: None = use system["market_filter"] if it's there and enabled; Fal
             switch = core_t is not None and want_t != core_t
             if core_t is None or switch or drift_flag or (funding == "inside" and moved):
                 if core_t is not None and switch:
+                    log(d, core_t, "sell", core_sh, O[core_t][d], "core")
                     got = core_sh * O[core_t][d] * (1 - c); costs += core_sh * O[core_t][d] * c
                     cash += got; core_sh = 0.0
                     switches.append({"date": idx[d], "from": core_t, "to": want_t})
@@ -194,14 +202,17 @@ market_filter: None = use system["market_filter"] if it's there and enabled; Fal
                 diff = target - have
                 if diff > 0:
                     spend = diff
+                    log(d, core_t, "buy", spend / (1 + c) / O[core_t][d], O[core_t][d], "core")
                     core_sh += spend / (1 + c) / O[core_t][d]; costs += spend - spend / (1 + c); cash -= spend
                 elif diff < 0:
                     sell = -diff / O[core_t][d]
+                    log(d, core_t, "sell", sell, O[core_t][d], "core")
                     cash += sell * O[core_t][d] * (1 - c); costs += sell * O[core_t][d] * c; core_sh -= sell
                 drift_flag = False
             for k, g in enumerate(sigs):                   # broker stops during the day
                 if g["st"][d] and sl_sh[k] > 0:
                     f = g["fill"][d]
+                    log(d, g["t"], "sell", sl_sh[k], f, g["name"] + " stop")
                     got = sl_sh[k] * f * (1 - c); costs += sl_sh[k] * f * c
                     cash += got
                     trades.append({**sl_tr[k], "exit_date": idx[d], "exit_price": f, "how": "stop", "pnl": got - sl_tr[k]["spent"]})
