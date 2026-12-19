@@ -1,0 +1,36 @@
+# When a sleeve comes out (Prompt 12). Only you change this file.
+# Written down before anything has gone wrong, so no rule here is a reaction to results.
+#
+# A sleeve comes out for one of three reasons, and for no other:
+removal:
+  - reason: kill line
+    rule: its live drawdown on its own money is deeper than its line in config/kill_rules.yaml
+          (2x its worst tested max drawdown)
+    who: the bot switches it off itself at the next evening run (enabled false in config/system.yaml,
+         closed at the next open, logged in logs/changes.csv, alert sent)
+  - reason: failed re-pick
+    rule: it fails the quarterly re-pick (src/repick.py)
+    who: Claude proposes the swap with src/rotate.py; nothing changes without your yes
+  - reason: trades too slowly or too often
+    rule: after at least 3 months live, it trades less than half as often or more than twice as often
+          as in testing (tested_trades_per_year in config/kill_rules.yaml)
+    who: Claude marks it review; you decide
+never:
+  - one bad week
+  - one losing month on its own
+
+# Each sleeve's monthly status (src/kill.py status_of), checked in this order:
+status:
+  out:
+    when: it crossed its kill line (the first removal reason)
+  review:
+    when: the third removal reason
+    min_days_live: 91          # 3 months
+    slower_than: 0.5           # live trades per year under 0.5x tested
+    faster_than: 2.0           # live trades per year over 2x tested
+  watch:
+    when: its live drawdown is past half its kill line, or it has fewer than 5 live trades
+    past_line_fraction: 0.5
+    min_live_trades: 5
+  keep:
+    when: none of the above applies

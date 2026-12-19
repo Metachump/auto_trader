@@ -186,7 +186,7 @@ def targets(sysd: dict, funding: str, books: dict, dec: dict, close: dict[str, f
     funded ("on_top" = borrowed, "inside" = its slot comes out of the core).
     limits (Prompt 8b): pause (no new sleeve trades, nothing new borrowed), sell_all (every target 0),
     borrow_stop (new sleeve trades funded inside), borrowed_now (what the account borrows tonight)."""
-    lim = {"pause": False, "sell_all": False, "borrow_stop": False, "borrowed_now": 0.0, "pause_name": "pause",
+    lim = {"pause": False, "sell_all": False, "borrow_stop": False, "borrowed_now": 0.0, "pause_name": "pause", "core_kill": False,
            **(limits or {})}
     notes = []
     slot = float(sysd["slot"])
@@ -215,6 +215,10 @@ def targets(sysd: dict, funding: str, books: dict, dec: dict, close: dict[str, f
                 tg[name] = {t: 0}
                 dec["sleeves"][name] = "entry blocked (equity drop)"
                 notes.append(f"{name}: entry blocked, equity more than 3% below the previous close")
+            elif lim["core_kill"]:
+                tg[name] = {t: 0}
+                dec["sleeves"][name] = "entry blocked (core kill line)"
+                notes.append(f"{name}: entry blocked, the account is past the core's kill line")
             elif lim["pause"]:
                 tg[name] = {t: 0}
                 dec["sleeves"][name] = f"entry blocked ({lim['pause_name']})"
@@ -351,7 +355,8 @@ def send_orders(broker, orders: list[dict], dry: bool, log) -> list[dict]:
 
 
 # ======================= settling fills and stops (shared with the morning check) =======================
-def apply_fill(sysd: dict, books: dict, o: dict, filled_qty: float, price: float | None, log) -> None:
+def apply_fill(sysd: dict, books: dict, o: dict, filled_qty: float, price: float | None, log,
+               closed: list | None = None) -> None:
     frac = filled_qty / o["qty"] if o["qty"] else 0
     for book, dq in o["parts"].items():
         q = int(round(dq * frac))
@@ -371,8 +376,17 @@ def apply_fill(sysd: dict, books: dict, o: dict, filled_qty: float, price: float
                      needs_stop=True)
             log.info(f"{book}: entry filled {b['shares']} {b['ticker']} at {price}; stop {b['stop_price']}")
         elif b["shares"] <= 0:
+            if closed is not None and b.get("entry_price"):
+                closed.append(trade_row(book, b, o["session"], price, "exit"))
             b.update(empty_books({"core": {}, "sleeves": [{"name": book, "ticker": b["ticker"]}]})[book])
             log.info(f"{book}: exit filled at {price}")
+
+
+def trade_row(name: str, b: dict, exit_date: str, price, how: str) -> dict:
+    """A closed sleeve trade for logs/sleeve_trades.csv (the kill check's live drawdowns)."""
+    ep, xp = float(b["entry_price"]), float(price) if price is not None else float("nan")
+    return {"sleeve": name, "ticker": b["ticker"], "entry_date": b["entry_date"], "entry_price": ep,
+            "exit_date": exit_date, "exit_price": xp, "how": how, "ret": round(xp / ep - 1, 6)}
 
 
 def settle(broker, sysd: dict, state: dict, today: str, log, place: bool, restop: bool = True) -> list[str]:
@@ -389,7 +403,7 @@ def settle(broker, sysd: dict, state: dict, today: str, log, place: bool, restop
         if r is None:
             problems.append(f"order {o['client_order_id']} is not at the broker"); continue
         if r["filled_qty"] > 0:
-            apply_fill(sysd, books, o, r["filled_qty"], r["filled_avg_price"], log)
+            apply_fill(sysd, books, o, r["filled_qty"], r["filled_avg_price"], log, state.setdefault("closed_today", []))
         if r["status"] in ("filled",):
             continue
         if r["status"] in OPEN_STATUSES:
@@ -407,6 +421,9 @@ def settle(broker, sysd: dict, state: dict, today: str, log, place: bool, restop
             st = r["status"] if r else "missing"
             if st == "filled":
                 log.info(f"{name}: stop filled at {r['filled_avg_price']} (expected, the sleeve is flat)")
+                if b.get("entry_price"):
+                    state.setdefault("closed_today", []).append(
+                        trade_row(name, b, str(r.get("filled_at") or today)[:10], r["filled_avg_price"], "stop"))
                 b.update(empty_books({"core": {}, "sleeves": [{"name": name, "ticker": b["ticker"]}]})[name])
                 state.setdefault("stopped_today", []).append(name)
                 continue
@@ -626,6 +643,18 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
         bars = _align(bars)
         close = {t: float(df["close"].iloc[-1]) for t, df in bars.items()}
 
+        # ---- kill check (Prompt 12): after reconcile, before signals
+        try:
+            from . import kill as K
+            send = None
+            if not dry:
+                from .notify import send
+            kres = K.check(sysd, bars, state, float(acct["equity"]), today, dry, log, send=send)
+        except Exception as e:                                      # noqa: BLE001
+            log.alert(f"kill check could not run ({e}): no new sleeve entries tonight")
+            kres = {"core_kill": True, "killed": [], "failed": str(e)}
+        res["kill"] = kres
+
         # ---- regime and signals
         reg = regimes(sysd, bars)
         res["regime"] = reg
@@ -694,8 +723,10 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
 
         wild = {t: r["wild"] for t, r in reg.items()}
         steps = [("none", {})]
+        if kres.get("core_kill"):
+            steps.append(("core kill line", {"core_kill": True}))
         if bstop:
-            steps.append(("borrowing stop", {"borrow_stop": True}))
+            steps.append(("borrowing stop", {**steps[-1][1], "borrow_stop": True}))
         if pause is not None:
             steps.append((pause_name, {**steps[-1][1], "pause": True, "pause_name": pause_name, "borrowed_now": borrowed_now}))
             if pause["mode"] == L.SELL_ALL:
@@ -761,6 +792,8 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
                                [o for o in orders if o["client_order_id"] in sent_ids]
             state.update(as_of=str(today), next_session=session, equity=equity, updated_at=stamp)
             state.pop("stopped_today", None)
+            from .kill import TRADES, TRADE_COLS
+            _append_csv(TRADES, [{k: t[k] for k in TRADE_COLS} for t in state.pop("closed_today", [])])
             _append_csv(LOGS / "orders.csv", [{"run_at": stamp, **r} for r in rows + blocked_rows])
             sf.write_text(json.dumps(state, indent=2, default=str))
         return res
@@ -788,6 +821,8 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
             try:
                 from . import live_report
                 live_report.write()
+                from . import kill as K
+                K.section(rebuild=True)
             except Exception as e:                                  # noqa: BLE001
                 print("dashboard section not updated:", e)
 

@@ -49,7 +49,12 @@ def run(dry: bool = False, broker=None, now: datetime | None = None) -> str:
     for cid in still:
         log.alert(f"order didn't fill by the morning check: {cid}")
     state.pop("stopped_today", None)
+    if dry:
+        state.pop("closed_today", None)
     if not dry:
+        from .bot import _append_csv
+        from .kill import TRADES, TRADE_COLS
+        _append_csv(TRADES, [{k: t[k] for k in TRADE_COLS} for t in state.pop("closed_today", [])])
         state["morning_at"] = now.isoformat(timespec="seconds")
         sf.write_text(json.dumps(state, indent=2, default=str))
     return "ok" + (" (with alerts)" if log.alerts else "")

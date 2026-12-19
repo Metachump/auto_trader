@@ -1,0 +1,37 @@
+{
+  "retire": "USO dip-buy",
+  "retire_why": "USO dip-buy: return per drawdown since 2026-12-17 is 0.00 (a tie with QQQ breakout: no trades closed or marked yet, so the tie goes to the lower locked test return per drawdown, 0.15)",
+  "tried": [
+    {
+      "sleeve": "XLI dip-buy",
+      "source": "repick 2026-09-30",
+      "result_rpd": 3.6885135923102306,
+      "checks": [
+        {
+          "check": "ticker free",
+          "pass": true,
+          "detail": "XLI isn't used by a live sleeve"
+        },
+        {
+          "check": "correlation 0.6 or lower",
+          "pass": true,
+          "detail": "core 0.28, QQQ breakout 0.22"
+        },
+        {
+          "check": "account return per drawdown on recent year (2025-10-01 to 2026-09-30)",
+          "pass": true,
+          "detail": "with the swap 2.832 vs now 2.665",
+          "with": 2.8318489947612955,
+          "without": 2.6647754877838947
+        },
+        {
+          "check": "the evening run can trade it",
+          "pass": true,
+          "detail": "DIP-BUY has live rules in signals.RULES"
+        }
+      ]
+    }
+  ],
+  "add": "XLI dip-buy",
+  "result": "ok"
+}

@@ -51,9 +51,22 @@ def load_system(path=None) -> dict:
     return yaml.safe_load((path or SYSTEM).read_text())
 
 
+NOT_PARAMS = ("name", "ticker", "family", "enabled")
+
+
+def family_fn(family: str):
+    """The signal for a yaml family: DIP-BUY and BREAKOUT, or a Prompt 4b idea from the bench
+    (signals.BENCH), written like THREE-DOWN or SIX-MONTH-MOMENTUM, whose settings pass through as-is."""
+    if family in FAMILY:
+        return FAMILY[family][0]
+    return signals.BENCH[family.lower().replace("-", "_")][0]
+
+
 def sleeve_params(sl: dict) -> dict:
-    fn, m = FAMILY[sl["family"]]
-    return {v: sl[k] for k, v in m.items() if k in sl}
+    if sl["family"] in FAMILY:
+        fn, m = FAMILY[sl["family"]]
+        return {v: sl[k] for k, v in m.items() if k in sl}
+    return {k: v for k, v in sl.items() if k not in NOT_PARAMS}
 
 
 wild_days = signals.wild_days   # lives in src/signals.py
@@ -124,7 +137,7 @@ market_filter: None = use system["market_filter"] if it's there and enabled; Fal
         core_pick[on] = ov[on]
     sigs = []
     for s in sleeves:
-        fn, _ = FAMILY[s["family"]]
+        fn = family_fn(s["family"])
         p = {"ticker": s["ticker"], **sleeve_params(s)}
         B.guard(fn, {s["ticker"]: bars[s["ticker"]]}, p, name=fn.__name__)
         sg = fn(bars, **p)

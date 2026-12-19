@@ -30,8 +30,8 @@
     "days_checked": 30
   },
   "three_down": {
-    "code_hash": "46c06d62a76a35ee",
-    "passed_at": "2026-12-15T18:27:00",
+    "code_hash": "6ec5c8e236a1e595",
+    "passed_at": "2026-12-19T03:14:47",
     "days_checked": 30
   },
   "lower_band": {
@@ -45,8 +45,8 @@
     "days_checked": 30
   },
   "ten_day_low": {
-    "code_hash": "1f7985c0e1e92432",
-    "passed_at": "2026-12-15T18:27:01",
+    "code_hash": "5145a2f111e42a6e",
+    "passed_at": "2026-12-19T03:14:47",
     "days_checked": 30
   },
   "sharp_drop": {
@@ -55,28 +55,28 @@
     "days_checked": 30
   },
   "tight_breakout": {
-    "code_hash": "f844288faac63a1e",
-    "passed_at": "2026-12-15T18:27:02",
+    "code_hash": "e7221e6690864e87",
+    "passed_at": "2026-12-19T03:14:47",
     "days_checked": 30
   },
   "six_month_momentum": {
-    "code_hash": "81967efaeaeb9c8e",
-    "passed_at": "2026-12-15T18:27:03",
+    "code_hash": "6aed23eae31ad978",
+    "passed_at": "2026-12-19T03:14:47",
     "days_checked": 30
   },
   "average_stack": {
-    "code_hash": "6c8ecf30819fbed9",
-    "passed_at": "2026-12-15T18:27:03",
+    "code_hash": "0e218be2821a36db",
+    "passed_at": "2026-12-19T03:14:47",
     "days_checked": 30
   },
   "strong_close_breakout": {
-    "code_hash": "c4ec656091b0aab0",
-    "passed_at": "2026-12-15T18:27:04",
+    "code_hash": "c84284aca058aa7e",
+    "passed_at": "2026-12-19T03:14:48",
     "days_checked": 30
   },
   "uptrend_pause": {
-    "code_hash": "71d497933709328c",
-    "passed_at": "2026-12-15T18:27:04",
+    "code_hash": "f0be5f016bf7b534",
+    "passed_at": "2026-12-19T03:14:48",
     "days_checked": 30
   },
   "screener_dip": {

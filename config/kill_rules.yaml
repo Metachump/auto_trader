@@ -1,0 +1,35 @@
+# Kill lines (Prompt 12). Written by `python -m src.kill lines` from the tested drawdowns;
+# src/rotate.py adds a line when you say yes to a swap. Drawdowns are fractions (-0.32 = -32%).
+# A sleeve: off when its live drawdown on its own money is deeper than sleeve_multiple x its worst
+#   tested max drawdown (the worse of training and the locked test; re-pick: pick window and recent year).
+# The core: when the account's drawdown since bot_started is deeper than core_multiple x the core's
+#   worst tested drawdown, alert and stop new sleeve entries. The core keeps running; only you change it.
+sleeve_multiple: 2.0
+core_multiple: 1.5
+bot_started: '2026-12-17'
+core:
+  source: results/core.json
+  training_max_dd: -0.2841
+  locked_test_max_dd: -0.1122
+  worst_tested_dd: -0.2841
+  line: -0.4262
+  action: alert and stop new sleeve entries; the core keeps running
+sleeves:
+- name: USO dip-buy
+  source: P4
+  training_max_dd: -0.1308
+  locked_test_max_dd: -0.1618
+  worst_tested_dd: -0.1618
+  tested_trades_per_year: 5.63
+  line: -0.3236
+  live_since: '2026-12-17'
+  action: 'enabled: false in config/system.yaml, closed at the next open'
+- name: QQQ breakout
+  source: P4
+  training_max_dd: -0.1015
+  locked_test_max_dd: -0.1105
+  worst_tested_dd: -0.1105
+  tested_trades_per_year: 2.5
+  line: -0.221
+  live_since: '2026-12-17'
+  action: 'enabled: false in config/system.yaml, closed at the next open'
