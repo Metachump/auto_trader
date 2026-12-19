@@ -141,8 +141,8 @@ def closed_trades(name: str | None = None, path: Path | None = None) -> list[dic
     return [r for r in rows if name is None or r["sleeve"] == name]
 
 
-def live_trades(name: str, book: dict | None) -> list[dict]:
-    tr = closed_trades(name)
+def live_trades(name: str, book: dict | None, path: Path | None = None) -> list[dict]:
+    tr = closed_trades(name, path)
     if book and book.get("in_trade") and book.get("entry_price"):
         tr.append({"entry_date": book["entry_date"], "entry_price": book["entry_price"], "exit_date": None})
     return tr
@@ -197,17 +197,20 @@ def load_review(path: Path | None = None) -> dict:
     return yaml.safe_load(path.read_text())
 
 
-def sleeve_rows(sysd: dict, closes: dict[str, pd.Series], books: dict, today, lines: dict | None = None) -> list[dict]:
+def sleeve_rows(sysd: dict, closes: dict[str, pd.Series], books: dict, today, lines: dict | None = None,
+                logs: Path | None = None) -> list[dict]:
     lines = lines or load_lines()
     review = load_review()
-    killed = {r["what"].split(":")[0].replace("switched off ", "").strip() for r in kill_rows() if r["what"].startswith("switched off")}
+    lg = logs or LOGS
+    killed = {r["what"].split(":")[0].replace("switched off ", "").strip()
+              for r in kill_rows(CHANGES if logs is None else lg / "changes.csv") if r["what"].startswith("switched off")}
     out = []
     by_name = {s["name"]: s for s in sysd.get("sleeves", [])}
     for ln in lines["sleeves"]:
         s = by_name.get(ln["name"])
         if s is None:
             continue
-        tr = live_trades(ln["name"], books.get(ln["name"]))
+        tr = live_trades(ln["name"], books.get(ln["name"]), TRADES if logs is None else lg / "sleeve_trades.csv")
         eq = sleeve_curve(closes[s["ticker"]], tr, ln["live_since"]) if s["ticker"] in closes else pd.Series(dtype=float)
         now, worst = dd_now(eq)
         days = (pd.Timestamp(today) - pd.Timestamp(ln["live_since"])).days
@@ -258,12 +261,14 @@ def set_enabled(name: str, on: bool, path: Path | None = None) -> None:
 
 
 # ======================= the evening check =======================
-def check(sysd: dict, bars: dict, state: dict, equity: float, today, dry: bool, log, send=None) -> dict:
+def check(sysd: dict, bars: dict, state: dict, equity: float, today, dry: bool, log, send=None,
+          logs: Path | None = None, system_path: Path | None = None) -> dict:
     """Run by the evening run after reconcile and before signals. Edits sysd in place for a sleeve it
     switches off, so tonight's signals close it. Returns {"core_kill": bool, "killed": [...], "rows": [...]}."""
     lines = load_lines()
     closes = {t: df["close"] for t, df in bars.items()}
-    rows = sleeve_rows(sysd, closes, state["books"], today, lines)
+    rows = sleeve_rows(sysd, closes, state["books"], today, lines, logs)
+    changes = CHANGES if logs is None else logs / "changes.csv"
     killed = []
     for r in rows:
         if not r["enabled"]:
@@ -274,10 +279,11 @@ def check(sysd: dict, bars: dict, state: dict, equity: float, today, dry: bool, 
             if dry:
                 log.info("[dry run] would switch off: " + msg)
             else:
-                set_enabled(r["name"], False)
+                set_enabled(r["name"], False, system_path)
                 log_change(f"switched off {r['name']}: enabled false in config/system.yaml",
                            f"live drawdown {r['drawdown']:.2%} past its kill line {r['line']:.2%}",
-                           f"worst tested max drawdown {r['worst_tested_dd']:.2%} (config/kill_rules.yaml)", "kill check", today)
+                           f"worst tested max drawdown {r['worst_tested_dd']:.2%} (config/kill_rules.yaml)", "kill check", today,
+                           changes)
                 log.alert(msg)
                 if send:
                     send("auto_trader: " + msg)
@@ -288,7 +294,7 @@ def check(sysd: dict, bars: dict, state: dict, equity: float, today, dry: bool, 
             killed.append(r["name"])
     # the core line (latched until you lift it)
     cl = lines["core"]
-    acct = account_curve(equity, today)
+    acct = account_curve(equity, today, None if logs is None else logs / "runs.csv")
     cdd, cworst = dd_now(acct)
     ck = state.setdefault("core_kill", {"on": False})
     if not ck.get("on") and cdd < cl["line"]:
@@ -300,7 +306,7 @@ def check(sysd: dict, bars: dict, state: dict, equity: float, today, dry: bool, 
         else:
             ck.update(on=True, since=str(today), drawdown=cdd)
             log_change("stopped new sleeve entries (core kill line)", f"account drawdown {cdd:.2%} past {cl['line']:.2%}",
-                       f"core worst tested drawdown {cl['worst_tested_dd']:.2%} (results/core.json)", "kill check", today)
+                       f"core worst tested drawdown {cl['worst_tested_dd']:.2%} (results/core.json)", "kill check", today, changes)
             log.alert(msg)
             if send:
                 send("auto_trader: " + msg)
@@ -315,7 +321,7 @@ def check(sysd: dict, bars: dict, state: dict, equity: float, today, dry: bool, 
                                          "worst_tested_dd": cl["worst_tested_dd"], "stopped_entries": core_kill},
            "sleeves": rows, "killed": killed, "core_kill": core_kill}
     if not dry:
-        STATUS.write_text(json.dumps(out, indent=2, default=str))
+        (STATUS if logs is None else logs / "kill_status.json").write_text(json.dumps(out, indent=2, default=str))
     return out
 
 

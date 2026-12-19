@@ -649,7 +649,7 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
             send = None
             if not dry:
                 from .notify import send
-            kres = K.check(sysd, bars, state, float(acct["equity"]), today, dry, log, send=send)
+            kres = K.check(sysd, bars, state, float(acct["equity"]), today, dry, log, send=send, logs=LOGS, system_path=SYSTEM)
         except Exception as e:                                      # noqa: BLE001
             log.alert(f"kill check could not run ({e}): no new sleeve entries tonight")
             kres = {"core_kill": True, "killed": [], "failed": str(e)}
@@ -792,8 +792,8 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
                                [o for o in orders if o["client_order_id"] in sent_ids]
             state.update(as_of=str(today), next_session=session, equity=equity, updated_at=stamp)
             state.pop("stopped_today", None)
-            from .kill import TRADES, TRADE_COLS
-            _append_csv(TRADES, [{k: t[k] for k in TRADE_COLS} for t in state.pop("closed_today", [])])
+            from .kill import TRADE_COLS
+            _append_csv(LOGS / "sleeve_trades.csv", [{k: t[k] for k in TRADE_COLS} for t in state.pop("closed_today", [])])
             _append_csv(LOGS / "orders.csv", [{"run_at": stamp, **r} for r in rows + blocked_rows])
             sf.write_text(json.dumps(state, indent=2, default=str))
         return res
@@ -821,8 +821,9 @@ def run(dry: bool = False, as_of: date | None = None, offline: bool = False, bro
             try:
                 from . import live_report
                 live_report.write()
-                from . import kill as K
-                K.section(rebuild=True)
+                if LOGS == ROOT / "logs":                         # not in tests
+                    from . import kill as K
+                    K.section(rebuild=True)
             except Exception as e:                                  # noqa: BLE001
                 print("dashboard section not updated:", e)
 
